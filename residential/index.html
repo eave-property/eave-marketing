@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eave Residential — home memory and an AI upkeep plan</title>
   <meta name="description" content="Capture any project by voice or photo, keep every system and appliance in one searchable memory, and get an AI upkeep plan. Free for one home.">
-  <link rel="canonical" href="https://eavehome.app/residential">
+  <link rel="canonical" href="https://eaveproperty.com/residential">
   <meta name="theme-color" content="#F4EFE6">
 
   <!-- Favicon -->
@@ -28,11 +28,11 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/residential">
+  <meta property="og:url" content="https://eaveproperty.com/residential">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Eave Residential — capture, memory, and an AI upkeep plan for your home">
   <meta property="og:description" content="Notice something at home? Tell Eave by voice, photo, or note and it comes back with a plan — cost, materials, and whether to DIY or hire.">
-  <meta property="og:image" content="https://eavehome.app/og/residential.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/residential.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Eave — Home upkeep without the overwhelm">
@@ -41,7 +41,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eave Residential — capture, memory, and an AI upkeep plan for your home">
   <meta name="twitter:description" content="Notice something at home? Tell Eave by voice, photo, or note and it comes back with a plan — cost, materials, and whether to DIY or hire.">
-  <meta name="twitter:image" content="https://eavehome.app/og/residential.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/residential.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
     "description": "Home upkeep without the overwhelm. Eave is your home's memory: capture projects by voice or photo, track systems and appliances with auto-researched specs and warranty alerts, and get reminders with one-tap actions before things matter. Free for one home; Eave Intelligence adds an AI upkeep plan, seasonal prep, and ranked priorities.",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "iOS, Android, Web",
-    "url": "https://eavehome.app",
+    "url": "https://eaveproperty.com",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -74,13 +74,13 @@
     "@type": "WebSite",
     "name": "Eave",
     "alternateName": "Eave Home",
-    "url": "https://eavehome.app/",
+    "url": "https://eaveproperty.com/",
     "publisher": {
       "@type": "Organization",
       "name": "Eave",
       "legalName": "Limbic Ventures",
-      "url": "https://eavehome.app/",
-      "logo": "https://eavehome.app/favicon.svg",
+      "url": "https://eaveproperty.com/",
+      "logo": "https://eaveproperty.com/favicon.svg",
       "email": "support@eaveproperty.com"
     }
   }
@@ -1244,7 +1244,7 @@
 
   </style>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eave really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free for one home, forever, with no credit card. Eave Intelligence is an optional upgrade at $2.99/mo, and Eave Guardian — active protection, coming soon — will be an optional add-on on top. See full pricing →"}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave runs in any browser at app.eavehome.app — phone, tablet, or desktop. Native iOS and Android apps are coming soon. Getting started →"}}, {"@type": "Question", "name": "How does Eave capture what my home needs?", "acceptedAnswer": {"@type": "Answer", "text": "Speak it, snap a photo, or type a few words. Eave turns it into a scoped project — the room, the category, the priority, and an estimated cost. More on Capture →"}}, {"@type": "Question", "name": "Is my home data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your data is yours. Nothing saves until you review it, it's stored with row-level security, and you can export or delete everything at any time. Data & privacy →"}}, {"@type": "Question", "name": "What does Eave Intelligence add?", "acceptedAnswer": {"@type": "Answer", "text": "A 12-month upkeep plan built for your home, a ranked “why-now” queue, and seasonal prep — the planning layer on top of your free records. More on Intelligence →"}}, {"@type": "Question", "name": "Can I manage more than one home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave Multi-Property is an add-on to Eave Intelligence for 2–5 properties: $4.99/mo or $39/yr, so $7.99/mo or $63/yr with Intelligence, and Portfolio (6+ properties) is coming — join the waitlist on the landlords page. Spaces & properties →"}}, {"@type": "Question", "name": "Can my partner use it too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invite them as a co-owner from Property settings and you both see and edit the same home. A helper can add and tick things off, and a house sitter gets access that ends on the date you set. There's no per-person charge on any plan. How sharing works →"}}, {"@type": "Question", "name": "Can I pass my home’s record to the buyer when I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — your home’s memory can transfer with the sale, so the new owner starts with the full history instead of a blank slate. Getting ready to sell →"}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eave really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free for one home, forever, with no credit card. Eave Intelligence is an optional upgrade at $2.99/mo, and Eave Guardian — active protection, coming soon — will be an optional add-on on top. See full pricing →"}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave runs in any browser at app.eaveproperty.com — phone, tablet, or desktop. Native iOS and Android apps are coming soon. Getting started →"}}, {"@type": "Question", "name": "How does Eave capture what my home needs?", "acceptedAnswer": {"@type": "Answer", "text": "Speak it, snap a photo, or type a few words. Eave turns it into a scoped project — the room, the category, the priority, and an estimated cost. More on Capture →"}}, {"@type": "Question", "name": "Is my home data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your data is yours. Nothing saves until you review it, it's stored with row-level security, and you can export or delete everything at any time. Data & privacy →"}}, {"@type": "Question", "name": "What does Eave Intelligence add?", "acceptedAnswer": {"@type": "Answer", "text": "A 12-month upkeep plan built for your home, a ranked “why-now” queue, and seasonal prep — the planning layer on top of your free records. More on Intelligence →"}}, {"@type": "Question", "name": "Can I manage more than one home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave Multi-Property is an add-on to Eave Intelligence for 2–5 properties: $4.99/mo or $39/yr, so $7.99/mo or $63/yr with Intelligence, and Portfolio (6+ properties) is coming — join the waitlist on the landlords page. Spaces & properties →"}}, {"@type": "Question", "name": "Can my partner use it too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invite them as a co-owner from Property settings and you both see and edit the same home. A helper can add and tick things off, and a house sitter gets access that ends on the date you set. There's no per-person charge on any plan. How sharing works →"}}, {"@type": "Question", "name": "Can I pass my home’s record to the buyer when I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — your home’s memory can transfer with the sale, so the new owner starts with the full history instead of a blank slate. Getting ready to sell →"}}]}
   </script>
 
   <style>
@@ -1331,8 +1331,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -1369,8 +1369,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -1391,7 +1391,7 @@
           <h1 class="hero-headline">The easy way<br>to keep up<br>with your home.</h1>
           <p class="hero-sub">Eave is your home upkeep assistant. It makes it easy to capture and remember the details behind every maintenance job and improvement project — and it always knows what needs doing next. Start with one home, and add more properties as your life changes.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
             <p class="cta-fine">No credit card. Your first capture takes about five seconds.</p>
             <div class="store-badges" aria-label="Native apps coming soon">
               <span class="store-badge" title="iOS app coming soon">
@@ -1971,7 +1971,7 @@
             </div>
           </div>
           <div class="tier-cta-wrap">
-            <a href="https://app.eavehome.app/login?mode=signup" class="tier-btn-free">START FREE →</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup" class="tier-btn-free">START FREE →</a>
           </div>
         </div>
 
@@ -2028,9 +2028,9 @@
             </div>
           </div>
           <div class="tier-cta-wrap">
-            <a href="https://app.eavehome.app/?plan=intelligence_annual" class="tier-btn-intel">GET STARTED — ANNUAL ✦</a>
+            <a href="https://app.eaveproperty.com/?plan=intelligence_annual" class="tier-btn-intel">GET STARTED — ANNUAL ✦</a>
             <div class="tier-plan-alts">
-              <a href="https://app.eavehome.app/?plan=intelligence_monthly">Monthly $2.99/mo</a>
+              <a href="https://app.eaveproperty.com/?plan=intelligence_monthly">Monthly $2.99/mo</a>
             </div>
           </div>
         </div>
@@ -2073,7 +2073,7 @@
       </div>
       <div class="home-faq-list fade-in" style="transition-delay:.1s;">
         <div class="home-faq-item"><h3 class="home-faq-q">Is Eave really free?</h3><div class="home-faq-a">Yes &mdash; free for one home, forever, with no credit card. Eave Intelligence is an optional upgrade at $2.99/mo, and Eave Guardian — active protection, coming soon — will be an optional add-on on top. <a href="/pricing">See full pricing &rarr;</a></div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">Do I need to download an app?</h3><div class="home-faq-a">No. Eave runs in any browser at app.eavehome.app &mdash; phone, tablet, or desktop. Native iOS and Android apps are coming soon. <a href="/support/getting-started">Getting started &rarr;</a></div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">Do I need to download an app?</h3><div class="home-faq-a">No. Eave runs in any browser at app.eaveproperty.com &mdash; phone, tablet, or desktop. Native iOS and Android apps are coming soon. <a href="/support/getting-started">Getting started &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">How does Eave capture what my home needs?</h3><div class="home-faq-a">Speak it, snap a photo, or type a few words. Eave turns it into a scoped project &mdash; the room, the category, the priority, and an estimated cost. <a href="/features/capture">More on Capture &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Is my home data private?</h3><div class="home-faq-a">Your data is yours. Nothing saves until you review it, it's stored with row-level security, and you can export or delete everything at any time. <a href="/support/data-privacy">Data &amp; privacy &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What does Eave Intelligence add?</h3><div class="home-faq-a">A 12-month upkeep plan built for your home, a ranked &ldquo;why-now&rdquo; queue, and seasonal prep &mdash; the planning layer on top of your free records. <a href="/features/intelligence">More on Intelligence &rarr;</a></div></div>
@@ -2115,7 +2115,7 @@
         </div>
 
         <div style="margin:32px auto 0;">
-          <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
+          <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
           <div class="store-badges store-badges-dark" style="justify-content:center;" aria-label="Native apps coming soon">
             <span class="store-badge" title="iOS app coming soon">
               <svg viewBox="0 0 24 24" fill="#F4EFE6" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.76-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93 1.74 0 2.23.93 3.76.9 1.55-.03 2.53-1.41 3.48-2.8 1.09-1.61 1.54-3.17 1.57-3.25-.03-.02-3.01-1.16-3.03-4.6zM14.16 4.06c.8-.96 1.33-2.3 1.18-3.64-1.14.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.38-1.6z"/></svg>
@@ -2163,7 +2163,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--muted);">App Store — soon</span></li>
           <li><span style="color:var(--muted);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>
@@ -2270,7 +2270,7 @@
         btn.textContent = 'Sending…';
         btn.disabled = true;
         try {
-          const res = await fetch('https://app.eavehome.app/api/waitlist', {
+          const res = await fetch('https://app.eaveproperty.com/api/waitlist', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, source })

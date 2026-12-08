@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Importing a home inspection report — Eave Support</title>
   <meta name="description" content="Upload your inspection report and fold its systems and findings into your home&#x27;s memory.">
-  <link rel="canonical" href="https://eavehome.app/support/inspection-import">
+  <link rel="canonical" href="https://eaveproperty.com/support/inspection-import">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/support/inspection-import">
+  <meta property="og:url" content="https://eaveproperty.com/support/inspection-import">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Importing a home inspection report — Eave Support">
   <meta property="og:description" content="Upload your inspection report and fold its systems and findings into your home&#x27;s memory.">
-  <meta property="og:image" content="https://eavehome.app/og/support-inspection-import.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-inspection-import.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Importing a home inspection report — Eave Support">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Importing a home inspection report — Eave Support">
   <meta name="twitter:description" content="Upload your inspection report and fold its systems and findings into your home&#x27;s memory.">
-  <meta name="twitter:image" content="https://eavehome.app/og/support-inspection-import.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-inspection-import.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Importing a home inspection report — Eave Support","description":"Upload your inspection report and fold its systems and findings into your home&#x27;s memory.","url":"https://eavehome.app/support/inspection-import","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Importing a home inspection report — Eave Support","description":"Upload your inspection report and fold its systems and findings into your home&#x27;s memory.","url":"https://eaveproperty.com/support/inspection-import","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"Support","item":"https://eavehome.app/support"},
-    {"@type":"ListItem","position":3,"name":"Importing a home inspection report","item":"https://eavehome.app/support/inspection-import"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Support","item":"https://eaveproperty.com/support"},
+    {"@type":"ListItem","position":3,"name":"Importing a home inspection report","item":"https://eaveproperty.com/support/inspection-import"}
   ]}
   </script>
   <script type="application/ld+json">
@@ -119,8 +119,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -155,8 +155,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -282,7 +282,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

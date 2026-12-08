@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eave Guardian — active protection for your home — Eave</title>
   <meta name="description" content="Eave Guardian ($24.99/mo · $199/yr): evidence vault, one-tap claim packets, 10-year capex forecast, and carrier-discount documentation for your home.">
-  <link rel="canonical" href="https://eavehome.app/features/guardian">
+  <link rel="canonical" href="https://eaveproperty.com/features/guardian">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/features/guardian">
+  <meta property="og:url" content="https://eaveproperty.com/features/guardian">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Eave Guardian — active protection for your home — Eave">
   <meta property="og:description" content="Eave Guardian ($24.99/mo · $199/yr): evidence vault, one-tap claim packets, 10-year capex forecast, and carrier-discount documentation for your home.">
-  <meta property="og:image" content="https://eavehome.app/og/features-guardian.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/features-guardian.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Eave Guardian — active protection for your home — Eave">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eave Guardian — active protection for your home — Eave">
   <meta name="twitter:description" content="Eave Guardian ($24.99/mo · $199/yr): evidence vault, one-tap claim packets, 10-year capex forecast, and carrier-discount documentation for your home.">
-  <meta name="twitter:image" content="https://eavehome.app/og/features-guardian.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/features-guardian.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,8 +65,8 @@
     "@type": "WebPage",
     "name": "Eave Guardian — active protection for your home",
     "description": "Eave Guardian ($24.99/mo · $199/yr): evidence vault, one-tap claim packets, 10-year capex forecast, and carrier-discount documentation for your home.",
-    "url": "https://eavehome.app/features/guardian",
-    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/" }
+    "url": "https://eaveproperty.com/features/guardian",
+    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/" }
   }
   </script>
   <script type="application/ld+json">
@@ -74,9 +74,9 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/" },
-      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://eavehome.app/features" },
-      { "@type": "ListItem", "position": 3, "name": "Guardian", "item": "https://eavehome.app/features/guardian" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://eaveproperty.com/features" },
+      { "@type": "ListItem", "position": 3, "name": "Guardian", "item": "https://eaveproperty.com/features/guardian" }
     ]
   }
   </script>
@@ -175,8 +175,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -213,8 +213,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -368,7 +368,7 @@
     <div class="container">
       <div class="contact-strip">
         <p><strong>Protect the home you already have.</strong> Eave Guardian is coming soon — $24.99/mo or $199/yr, with annual billing as the default. Start free today and you'll be ready the day it ships.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free with Eave →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free with Eave →</a>
       </div>
     </div>
   </section>
@@ -422,7 +422,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>See it on your own home.</strong> Eave is free for one property and runs in any browser — your first capture takes about five seconds.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -445,7 +445,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

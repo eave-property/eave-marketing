@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buying a Home? Know What You're Taking On — Eave</title>
   <meta name="description" content="Turn your home inspection into a prioritized plan, understand the real cost of ownership before you sign, and move in already set up. Start free.">
-  <link rel="canonical" href="https://eavehome.app/for/home-buyers">
+  <link rel="canonical" href="https://eaveproperty.com/for/home-buyers">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/for/home-buyers">
+  <meta property="og:url" content="https://eaveproperty.com/for/home-buyers">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Buying a Home? Know What You're Taking On — Eave">
   <meta property="og:description" content="Turn your home inspection into a prioritized plan, understand the real cost of ownership before you sign, and move in already set up. Start free.">
-  <meta property="og:image" content="https://eavehome.app/og/for-home-buyers.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/for-home-buyers.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Buying a Home? Know What You're Taking On — Eave">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Buying a Home? Know What You're Taking On — Eave">
   <meta name="twitter:description" content="Turn your home inspection into a prioritized plan, understand the real cost of ownership before you sign, and move in already set up. Start free.">
-  <meta name="twitter:image" content="https://eavehome.app/og/for-home-buyers.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/for-home-buyers.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
     "@type": "WebPage",
     "name": "Buying a Home? Know What You're Taking On",
     "description": "Turn your home inspection into a prioritized plan, understand the real cost of ownership before you sign, and move in already set up. Start free.",
-    "url": "https://eavehome.app/for/home-buyers",
-    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/" }
+    "url": "https://eaveproperty.com/for/home-buyers",
+    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/" }
   }
   </script>
   <script type="application/ld+json">
@@ -59,8 +59,8 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/" },
-      { "@type": "ListItem", "position": 2, "name": "For Home Buyers", "item": "https://eavehome.app/for/home-buyers" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
+      { "@type": "ListItem", "position": 2, "name": "For Home Buyers", "item": "https://eaveproperty.com/for/home-buyers" }
     ]
   }
   </script>
@@ -90,7 +90,7 @@
         "name": "Is Eave free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eavehome.app. Upgrade to Eave Intelligence for $2.99 a month when you want the full plan — the ranked queue and 12-month schedule."
+          "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Upgrade to Eave Intelligence for $2.99 a month when you want the full plan — the ranked queue and 12-month schedule."
         }
       }
     ]
@@ -172,8 +172,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -210,8 +210,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -272,7 +272,7 @@
           <div>
             <h3>Turn the inspection into a plan</h3>
             <p>Import the report and Eave lists every finding. Keep the ones that still apply, uncheck what the seller fixed and say why. What's left becomes a plan sorted into urgent, soon, and someday, with rough costs. The <a href="/features/intelligence">ranked plan</a> replaces a PDF you'd never open twice.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/house-hunting-desktop.webp" width="1000" height="884" loading="lazy" decoding="async" alt="Eave house-hunting list: homes you are considering, each with its inspection status"></div><figcaption class="shot-caption">Add each address as you tour. Upload the inspection when you have it.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/house-hunting-desktop.webp" width="1000" height="884" loading="lazy" decoding="async" alt="Eave house-hunting list: homes you are considering, each with its inspection status"></div><figcaption class="shot-caption">Add each address as you tour. Upload the inspection when you have it.</figcaption></figure>
           </div>
         </li>
         <li>
@@ -342,7 +342,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>Start with your inspection report.</strong> Eave is free for one property and runs in any browser — import the report and watch it become a plan.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -365,7 +365,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -20,17 +20,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Intelligent Home Setup — Eave Support</title>
   <meta name="description" content="How the document-led setup works, what to upload, what files itself, and how to pick it up again later.">
-  <link rel="canonical" href="https://eavehome.app/support/intelligent-home-setup">
+  <link rel="canonical" href="https://eaveproperty.com/support/intelligent-home-setup">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/support/intelligent-home-setup">
+  <meta property="og:url" content="https://eaveproperty.com/support/intelligent-home-setup">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Intelligent Home Setup — Eave Support">
   <meta property="og:description" content="How the document-led setup works, what to upload, what files itself, and how to pick it up again later.">
-  <meta property="og:image" content="https://eavehome.app/og/support-intelligent-home-setup.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-intelligent-home-setup.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Intelligent Home Setup — Eave Support">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Intelligent Home Setup — Eave Support">
   <meta name="twitter:description" content="How the document-led setup works, what to upload, what files itself, and how to pick it up again later.">
-  <meta name="twitter:image" content="https://eavehome.app/og/support-intelligent-home-setup.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-intelligent-home-setup.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,10 +47,10 @@
 
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "WebPage", "name": "Intelligent Home Setup — Eave Support", "description": "How the document-led setup works, what to upload, what files itself, and how to pick it up again later.", "url": "https://eavehome.app/support/intelligent-home-setup", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/"}}
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Intelligent Home Setup — Eave Support", "description": "How the document-led setup works, what to upload, what files itself, and how to pick it up again later.", "url": "https://eaveproperty.com/support/intelligent-home-setup", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://eavehome.app/support"}, {"@type": "ListItem", "position": 3, "name": "Intelligent Home Setup", "item": "https://eavehome.app/support/intelligent-home-setup"}]}
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://eaveproperty.com/support"}, {"@type": "ListItem", "position": 3, "name": "Intelligent Home Setup", "item": "https://eaveproperty.com/support/intelligent-home-setup"}]}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is setup free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Setup and document reading work on every plan, including Free."}}, {"@type": "Question", "name": "Can I skip steps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stop after any step and come back later from Property settings → Update my home. It resumes where you left off."}}, {"@type": "Question", "name": "What if a document is read wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Fix the item or remove it. The note about which document it came from stays, so you can always tell what came from paperwork and what came from you."}}, {"@type": "Question", "name": "Do I have to finish it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your Home page and your plan build from whatever is there. More paperwork makes them better."}}]}
@@ -110,8 +110,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -148,8 +148,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
   <div id="content" tabindex="-1"></div>
@@ -180,11 +180,11 @@
       <div class="doc">
       <h2>What Intelligent Home Setup is</h2>
       <p>Setup is how Eave learns your home from the paperwork you already have. It runs through eight short steps: your home, documents, spaces, structure, systems, utilities, appliances, and your plan. Most of the work is Eave reading what you drop in.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/welcome-desktop.webp" width="1000" height="747" loading="lazy" decoding="async" alt="Eave welcome screen: what are you setting up?"></div><figcaption class="shot-caption">Setup starts by asking what you are setting up.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/welcome-desktop.webp" width="1000" height="747" loading="lazy" decoding="async" alt="Eave welcome screen: what are you setting up?"></div><figcaption class="shot-caption">Setup starts by asking what you are setting up.</figcaption></figure>
       <h2>What to upload</h2>
       <ul><li><strong>The closing folder.</strong> It names your title company, your lender, your insurer, and usually the age of the big systems.</li><li><strong>The inspection report.</strong> Systems, ages, and findings.</li><li><strong>Manuals and warranty registrations.</strong> Model numbers, filter sizes, warranty end dates.</li><li><strong>A utility bill.</strong> Who serves the address, plus the account number.</li><li><strong>The insurance declarations page.</strong> Carrier, agent, renewal date.</li><li><strong>Photos of data plates</strong> on the furnace, water heater, and electrical panel.</li></ul>
       <p>Files up to 100 MB upload in one go. Every plan includes document storage: 1 GB on Free, 10 GB on Intelligence.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" loading="lazy" decoding="async" alt="Eave setup documents step: upload the inspection report and the manuals, warranties, and insurance"></div><figcaption class="shot-caption">The documents step.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" loading="lazy" decoding="async" alt="Eave setup documents step: upload the inspection report and the manuals, warranties, and insurance"></div><figcaption class="shot-caption">The documents step.</figcaption></figure>
       <h2>What files itself</h2>
       <p>When Eave is confident about something, it files it straight away, labels it as read from a document, and gives it an undo. When it's less sure, the item waits for you with the page it came from. Judgment calls stay yours, like whether an inspection finding still applies.</p>
       <h2>Reviewing inspection findings</h2>
@@ -254,7 +254,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>Still stuck?</strong> Eave is built and supported by a small crew. A person reads every message: <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a>.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -277,7 +277,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

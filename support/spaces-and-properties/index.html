@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spaces and properties — Eave Support</title>
   <meta name="description" content="How your property and its spaces fit together, why Main House can&#x27;t be deleted, and what multi-property adds.">
-  <link rel="canonical" href="https://eavehome.app/support/spaces-and-properties">
+  <link rel="canonical" href="https://eaveproperty.com/support/spaces-and-properties">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/support/spaces-and-properties">
+  <meta property="og:url" content="https://eaveproperty.com/support/spaces-and-properties">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Spaces and properties — Eave Support">
   <meta property="og:description" content="How your property and its spaces fit together, why Main House can&#x27;t be deleted, and what multi-property adds.">
-  <meta property="og:image" content="https://eavehome.app/og/support-spaces-and-properties.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-spaces-and-properties.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Spaces and properties — Eave Support">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Spaces and properties — Eave Support">
   <meta name="twitter:description" content="How your property and its spaces fit together, why Main House can&#x27;t be deleted, and what multi-property adds.">
-  <meta name="twitter:image" content="https://eavehome.app/og/support-spaces-and-properties.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-spaces-and-properties.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Spaces and properties — Eave Support","description":"How your property and its spaces fit together, why Main House can&#x27;t be deleted, and what multi-property adds.","url":"https://eavehome.app/support/spaces-and-properties","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Spaces and properties — Eave Support","description":"How your property and its spaces fit together, why Main House can&#x27;t be deleted, and what multi-property adds.","url":"https://eaveproperty.com/support/spaces-and-properties","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"Support","item":"https://eavehome.app/support"},
-    {"@type":"ListItem","position":3,"name":"Spaces and properties","item":"https://eavehome.app/support/spaces-and-properties"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Support","item":"https://eaveproperty.com/support"},
+    {"@type":"ListItem","position":3,"name":"Spaces and properties","item":"https://eaveproperty.com/support/spaces-and-properties"}
   ]}
   </script>
   <script type="application/ld+json">
@@ -118,8 +118,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -154,8 +154,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -186,7 +186,7 @@
       <p>Eave organizes your home in two layers: your <strong>property</strong> (the address itself) and the <strong>spaces</strong> inside it (the distinct structures and zones you keep up). Here's how the two fit together and what to expect as your home grows.</p>
       <h2>Properties vs. spaces</h2>
       <p>A <strong>property</strong> is a single address — your home. Today, every account has one property, and it's always the center of everything Eave tracks: your tasks, projects, appliances, and history all live under it.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/spaces-desktop.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Eave Spaces and areas: structures with rooms and grounds with areas"></div><figcaption class="shot-caption">Structures have rooms. Grounds have areas.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/spaces-desktop.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Eave Spaces and areas: structures with rooms and grounds with areas"></div><figcaption class="shot-caption">Structures have rooms. Grounds have areas.</figcaption></figure>
       <p>A <strong>space</strong> is a distinct part of that property. Your Main House is one space; a detached garage, a shed, an ADU, a pool house, or the yard can each be their own space too. Breaking your home into spaces lets you keep upkeep, inventory, and projects organized by where they actually happen, instead of one long undifferentiated list.</p>
       <p>You'll find everything under <strong>Spaces</strong> in the sidebar, in the <strong>Property</strong> group.</p>
       <h2>Why Main House can&#x27;t be deleted</h2>
@@ -274,7 +274,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eave for Landlords — multi-property maintenance, one account</title>
   <meta name="description" content="A landlord maintenance app for rental upkeep. Track per-property records, projects, and contractors. Multi-Property adds 2–5 homes to Intelligence for $4.99/mo.">
-  <link rel="canonical" href="https://eavehome.app/for/landlords">
+  <link rel="canonical" href="https://eaveproperty.com/for/landlords">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/for/landlords">
+  <meta property="og:url" content="https://eaveproperty.com/for/landlords">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Eave for Landlords — multi-property maintenance, one account">
   <meta property="og:description" content="Per-property records, projects, maintenance, and contractors in one account. Eave Multi-Property adds 2–5 properties to Eave Intelligence for $4.99/mo or $39/yr.">
-  <meta property="og:image" content="https://eavehome.app/og/for-landlords.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/for-landlords.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Eave for Landlords — multi-property maintenance, one account">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eave for Landlords — multi-property maintenance, one account">
   <meta name="twitter:description" content="Per-property records, projects, maintenance, and contractors in one account. Eave Multi-Property adds 2–5 properties to Eave Intelligence for $4.99/mo or $39/yr.">
-  <meta name="twitter:image" content="https://eavehome.app/og/for-landlords.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/for-landlords.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
     "@type": "WebPage",
     "name": "Eave for Landlords",
     "description": "A landlord maintenance app for rental property upkeep. Track per-property records, projects, and contractors. Eave Multi-Property adds 2–5 properties to Eave Intelligence for $4.99/mo or $39/yr.",
-    "url": "https://eavehome.app/for/landlords",
-    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/" }
+    "url": "https://eaveproperty.com/for/landlords",
+    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/" }
   }
   </script>
   <script type="application/ld+json">
@@ -59,8 +59,8 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/" },
-      { "@type": "ListItem", "position": 2, "name": "For Landlords", "item": "https://eavehome.app/for/landlords" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
+      { "@type": "ListItem", "position": 2, "name": "For Landlords", "item": "https://eaveproperty.com/for/landlords" }
     ]
   }
   </script>
@@ -174,8 +174,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -212,8 +212,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -285,7 +285,7 @@
           <li><span>Eave Intelligence</span> <strong>$2.99/mo</strong></li>
           <li><span>Multi-Property — 2&ndash;5 properties</span> <strong>+$4.99/mo &middot; +$39/yr on Intelligence</strong></li>
         </ul>
-        <a href="https://app.eavehome.app/?plan=multi_property_annual" class="btn btn-jade">Add a property →</a>
+        <a href="https://app.eaveproperty.com/?plan=multi_property_annual" class="btn btn-jade">Add a property →</a>
       </div>
       <div class="pr-multi-waitlist">
         <h3>Running six or more properties?</h3>
@@ -350,7 +350,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>Start with one property, free.</strong> Eave runs in any browser and keeps a full record of the home from your first capture.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -373,7 +373,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

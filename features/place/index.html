@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Place intelligence — the ground and the county, for any address — Eave</title>
   <meta name="description" content="For any address, Eave looks up the flood zone, fire hazard zone, seismic values, soil, air quality, school district, electric utility, and broadband from public sources, each with its source, and labels estimates as estimates.">
-  <link rel="canonical" href="https://eavehome.app/features/place">
+  <link rel="canonical" href="https://eaveproperty.com/features/place">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/features/place">
+  <meta property="og:url" content="https://eaveproperty.com/features/place">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Place intelligence — the ground and the county, for any address — Eave">
   <meta property="og:description" content="For any address, Eave looks up the flood zone, fire hazard zone, seismic values, soil, air quality, school district, electric utility, and broadband from public sources, each with its source, and labels estimates as estimates.">
-  <meta property="og:image" content="https://eavehome.app/og/features-place.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/features-place.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Place intelligence — the ground and the county, for any address — Eave">
@@ -37,17 +37,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Place intelligence — the ground and the county, for any address — Eave">
   <meta name="twitter:description" content="For any address, Eave looks up the flood zone, fire hazard zone, seismic values, soil, air quality, school district, electric utility, and broadband from public sources, each with its source, and labels estimates as estimates.">
-  <meta name="twitter:image" content="https://eavehome.app/og/features-place.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/features-place.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "WebPage", "name": "Place intelligence — the ground and the county, for any address — Eave", "description": "For any address, Eave looks up the flood zone, fire hazard zone, seismic values, soil, air quality, school district, electric utility, and broadband from public sources, each with its source, and labels estimates as estimates.", "url": "https://eavehome.app/features/place", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/"}}
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Place intelligence — the ground and the county, for any address — Eave", "description": "For any address, Eave looks up the flood zone, fire hazard zone, seismic values, soil, air quality, school district, electric utility, and broadband from public sources, each with its source, and labels estimates as estimates.", "url": "https://eaveproperty.com/features/place", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://eavehome.app/features"}, {"@type": "ListItem", "position": 3, "name": "Place intelligence", "item": "https://eavehome.app/features/place"}]}
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://eaveproperty.com/features"}, {"@type": "ListItem", "position": 3, "name": "Place intelligence", "item": "https://eaveproperty.com/features/place"}]}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do the facts come from?", "acceptedAnswer": {"@type": "Answer", "text": "Public sources, called directly: the FEMA National Flood Hazard Layer, CAL FIRE (California only), USGS, the USDA soil survey, the EPA, Census boundaries, and the FCC. Every value is labelled with its source. Eave shows the official designation and never presents a vendor’s proprietary score as a fact."}}, {"@type": "Question", "name": "What’s the difference between a lookup and an estimate?", "acceptedAnswer": {"@type": "Answer", "text": "A lookup comes from an agency’s own map or data, like the flood zone. An estimate is researched for the location, like the frost dates or the property-tax rate, and it always says estimate beside it. A blank shows a dash, never a zero."}}, {"@type": "Question", "name": "Does Eave rate schools or neighbourhoods?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave shows the school district a home is zoned into, by name, and nothing more. It never rates, scores, ranks, or characterizes a school, an area, or the people who live there. Fair housing at Eave →"}}, {"@type": "Question", "name": "What if the seller’s disclosure says something different?", "acceptedAnswer": {"@type": "Answer", "text": "A signed natural hazard disclosure outranks Eave’s own map lookups. Eave reads the flood, fire, and seismic zones off the disclosure and keeps track of which source each one came from. Document intelligence →"}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "On Eave for Buyers, three homes and their facts are free, and looking up an address is never a document read. Homeowners get the risk profile in the Upkeep Plan tab free, on any plan. See pricing →"}}, {"@type": "Question", "name": "Does Eave send weather alerts?", "acceptedAnswer": {"@type": "Answer", "text": "No. Place intelligence is about where the home sits, not what the weather is doing this week. Frost dates, temperatures, and rainfall are estimates for the location, and the frost dates time the Season ahead on Tasks."}}, {"@type": "Question", "name": "I already own my home. Where do I see this?", "acceptedAnswer": {"@type": "Answer", "text": "In the Upkeep Plan, under your home’s risk profile, and on Sources under Property data — automatic. Utilities found from the address are marked Found by Eave. Connected sources →"}}]}
@@ -1438,8 +1438,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -1476,8 +1476,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -1492,7 +1492,7 @@
           <h1 class="hero-headline">The ground<br>and the county,<br>for any address.</h1>
           <p class="hero-sub">The listing tells you the square footage and the kitchen. It doesn&rsquo;t tell you the flood zone, the fire zone, the soil, or the tax rate. Give Eave an address and it looks those up from the public sources that publish them, marks every value with where it came from, and says estimate when it is one.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eavehome.app/welcome/buying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a><a href="/features" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">How it fits the engine</a>
+            <a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a><a href="/features" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">How it fits the engine</a>
             <p class="cta-fine">Free for three homes and their facts. No card. Runs in any browser.</p>
           </div>
           <div class="used-in"><span class="ui-label">Works in</span><a href="/residential">Residential</a><a href="/commercial">Commercial</a><a href="/buyers">Buyers</a></div>
@@ -1533,7 +1533,7 @@
 
   <section id="proof" class="alt">
     <div class="container">
-      <div class="proof fade-in"><div><p class="label">Buyers &middot; Compare</p><h3>Every candidate, side by side</h3><p>The facts sit on every home you add: flood, fire, seismic, broadband, electric utility, school district, property tax, county, and municipality. Pull the facts again whenever you want them fresh.</p><p style="margin-top:12px;">Compare lines up the top three on the ground and the county, next to the price, the cost to bring it up, and the bones of each house. Every value has its source.</p><a class="deep-link" href="/guides/comparing-two-houses-on-what-they-really-cost">COMPARING TWO HOUSES ON WHAT THEY REALLY COST &rarr;</a></div><div><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/buyers-compare.webp" width="1000" height="627" loading="lazy" decoding="async" alt="Compare, top three side by side: list price, cost to bring it up, all-in range, property tax estimate, year built, roof and water heater age with sources, flood, fire, and seismic zones, and school district"></div><figcaption class="shot-caption">Three homes on the same rows, every value with its source.</figcaption></figure></div></div><div class="proof reverse fade-in" style="transition-delay:.1s;"><div><p class="label">Buyers &middot; Shortlist</p><h3>The ground is part of where the search stands</h3><p>A note at the top of the shortlist says where the search stands, and the facts feed it. A home in a flood zone gets named, with the question worth asking before you fall for the house.</p><p style="margin-top:12px;">The note talks about the ground, the price, and the paperwork. It never says anything about who lives nearby, and a school district appears by name only.</p><a class="deep-link" href="/guides/what-a-listing-never-tells-you">WHAT A LISTING NEVER TELLS YOU &rarr;</a></div><div><figure class="device"><div class="device-crop"><div class="tag">Shortlist &middot; Where this stands</div><img src="/images/opt/crop-buyers-stands.webp" width="1200" height="207" loading="lazy" decoding="async" alt="Where this stands: Alder is the one to see Saturday, it prices highest all-in but the ground is clean; Pine Court sits in a flood zone, ask about insurance before you fall for it"></div><figcaption class="shot-caption">A flood zone, named, with the question it raises.</figcaption></figure></div></div><div class="proof fade-in"><div><p class="label">Residential &middot; Utilities</p><h3>Your providers, found from the address</h3><p>Set up a home and Eave already knows some of it: the climate, the municipality, and the electric utility. On Utilities, providers found from the address are marked Found by Eave, with a nudge to check the number once.</p><p style="margin-top:12px;">Sources lists the lookups under Property data &mdash; automatic. The Upkeep Plan shows your home&rsquo;s risk profile, each flag linked to its source, and the first and last frost dates time the Season ahead on Tasks.</p><a class="deep-link" href="/support/connected-sources">CONNECTED SOURCES, EXPLAINED &rarr;</a></div><div><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/utilities-desktop.webp" width="1000" height="626" loading="lazy" decoding="async" alt="Utilities and providers for a home in Boise: Idaho Power, Intermountain Gas, and City of Boise utility billing, each marked Found by Eave, check the number once; sewer, trash, and internet waiting with Find it for me, Scan a bill, or Add manually"></div><figcaption class="shot-caption">Found from the address, marked so you check the number once.</figcaption></figure></div></div>
+      <div class="proof fade-in"><div><p class="label">Buyers &middot; Compare</p><h3>Every candidate, side by side</h3><p>The facts sit on every home you add: flood, fire, seismic, broadband, electric utility, school district, property tax, county, and municipality. Pull the facts again whenever you want them fresh.</p><p style="margin-top:12px;">Compare lines up the top three on the ground and the county, next to the price, the cost to bring it up, and the bones of each house. Every value has its source.</p><a class="deep-link" href="/guides/comparing-two-houses-on-what-they-really-cost">COMPARING TWO HOUSES ON WHAT THEY REALLY COST &rarr;</a></div><div><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/buyers-compare.webp" width="1000" height="627" loading="lazy" decoding="async" alt="Compare, top three side by side: list price, cost to bring it up, all-in range, property tax estimate, year built, roof and water heater age with sources, flood, fire, and seismic zones, and school district"></div><figcaption class="shot-caption">Three homes on the same rows, every value with its source.</figcaption></figure></div></div><div class="proof reverse fade-in" style="transition-delay:.1s;"><div><p class="label">Buyers &middot; Shortlist</p><h3>The ground is part of where the search stands</h3><p>A note at the top of the shortlist says where the search stands, and the facts feed it. A home in a flood zone gets named, with the question worth asking before you fall for the house.</p><p style="margin-top:12px;">The note talks about the ground, the price, and the paperwork. It never says anything about who lives nearby, and a school district appears by name only.</p><a class="deep-link" href="/guides/what-a-listing-never-tells-you">WHAT A LISTING NEVER TELLS YOU &rarr;</a></div><div><figure class="device"><div class="device-crop"><div class="tag">Shortlist &middot; Where this stands</div><img src="/images/opt/crop-buyers-stands.webp" width="1200" height="207" loading="lazy" decoding="async" alt="Where this stands: Alder is the one to see Saturday, it prices highest all-in but the ground is clean; Pine Court sits in a flood zone, ask about insurance before you fall for it"></div><figcaption class="shot-caption">A flood zone, named, with the question it raises.</figcaption></figure></div></div><div class="proof fade-in"><div><p class="label">Residential &middot; Utilities</p><h3>Your providers, found from the address</h3><p>Set up a home and Eave already knows some of it: the climate, the municipality, and the electric utility. On Utilities, providers found from the address are marked Found by Eave, with a nudge to check the number once.</p><p style="margin-top:12px;">Sources lists the lookups under Property data &mdash; automatic. The Upkeep Plan shows your home&rsquo;s risk profile, each flag linked to its source, and the first and last frost dates time the Season ahead on Tasks.</p><a class="deep-link" href="/support/connected-sources">CONNECTED SOURCES, EXPLAINED &rarr;</a></div><div><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/utilities-desktop.webp" width="1000" height="626" loading="lazy" decoding="async" alt="Utilities and providers for a home in Boise: Idaho Power, Intermountain Gas, and City of Boise utility billing, each marked Found by Eave, check the number once; sewer, trash, and internet waiting with Find it for me, Scan a bill, or Add manually"></div><figcaption class="shot-caption">Found from the address, marked so you check the number once.</figcaption></figure></div></div>
     </div>
   </section>
 
@@ -1584,7 +1584,7 @@
         <p class="label">Get Eave for Buyers</p>
         <h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--bg);">Start with the address<br>you keep looking up.</h2>
         <p style="margin-top:16px;">Add a home you&rsquo;re considering and see the ground and the county, each fact with its source. Three homes and their facts are free, in any browser.</p>
-        <div style="margin:28px auto 0;"><a href="https://app.eavehome.app/welcome/buying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a></div>
+        <div style="margin:28px auto 0;"><a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a></div>
         <p class="download-fine">Already own it? Your risk profile is in <a href="/residential" style="color:#A9D2E8;">Residential Upkeep</a>. Running a building? <a href="/commercial" style="color:#A9D2E8;">Commercial Upkeep</a>.</p>
       </div>
     </div>
@@ -1608,7 +1608,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--muted);">App Store — soon</span></li>
           <li><span style="color:var(--muted);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

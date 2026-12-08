@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Delete your Eave account or data — Eave</title>
   <meta name="description" content="How to delete specific data or your whole Eave account (Eave Property LLC), in the app or without signing in, what is deleted, and what is kept and for how long.">
-  <link rel="canonical" href="https://eavehome.app/delete-account">
+  <link rel="canonical" href="https://eaveproperty.com/delete-account">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/delete-account">
+  <meta property="og:url" content="https://eaveproperty.com/delete-account">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Delete your Eave account or data — Eave">
   <meta property="og:description" content="How to delete specific data or your whole Eave account (Eave Property LLC), in the app or without signing in, what is deleted, and what is kept and for how long.">
-  <meta property="og:image" content="https://eavehome.app/og/privacy.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/privacy.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Delete your Eave account or data — Eave">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Delete your Eave account or data — Eave">
   <meta name="twitter:description" content="How to delete specific data or your whole Eave account (Eave Property LLC), in the app or without signing in, what is deleted, and what is kept and for how long.">
-  <meta name="twitter:image" content="https://eavehome.app/og/privacy.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/privacy.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,12 +81,12 @@
   </style>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Delete your Eave account or data — Eave","description":"How to delete specific data or your whole Eave account (Eave Property LLC), in the app or without signing in, what is deleted, and what is kept and for how long.","url":"https://eavehome.app/delete-account","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"},"publisher":{"@type":"Organization","name":"Eave Property LLC","address":{"@type":"PostalAddress","streetAddress":"1282 Woodside Dr","addressLocality":"San Luis Obispo","addressRegion":"CA","postalCode":"93401","addressCountry":"US"}}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Delete your Eave account or data — Eave","description":"How to delete specific data or your whole Eave account (Eave Property LLC), in the app or without signing in, what is deleted, and what is kept and for how long.","url":"https://eaveproperty.com/delete-account","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"},"publisher":{"@type":"Organization","name":"Eave Property LLC","address":{"@type":"PostalAddress","streetAddress":"1282 Woodside Dr","addressLocality":"San Luis Obispo","addressRegion":"CA","postalCode":"93401","addressCountry":"US"}}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://eavehome.app/delete-account"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://eaveproperty.com/delete-account"}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
@@ -144,8 +144,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -180,8 +180,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -202,7 +202,7 @@
     <div class="container">
       <p class="label">Legal</p>
       <h1>Delete your Eave account or data (Eave Property LLC)</h1>
-      <p>Eave, the home upkeep app on the App Store, Google Play and app.eavehome.app, is made by Eave Property LLC. This page explains how to delete some of your data or your whole account, in the app or without signing in, and what we keep afterwards and for how long.</p>
+      <p>Eave, the home upkeep app on the App Store, Google Play and app.eaveproperty.com, is made by Eave Property LLC. This page explains how to delete some of your data or your whole account, in the app or without signing in, and what we keep afterwards and for how long.</p>
     </div>
   </div>
 
@@ -224,7 +224,7 @@
       </nav>
 
       <h2 id="specific-data">1. Delete specific data</h2>
-      <p>You can remove individual records at any time and keep your account. The steps are the same on the web app at <a href="https://app.eavehome.app">app.eavehome.app</a> and in the iOS and Android apps unless noted. Nothing here needs a request to us. Deleting a record is permanent.</p>
+      <p>You can remove individual records at any time and keep your account. The steps are the same on the web app at <a href="https://app.eaveproperty.com">app.eaveproperty.com</a> and in the iOS and Android apps unless noted. Nothing here needs a request to us. Deleting a record is permanent.</p>
 
       <h3>Projects, tasks, appliances and other records</h3>
       <ol>
@@ -257,7 +257,7 @@
 
       <h3>In the web app</h3>
       <ol>
-        <li>Sign in at <a href="https://app.eavehome.app/login">app.eavehome.app</a>.</li>
+        <li>Sign in at <a href="https://app.eaveproperty.com/login">app.eaveproperty.com</a>.</li>
         <li>Open the profile menu (your initials, top right) and choose <strong>Account &amp; Access</strong>.</li>
         <li>Scroll to <strong>Danger Zone</strong> and choose <strong>Delete</strong>.</li>
         <li>Eave checks what goes with your account and tells you, for example a home you share or an open escrow desk that needs handing over first.</li>
@@ -387,7 +387,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>
@@ -444,7 +444,7 @@
         var label = btn.textContent;
         btn.textContent = 'Sending…';
 
-        fetch('https://app.eavehome.app/api/support', {
+        fetch('https://app.eaveproperty.com/api/support', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

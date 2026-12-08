@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Systems &amp; appliances — Eave Support</title>
   <meta name="description" content="Track your equipment, let Eave research specs with Enrich with AI, and turn suggestions into upkeep.">
-  <link rel="canonical" href="https://eavehome.app/support/systems-and-appliances">
+  <link rel="canonical" href="https://eaveproperty.com/support/systems-and-appliances">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/support/systems-and-appliances">
+  <meta property="og:url" content="https://eaveproperty.com/support/systems-and-appliances">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Systems &amp; appliances — Eave Support">
   <meta property="og:description" content="Track your equipment, let Eave research specs with Enrich with AI, and turn suggestions into upkeep.">
-  <meta property="og:image" content="https://eavehome.app/og/support-systems-and-appliances.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-systems-and-appliances.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Systems &amp; appliances — Eave Support">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Systems &amp; appliances — Eave Support">
   <meta name="twitter:description" content="Track your equipment, let Eave research specs with Enrich with AI, and turn suggestions into upkeep.">
-  <meta name="twitter:image" content="https://eavehome.app/og/support-systems-and-appliances.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-systems-and-appliances.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Systems &amp; appliances — Eave Support","description":"Track your equipment, let Eave research specs with Enrich with AI, and turn suggestions into upkeep.","url":"https://eavehome.app/support/systems-and-appliances","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Systems &amp; appliances — Eave Support","description":"Track your equipment, let Eave research specs with Enrich with AI, and turn suggestions into upkeep.","url":"https://eaveproperty.com/support/systems-and-appliances","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"Support","item":"https://eavehome.app/support"},
-    {"@type":"ListItem","position":3,"name":"Systems &amp; appliances","item":"https://eavehome.app/support/systems-and-appliances"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Support","item":"https://eaveproperty.com/support"},
+    {"@type":"ListItem","position":3,"name":"Systems &amp; appliances","item":"https://eaveproperty.com/support/systems-and-appliances"}
   ]}
   </script>
   <script type="application/ld+json">
@@ -116,8 +116,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -152,8 +152,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -184,7 +184,7 @@
       <p>Eave keeps a running record of the equipment that runs your home, so filter sizes, warranties, and upkeep are always a tap away. This article covers how to add an item, how Eave researches its specs for you, and how upkeep suggestions show up.</p>
       <h2>Where this lives</h2>
       <p>Open <strong>Systems & appliances</strong> in the sidebar (under <strong>Property</strong>). You can track three kinds of items here:</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/systems-desktop.webp" width="1000" height="624" loading="lazy" decoding="async" alt="Eave Systems and appliances registry"></div><figcaption class="shot-caption">The registry: systems first, then appliances.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/systems-desktop.webp" width="1000" height="624" loading="lazy" decoding="async" alt="Eave Systems and appliances registry"></div><figcaption class="shot-caption">The registry: systems first, then appliances.</figcaption></figure>
       <ul><li><strong>Major appliance</strong> — refrigerator, dishwasher, washer, dryer, oven, and the like</li><li><strong>HVAC & mechanical</strong> — furnace, AC, heat pump, water heater, boiler, generator</li><li><strong>Outdoor appliance</strong> — grill, hot tub, pool equipment, irrigation, and more</li></ul>
       <p>Tools and materials live in the separate <strong>Tools & materials</strong> tab.</p>
       <h2>Adding an item</h2>
@@ -274,7 +274,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>
