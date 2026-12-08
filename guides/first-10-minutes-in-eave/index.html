@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your first 10 minutes in Eave — Eave Guides</title>
   <meta name="description" content="How to set up Eave: create your property profile, add a space and room, and capture your first home project — all in about ten minutes.">
-  <link rel="canonical" href="https://eavehome.app/guides/first-10-minutes-in-eave">
+  <link rel="canonical" href="https://eaveproperty.com/guides/first-10-minutes-in-eave">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/guides/first-10-minutes-in-eave">
+  <meta property="og:url" content="https://eaveproperty.com/guides/first-10-minutes-in-eave">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Your first 10 minutes in Eave — Eave Guides">
   <meta property="og:description" content="How to set up Eave: create your property profile, add a space and room, and capture your first home project — all in about ten minutes.">
-  <meta property="og:image" content="https://eavehome.app/og/guides-first-10-minutes-in-eave.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/guides-first-10-minutes-in-eave.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Your first 10 minutes in Eave — Eave Guides">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Your first 10 minutes in Eave — Eave Guides">
   <meta name="twitter:description" content="How to set up Eave: create your property profile, add a space and room, and capture your first home project — all in about ten minutes.">
-  <meta name="twitter:image" content="https://eavehome.app/og/guides-first-10-minutes-in-eave.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/guides-first-10-minutes-in-eave.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@
     {
       "@type": "HowToStep",
       "name": "Sign up",
-      "text": "Sign up at app.eavehome.app with your email or Google account."
+      "text": "Sign up at app.eaveproperty.com with your email or Google account."
     },
     {
       "@type": "HowToStep",
@@ -98,19 +98,19 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://eavehome.app/"
+        "item": "https://eaveproperty.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Guides",
-        "item": "https://eavehome.app/guides"
+        "item": "https://eaveproperty.com/guides"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Your first 10 minutes in Eave",
-        "item": "https://eavehome.app/guides/first-10-minutes-in-eave"
+        "item": "https://eaveproperty.com/guides/first-10-minutes-in-eave"
       }
     ]
   }
@@ -170,8 +170,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -208,8 +208,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -242,7 +242,7 @@
     <div class="container">
       <p class="label">Guide 01</p>
       <h1>Your first 10 minutes in Eave</h1>
-      <p>Everything here happens in the browser at app.eavehome.app — no download needed. By the end you'll have a home record built from your paperwork and your first week's list.</p>
+      <p>Everything here happens in the browser at app.eaveproperty.com — no download needed. By the end you'll have a home record built from your paperwork and your first week's list.</p>
     </div>
   </div>
 
@@ -254,7 +254,7 @@
         <h2>How to do it</h2>
       </div>
       <ol class="guide-steps">
-        <li>Sign up at <a href="https://app.eavehome.app/login?mode=signup">app.eavehome.app</a> with your email or Google account.</li>
+        <li>Sign up at <a href="https://app.eaveproperty.com/login?mode=signup">app.eaveproperty.com</a> with your email or Google account.</li>
         <li>Enter your address. Eave pulls in public property data and opens the setup.</li>
         <li>Drop in whatever you have: the closing folder, a utility bill, a manual, the inspection report. Files up to 100 MB are fine.</li>
         <li>Watch the confident finds file themselves, each labelled and with an undo. Review anything Eave wasn't sure about.</li>
@@ -262,10 +262,10 @@
         <li>Pick your utilities from the ones Eave found for your address, or snap a bill.</li>
         <li>Open your Home page for one ranked list of what needs you this week. You can stop setup at any point and resume it from Property settings → Update my home.</li>
       </ol>
-      <div class="device-row"><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/welcome-desktop.webp" width="1000" height="747" loading="lazy" decoding="async" alt="Eave welcome screen"></div><figcaption class="shot-caption">Minute one: what are you setting up?</figcaption></figure><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" loading="lazy" decoding="async" alt="Eave setup documents step"></div><figcaption class="shot-caption">Minute three: drop in the closing folder.</figcaption></figure></div>
+      <div class="device-row"><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/welcome-desktop.webp" width="1000" height="747" loading="lazy" decoding="async" alt="Eave welcome screen"></div><figcaption class="shot-caption">Minute one: what are you setting up?</figcaption></figure><figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" loading="lazy" decoding="async" alt="Eave setup documents step"></div><figcaption class="shot-caption">Minute three: drop in the closing folder.</figcaption></figure></div>
       <div class="contact-strip" style="margin-top:40px;">
         <p><strong>Ready to try it?</strong> Eave is free for one home and runs in any browser — your first capture takes about five seconds.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -320,7 +320,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

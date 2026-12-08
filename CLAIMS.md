@@ -1,6 +1,6 @@
 # Claims ledger
 
-One row per product claim on eavehome.app. Status: `verified` · `coming-soon` · `needs-check`.
+One row per product claim on eaveproperty.com. Status: `verified` · `coming-soon` · `needs-check`.
 Before a product release is called done, walk this file: every row the release touched is re-verified with today's date, or the page is updated, or the claim is softened. `scripts/check-claims.sh` fails the build if a retired phrasing returns.
 
 "Backed by" points at the app repo (`../eave`) unless noted.

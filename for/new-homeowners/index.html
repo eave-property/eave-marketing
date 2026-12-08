@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eave for New Homeowners — the manual it didn't come with</title>
   <meta name="description" content="An app for new homeowners: build a first-time homeowner maintenance plan and a new house checklist from your address. Capture the backlog, know what's next.">
-  <link rel="canonical" href="https://eavehome.app/for/new-homeowners">
+  <link rel="canonical" href="https://eaveproperty.com/for/new-homeowners">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/for/new-homeowners">
+  <meta property="og:url" content="https://eaveproperty.com/for/new-homeowners">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Eave for New Homeowners — the manual it didn't come with">
   <meta property="og:description" content="Set up from your address, capture the backlog, and let Eave tell you what your new home needs next. Free for one property.">
-  <meta property="og:image" content="https://eavehome.app/og/for-new-homeowners.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/for-new-homeowners.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Eave for New Homeowners — the manual it didn't come with">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eave for New Homeowners — the manual it didn't come with">
   <meta name="twitter:description" content="Set up from your address, capture the backlog, and let Eave tell you what your new home needs next. Free for one property.">
-  <meta name="twitter:image" content="https://eavehome.app/og/for-new-homeowners.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/for-new-homeowners.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
     "@type": "WebPage",
     "name": "Eave for New Homeowners",
     "description": "An app for new homeowners: build a first-time homeowner maintenance plan and a new house checklist from your address. Capture the backlog, know what's next.",
-    "url": "https://eavehome.app/for/new-homeowners",
-    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/" }
+    "url": "https://eaveproperty.com/for/new-homeowners",
+    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/" }
   }
   </script>
   <script type="application/ld+json">
@@ -59,13 +59,13 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/" },
-      { "@type": "ListItem", "position": 2, "name": "For New Homeowners", "item": "https://eavehome.app/for/new-homeowners" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
+      { "@type": "ListItem", "position": 2, "name": "For New Homeowners", "item": "https://eaveproperty.com/for/new-homeowners" }
     ]
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I just bought a home — where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "With the closing folder. Drop it in and Eave reads it: the systems and their ages, the warranty dates, who your lender and insurer are. Confident finds file themselves with an undo, and the rest wait for you. Then capture the first thing that's bugging you."}}, {"@type": "Question", "name": "Do I need to know anything technical?", "acceptedAnswer": {"@type": "Answer", "text": "No. That's the point. You describe things in plain language — speak, snap a photo, or type — and Eave figures out the room, category, likely cause, priority, and a rough cost. You don't need to know the difference between a flapper and a fill valve; you just need to notice the toilet keeps running."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eavehome.app. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I just bought a home — where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "With the closing folder. Drop it in and Eave reads it: the systems and their ages, the warranty dates, who your lender and insurer are. Confident finds file themselves with an undo, and the rest wait for you. Then capture the first thing that's bugging you."}}, {"@type": "Question", "name": "Do I need to know anything technical?", "acceptedAnswer": {"@type": "Answer", "text": "No. That's the point. You describe things in plain language — speak, snap a photo, or type — and Eave figures out the room, category, likely cause, priority, and a rough cost. You don't need to know the difference between a flapper and a fill valve; you just need to notice the toilet keeps running."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon."}}]}
   </script>
 
   <style>
@@ -142,8 +142,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -180,8 +180,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -246,7 +246,7 @@
         <div>
           <h3>Start with the closing folder</h3>
           <p>Enter the address you closed on, then drop in the folder you were handed at closing, along with the inspection, a utility bill, and whatever manuals came with the appliances. Eave reads them and files what it finds: the systems and their ages, the warranty dates, who your lender and insurer are. The confident finds file themselves with an undo on each, and the rest wait for you. <a href="/features/setup">How setup works</a>.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" loading="lazy" decoding="async" alt="Eave setup: upload your closing folder, the inspection report, manuals, warranties, and insurance"></div><figcaption class="shot-caption">Just moved in? Drop in the closing folder and Eave builds the record from it.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" loading="lazy" decoding="async" alt="Eave setup: upload your closing folder, the inspection report, manuals, warranties, and insurance"></div><figcaption class="shot-caption">Just moved in? Drop in the closing folder and Eave builds the record from it.</figcaption></figure>
           <h3>Capture the backlog</h3>
           <p>Everything you've been mentally noting since move-in has somewhere to go. Say it, snap it, or type it — "the master bathroom toilet keeps running, probably a flapper" — and <a href="/features/capture">capture</a> turns it into a scoped project with a room, a category, a priority, and a rough cost. The backlog stops living in your head.</p>
         </div>
@@ -279,7 +279,7 @@
       <div class="qa-item">
         <h3>I just bought a home — where do I start?</h3>
         <p>With the closing folder. Drop it in and Eave reads it: the systems and their ages, the warranty dates, who your lender and insurer are. Confident finds file themselves with an undo, and the rest wait for you. Then capture the first thing that's bugging you.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/services-desktop.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Eave Services: inspector, appraiser, title company, escrow, lender, and attorney, each found for you or added from a document"></div><figcaption class="shot-caption">The people who touched the sale, filled in from your paperwork so you never dig for them again.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/services-desktop.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Eave Services: inspector, appraiser, title company, escrow, lender, and attorney, each found for you or added from a document"></div><figcaption class="shot-caption">The people who touched the sale, filled in from your paperwork so you never dig for them again.</figcaption></figure>
       </div>
       <div class="qa-item">
         <h3>Do I need to know anything technical?</h3>
@@ -287,7 +287,7 @@
       </div>
       <div class="qa-item">
         <h3>Is it free?</h3>
-        <p>Yes. Eave is free for one property, forever, and runs in any browser at app.eavehome.app. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon.</p>
+        <p>Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon.</p>
       </div>
     </div>
   </section>
@@ -319,7 +319,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>Give your new home its manual.</strong> Eave is free for one property and runs in any browser — your first capture takes about five seconds.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -342,7 +342,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

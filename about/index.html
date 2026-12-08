@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,18 +19,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Eave — the story behind it</title>
   <meta name="description" content="Eave is an independent, solo-built home upkeep app. The story behind it, what it believes about your home's data, and where it's headed.">
-  <link rel="canonical" href="https://eavehome.app/about">
+  <link rel="canonical" href="https://eaveproperty.com/about">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#F4EFE6">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/about">
+  <meta property="og:url" content="https://eaveproperty.com/about">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="About Eave — the story behind it">
   <meta property="og:description" content="An independent, solo-built home upkeep app. The story, the beliefs, and where it's headed.">
-  <meta property="og:image" content="https://eavehome.app/og/about.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/about.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="About Eave — the story behind it">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Eave — the story behind it">
   <meta name="twitter:description" content="An independent, solo-built home upkeep app. The story, the beliefs, and where it's headed.">
-  <meta name="twitter:image" content="https://eavehome.app/og/about.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/about.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,16 +46,16 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"AboutPage","name":"About Eave","url":"https://eavehome.app/about","description":"The story behind Eave, an independent home upkeep app.","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"}}
+  {"@context":"https://schema.org","@type":"AboutPage","name":"About Eave","url":"https://eaveproperty.com/about","description":"The story behind Eave, an independent home upkeep app.","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"About","item":"https://eavehome.app/about"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"About","item":"https://eaveproperty.com/about"}
   ]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Eave","legalName":"Limbic Ventures","url":"https://eavehome.app/","logo":"https://eavehome.app/favicon.svg","email":"support@eaveproperty.com","founder":{"@type":"Person","name":"Garrett Nelson","jobTitle":"Founder"}}
+  {"@context":"https://schema.org","@type":"Organization","name":"Eave","legalName":"Limbic Ventures","url":"https://eaveproperty.com/","logo":"https://eaveproperty.com/favicon.svg","email":"support@eaveproperty.com","founder":{"@type":"Person","name":"Garrett Nelson","jobTitle":"Founder"}}
   </script>
 
   <style>
@@ -123,8 +123,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -159,8 +159,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -252,7 +252,7 @@
     <div class="container">
       <div class="contact-strip">
         <p><strong>Start with the one thing that's been nagging you.</strong> Eave is free for one home and runs in any browser — your first capture takes about five seconds.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -275,7 +275,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

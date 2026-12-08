@@ -1,6 +1,6 @@
 # Eave — Home upkeep without the overwhelm
 
-> Eave (eavehome.app) is a personal home management app. It is the home's
+> Eave (eaveproperty.com) is a personal home management app. It is the home's
 > memory: owners set up from the paperwork they already have, capture anything
 > by text, voice, or photo, and Eave keeps the record, schedules the upkeep,
 > and says what needs doing this week and why.
@@ -45,7 +45,7 @@
 ## Pricing
 
 - Eave Free: $0 forever, one property, works in any browser at
-  https://app.eavehome.app — capture by typing, projects, tasks, spaces,
+  https://app.eaveproperty.com — capture by typing, projects, tasks, spaces,
   structure, systems and appliances, budget tracking, contractors,
   documents (1 GB), Upkeep Score, household sharing, full export.
 - Eave Intelligence: $2.99/month ($24/year) — voice capture and photo
@@ -64,7 +64,7 @@
 
 ## Facts
 
-- Platform: web app live at https://app.eavehome.app; native iOS and Android
+- Platform: web app live at https://app.eaveproperty.com; native iOS and Android
   apps coming soon.
 - Data policy: connected-source imports are reviewed by the owner before
   anything saves. Documents and photos are private. Export at every plan.
@@ -72,83 +72,83 @@
 
 ## Key pages
 
-- https://eavehome.app/ — product overview, how it works, pricing
-- https://eavehome.app/pricing — full pricing: Free, Guardian, Intelligence, Multi-Property & Eave Pro
+- https://eaveproperty.com/ — product overview, how it works, pricing
+- https://eaveproperty.com/pricing — full pricing: Free, Guardian, Intelligence, Multi-Property & Eave Pro
 ## Products (two families)
 Property upkeep: keep a property up.
-- https://eavehome.app/residential — Residential Upkeep (Eave Residential): the homeowner app in depth — capture, home memory, intelligence, upkeep plan, and pricing
-- https://eavehome.app/commercial — Commercial Upkeep (Eave Commercial): editions for businesses, HOAs/condos, churches/nonprofits, and small multifamily (waitlist)
+- https://eaveproperty.com/residential — Residential Upkeep (Eave Residential): the homeowner app in depth — capture, home memory, intelligence, upkeep plan, and pricing
+- https://eaveproperty.com/commercial — Commercial Upkeep (Eave Commercial): editions for businesses, HOAs/condos, churches/nonprofits, and small multifamily (waitlist)
 Property transactions: get through a sale, on either side.
-- https://eavehome.app/buyers — Eave for Buyers: the pre-close product. Line up candidate homes, see the facts a listing leaves out (sourced and dated), read the seller’s documents into decisions, compare on the all-in range, run escrow with version control, close into a home that is already set up. $3.99/mo per search for the whole process (hunt through escrow) · $19.99 conversion at close on either plan · $39.99 upfront until it closes, escrow activation included · $10.99 one-time escrow activation per home under contract (launch price); up to 30 homes per search, 2 reads per home in the hunt, 10 in escrow; agent-paid or buyer-paid; free try on 3 homes
-- https://eavehome.app/sellers — Eave for Sellers: get a home ready to sell and hand the buyer its record. Capture every fix the agent and inspector mention, a prep list ranked by value and effort (Residential Upkeep: free, or Intelligence $2.99/mo; an agent can cover it with a $2.99 seat), documents and systems in order, and the home record (systems, service history, projects, contractors, documents) transferred to the buyer when the seller chooses. Listing side of Escrow Desk: the agent turns it on at acceptance for a timeline of what the seller owes and the buyer’s dates, from the executed agreement ($10.99 escrow activation, same as buyers); offers grid, repair-request view, and the seller’s own timeline page coming. Agents can add pre-listing starter tasks (curb appeal, quick value, must-fix before showings)
-- https://eavehome.app/partners — Eave Partners, for real estate agents: a free console for the whole client book (Needs you, Searches, team); buyer searches from first showing to close; Escrow Desk, turned on per home under contract for a one-time $10.99 escrow activation per side at launch price, the same price whether the buyer or the agent pays (shared escrow timeline from the executed agreement that moves with extensions, client timeline and calendar, every document version with what changed, send for review with read receipts, a digest of what the documents say; first activation free per new firm; included in the $39.99 paid-once search); client seats $2.99/client/mo; Eave Leads in a closed pilot; flat pricing, never a commission cut. Home inspectors: coming soon.
+- https://eaveproperty.com/buyers — Eave for Buyers: the pre-close product. Line up candidate homes, see the facts a listing leaves out (sourced and dated), read the seller’s documents into decisions, compare on the all-in range, run escrow with version control, close into a home that is already set up. $3.99/mo per search for the whole process (hunt through escrow) · $19.99 conversion at close on either plan · $39.99 upfront until it closes, escrow activation included · $10.99 one-time escrow activation per home under contract (launch price); up to 30 homes per search, 2 reads per home in the hunt, 10 in escrow; agent-paid or buyer-paid; free try on 3 homes
+- https://eaveproperty.com/sellers — Eave for Sellers: get a home ready to sell and hand the buyer its record. Capture every fix the agent and inspector mention, a prep list ranked by value and effort (Residential Upkeep: free, or Intelligence $2.99/mo; an agent can cover it with a $2.99 seat), documents and systems in order, and the home record (systems, service history, projects, contractors, documents) transferred to the buyer when the seller chooses. Listing side of Escrow Desk: the agent turns it on at acceptance for a timeline of what the seller owes and the buyer’s dates, from the executed agreement ($10.99 escrow activation, same as buyers); offers grid, repair-request view, and the seller’s own timeline page coming. Agents can add pre-listing starter tasks (curb appeal, quick value, must-fix before showings)
+- https://eaveproperty.com/partners — Eave Partners, for real estate agents: a free console for the whole client book (Needs you, Searches, team); buyer searches from first showing to close; Escrow Desk, turned on per home under contract for a one-time $10.99 escrow activation per side at launch price, the same price whether the buyer or the agent pays (shared escrow timeline from the executed agreement that moves with extensions, client timeline and calendar, every document version with what changed, send for review with read receipts, a digest of what the documents say; first activation free per new firm; included in the $39.99 paid-once search); client seats $2.99/client/mo; Eave Leads in a closed pilot; flat pricing, never a commission cut. Home inspectors: coming soon.
 Add-ons to Residential Upkeep: Guardian (coming soon), Pro (home concierge).
 
 ## Features (the engine under every product)
 One engine runs under Residential, Commercial, Buyers, Sellers, and Partners. Each capability has its own page.
-- https://eavehome.app/features — the capability hub: which capability powers which product, and one receipt followed through the whole engine
+- https://eaveproperty.com/features — the capability hub: which capability powers which product, and one receipt followed through the whole engine
 Bring it in:
-- https://eavehome.app/features/connected-sources — Sources: Gmail (read-only receipt and order scan), receipt photos, Amazon order-history import, pro profiles from Thumbtack/Angi/Yelp/Houzz, SmartThings device import, upkeep tasks to Google Calendar or .ics; things you hand over (inspection, manuals, policies, business cards, room photos); public property data pulled automatically
-- https://eavehome.app/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, then builds a plan; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
-- https://eavehome.app/features/documents — Document intelligence: 46 kinds of property document recognized on upload, 10 readers, facts filed where they belong, every version kept with what changed, "Needs a decision" when two sources disagree
-- https://eavehome.app/features/setup — Intelligent Home Setup: set up a home from its paperwork (closing folder, bills, manuals, inspection)
+- https://eaveproperty.com/features/connected-sources — Sources: Gmail (read-only receipt and order scan), receipt photos, Amazon order-history import, pro profiles from Thumbtack/Angi/Yelp/Houzz, SmartThings device import, upkeep tasks to Google Calendar or .ics; things you hand over (inspection, manuals, policies, business cards, room photos); public property data pulled automatically
+- https://eaveproperty.com/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, then builds a plan; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
+- https://eaveproperty.com/features/documents — Document intelligence: 46 kinds of property document recognized on upload, 10 readers, facts filed where they belong, every version kept with what changed, "Needs a decision" when two sources disagree
+- https://eaveproperty.com/features/setup — Intelligent Home Setup: set up a home from its paperwork (closing folder, bills, manuals, inspection)
 Know the home:
-- https://eavehome.app/features/home-knowledge-base — Home knowledge graph: one connected record per property (spaces, structure, systems, appliances, utilities, services, documents, projects, contractors), a house manual for tenants and sitters, full export, and hand-off to a buyer
-- https://eavehome.app/features/product-knowledge — Product knowledge graph: a shared library of what manufacturers say about specific models (maintenance schedules, known issues by age, parts), used for model-specific upkeep
-- https://eavehome.app/features/place — Place intelligence: flood, fire, seismic, soil, air, school district boundaries, utilities, broadband, and tax for any address, each with its source; never ratings of an area or its schools
+- https://eaveproperty.com/features/home-knowledge-base — Home knowledge graph: one connected record per property (spaces, structure, systems, appliances, utilities, services, documents, projects, contractors), a house manual for tenants and sitters, full export, and hand-off to a buyer
+- https://eaveproperty.com/features/product-knowledge — Product knowledge graph: a shared library of what manufacturers say about specific models (maintenance schedules, known issues by age, parts), used for model-specific upkeep
+- https://eaveproperty.com/features/place — Place intelligence: flood, fire, seismic, soil, air, school district boundaries, utilities, broadband, and tax for any address, each with its source; never ratings of an area or its schools
 Decide what's next:
-- https://eavehome.app/features/intelligence — Plans and priorities: the Upkeep Score, this week's ranked list with reasons, the season ahead, and the 12-month Upkeep Plan (Eave Intelligence)
-- https://eavehome.app/features/upkeep-score — the live 0–100 home upkeep score, in depth
-- https://eavehome.app/features/diy-or-pro — DIY or pro: do it yourself, learn how, or hire it out; materials estimates, tutorials picked for the job, local pro search, and a quote tracker
+- https://eaveproperty.com/features/intelligence — Plans and priorities: the Upkeep Score, this week's ranked list with reasons, the season ahead, and the 12-month Upkeep Plan (Eave Intelligence)
+- https://eaveproperty.com/features/upkeep-score — the live 0–100 home upkeep score, in depth
+- https://eaveproperty.com/features/diy-or-pro — DIY or pro: do it yourself, learn how, or hire it out; materials estimates, tutorials picked for the job, local pro search, and a quote tracker
 
-- https://eavehome.app/features/guardian — evidence vault, claim packets, capex forecast, protection tier (coming soon)
-- https://eavehome.app/pro — Eave Pro: concierge home services (licensed Home Audit $499–$799, Audit+Guardian bundle, Seasonal Manager waitlist)
-- https://eavehome.app/for/new-homeowners — for first-time / new homeowners
-- https://eavehome.app/for/home-buyers — buying a home: turn the inspection into a prioritized plan, understand true cost of ownership, move in already set up
-- https://eavehome.app/for/landlords — multi-property owners and landlords
-- https://eavehome.app/for/diy-homeowners — hands-on DIY homeowners
-- https://eavehome.app/why-eave — why a home knowledge base is worth it
-- https://eavehome.app/support — help center hub (22 articles, 5 groups)
-- https://eavehome.app/support/getting-started
-- https://eavehome.app/support/buying-with-eave — estimates are not inspections; how cost ranges are made; what happens to the seller’s documents; fair housing; we read what you give us (no MLS feed)
-- https://eavehome.app/support/capturing-your-home
-- https://eavehome.app/support/spaces-and-properties
-- https://eavehome.app/support/systems-and-appliances
-- https://eavehome.app/support/reminders-and-buy-links
-- https://eavehome.app/support/care-plan
-- https://eavehome.app/support/upkeep-score
-- https://eavehome.app/support/contractors-and-hire-it-out
-- https://eavehome.app/support/inspection-import
-- https://eavehome.app/support/transferring-your-home
-- https://eavehome.app/support/manuals-and-insurance-import
-- https://eavehome.app/support/connected-sources
-- https://eavehome.app/support/intelligence-vs-free
-- https://eavehome.app/support/billing
-- https://eavehome.app/support/data-privacy
-- https://eavehome.app/support/troubleshooting-uploads
-- https://eavehome.app/support/intelligent-home-setup
-- https://eavehome.app/support/structure-systems-and-appliances
-- https://eavehome.app/support/utilities-and-providers
-- https://eavehome.app/support/documents
-- https://eavehome.app/support/household-sharing
+- https://eaveproperty.com/features/guardian — evidence vault, claim packets, capex forecast, protection tier (coming soon)
+- https://eaveproperty.com/pro — Eave Pro: concierge home services (licensed Home Audit $499–$799, Audit+Guardian bundle, Seasonal Manager waitlist)
+- https://eaveproperty.com/for/new-homeowners — for first-time / new homeowners
+- https://eaveproperty.com/for/home-buyers — buying a home: turn the inspection into a prioritized plan, understand true cost of ownership, move in already set up
+- https://eaveproperty.com/for/landlords — multi-property owners and landlords
+- https://eaveproperty.com/for/diy-homeowners — hands-on DIY homeowners
+- https://eaveproperty.com/why-eave — why a home knowledge base is worth it
+- https://eaveproperty.com/support — help center hub (22 articles, 5 groups)
+- https://eaveproperty.com/support/getting-started
+- https://eaveproperty.com/support/buying-with-eave — estimates are not inspections; how cost ranges are made; what happens to the seller’s documents; fair housing; we read what you give us (no MLS feed)
+- https://eaveproperty.com/support/capturing-your-home
+- https://eaveproperty.com/support/spaces-and-properties
+- https://eaveproperty.com/support/systems-and-appliances
+- https://eaveproperty.com/support/reminders-and-buy-links
+- https://eaveproperty.com/support/care-plan
+- https://eaveproperty.com/support/upkeep-score
+- https://eaveproperty.com/support/contractors-and-hire-it-out
+- https://eaveproperty.com/support/inspection-import
+- https://eaveproperty.com/support/transferring-your-home
+- https://eaveproperty.com/support/manuals-and-insurance-import
+- https://eaveproperty.com/support/connected-sources
+- https://eaveproperty.com/support/intelligence-vs-free
+- https://eaveproperty.com/support/billing
+- https://eaveproperty.com/support/data-privacy
+- https://eaveproperty.com/support/troubleshooting-uploads
+- https://eaveproperty.com/support/intelligent-home-setup
+- https://eaveproperty.com/support/structure-systems-and-appliances
+- https://eaveproperty.com/support/utilities-and-providers
+- https://eaveproperty.com/support/documents
+- https://eaveproperty.com/support/household-sharing
   and setting up your home (property profile, spaces, appliances, Home Score)
   connected sources, shopping lists, seasonal maintenance, projects
   row-level security, data ownership, export and deletion
   refunds
-- https://eavehome.app/guides — step-by-step guides hub
-- https://eavehome.app/guides/first-10-minutes-in-eave — full first-time setup
-- https://eavehome.app/guides/scanning-a-room-with-photos — photo room scanning
-- https://eavehome.app/guides/capturing-a-project-by-voice-or-text — AI capture
-- https://eavehome.app/guides/connecting-gmail-for-receipts — Gmail connection
-- https://eavehome.app/guides/seasonal-maintenance-setup — seasonal checklist
-- https://eavehome.app/guides/getting-your-home-ready-to-sell — calm, early pre-sale checklist
-- https://eavehome.app/guides/home-inspection-to-upkeep-plan — turn an inspection report into a prioritized upkeep plan
-- https://eavehome.app/guides/passing-your-home-record-to-the-buyer — what conveys with a house; transferring the home's record
-- https://eavehome.app/privacy — privacy policy
-- https://eavehome.app/delete-account — delete your Eave account or data (Eave Property LLC): in-app steps, a no-sign-in request form, what is deleted, retention (backups 7 days, billing records 7 years)
-- https://eavehome.app/accessibility — accessibility statement (WCAG 2.2 AA target, 2.1 AA reported; support@eaveproperty.com, 3 business days)
-- https://eavehome.app/terms — terms of service
-- https://eavehome.app/fair-housing — fair-housing statement: district name and official links only; Eave never rates schools, neighbourhoods, or people
-- https://eavehome.app/guides/what-a-listing-never-tells-you
-- https://eavehome.app/guides/how-to-read-a-seller-disclosure-packet
-- https://eavehome.app/guides/comparing-two-houses-on-what-they-really-cost
+- https://eaveproperty.com/guides — step-by-step guides hub
+- https://eaveproperty.com/guides/first-10-minutes-in-eave — full first-time setup
+- https://eaveproperty.com/guides/scanning-a-room-with-photos — photo room scanning
+- https://eaveproperty.com/guides/capturing-a-project-by-voice-or-text — AI capture
+- https://eaveproperty.com/guides/connecting-gmail-for-receipts — Gmail connection
+- https://eaveproperty.com/guides/seasonal-maintenance-setup — seasonal checklist
+- https://eaveproperty.com/guides/getting-your-home-ready-to-sell — calm, early pre-sale checklist
+- https://eaveproperty.com/guides/home-inspection-to-upkeep-plan — turn an inspection report into a prioritized upkeep plan
+- https://eaveproperty.com/guides/passing-your-home-record-to-the-buyer — what conveys with a house; transferring the home's record
+- https://eaveproperty.com/privacy — privacy policy
+- https://eaveproperty.com/delete-account — delete your Eave account or data (Eave Property LLC): in-app steps, a no-sign-in request form, what is deleted, retention (backups 7 days, billing records 7 years)
+- https://eaveproperty.com/accessibility — accessibility statement (WCAG 2.2 AA target, 2.1 AA reported; support@eaveproperty.com, 3 business days)
+- https://eaveproperty.com/terms — terms of service
+- https://eaveproperty.com/fair-housing — fair-housing statement: district name and official links only; Eave never rates schools, neighbourhoods, or people
+- https://eaveproperty.com/guides/what-a-listing-never-tells-you
+- https://eaveproperty.com/guides/how-to-read-a-seller-disclosure-packet
+- https://eaveproperty.com/guides/comparing-two-houses-on-what-they-really-cost

@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your 12-month care plan — Eave Support</title>
   <meta name="description" content="An AI-generated 12-month upkeep schedule built from your real home profile (an Intelligence feature).">
-  <link rel="canonical" href="https://eavehome.app/support/care-plan">
+  <link rel="canonical" href="https://eaveproperty.com/support/care-plan">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/support/care-plan">
+  <meta property="og:url" content="https://eaveproperty.com/support/care-plan">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Your 12-month care plan — Eave Support">
   <meta property="og:description" content="An AI-generated 12-month upkeep schedule built from your real home profile (an Intelligence feature).">
-  <meta property="og:image" content="https://eavehome.app/og/support-care-plan.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-care-plan.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Your 12-month care plan — Eave Support">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Your 12-month care plan — Eave Support">
   <meta name="twitter:description" content="An AI-generated 12-month upkeep schedule built from your real home profile (an Intelligence feature).">
-  <meta name="twitter:image" content="https://eavehome.app/og/support-care-plan.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-care-plan.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Your 12-month care plan — Eave Support","description":"An AI-generated 12-month upkeep schedule built from your real home profile (an Intelligence feature).","url":"https://eavehome.app/support/care-plan","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Your 12-month care plan — Eave Support","description":"An AI-generated 12-month upkeep schedule built from your real home profile (an Intelligence feature).","url":"https://eaveproperty.com/support/care-plan","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"Support","item":"https://eavehome.app/support"},
-    {"@type":"ListItem","position":3,"name":"Your 12-month care plan","item":"https://eavehome.app/support/care-plan"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Support","item":"https://eaveproperty.com/support"},
+    {"@type":"ListItem","position":3,"name":"Your 12-month care plan","item":"https://eaveproperty.com/support/care-plan"}
   ]}
   </script>
   <script type="application/ld+json">
@@ -117,8 +117,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -153,8 +153,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -186,7 +186,7 @@
       <p>You'll find it under <strong>Upkeep Plan</strong> in the sidebar.</p>
       <h2>What it is</h2>
       <p>The Upkeep Plan lays out seasonal maintenance across the next twelve months, spread so nothing bunches up and nothing gets forgotten. Instead of a generic checklist, it reflects your actual home — its systems, appliances, spaces, and location — so the tasks it suggests are ones that genuinely apply to you.</p>
-      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eavehome.app</span></div><img src="/images/opt/upkeep-plan.webp" width="1000" height="621" loading="lazy" decoding="async" alt="Eave Upkeep Plan: annual estimate, high-priority count, total tasks, and each month"></div><figcaption class="shot-caption">The plan, month by month.</figcaption></figure>
+      <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/upkeep-plan.webp" width="1000" height="621" loading="lazy" decoding="async" alt="Eave Upkeep Plan: annual estimate, high-priority count, total tasks, and each month"></div><figcaption class="shot-caption">The plan, month by month.</figcaption></figure>
       <h2>How it&#x27;s generated</h2>
       <p>Eave builds the plan from your home's real profile, not a one-size-fits-all template:</p>
       <ul><li><strong>Your systems and appliances</strong> — items in Systems & Appliances and Tools & Materials, along with their maintenance intervals and part specs, feed directly into the schedule.</li><li><strong>Your spaces and inventory</strong> — the layout and contents of your home shape which tasks are relevant.</li><li><strong>Your location</strong> — Eave pulls public data for your address (climate, freeze dates, rainfall, air quality, and local risk factors) to time seasonal work sensibly. For example, air-quality data helps schedule HVAC filter changes.</li></ul>
@@ -278,7 +278,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Upkeep Score — your home maintenance score — Eave</title>
   <meta name="description" content="The Upkeep Score is a live 0–100 home health score that reflects your open projects, overdue tasks, and home age and systems — not a generic checklist.">
-  <link rel="canonical" href="https://eavehome.app/features/upkeep-score">
+  <link rel="canonical" href="https://eaveproperty.com/features/upkeep-score">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/features/upkeep-score">
+  <meta property="og:url" content="https://eaveproperty.com/features/upkeep-score">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Upkeep Score — your home maintenance score — Eave">
   <meta property="og:description" content="A live 0–100 home health score that reflects what your home actually needs — open projects, overdue tasks, and home age and systems.">
-  <meta property="og:image" content="https://eavehome.app/og/features-upkeep-score.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/features-upkeep-score.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Upkeep Score — your home maintenance score — Eave">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Upkeep Score — your home maintenance score — Eave">
   <meta name="twitter:description" content="A live 0–100 home health score that reflects what your home actually needs — open projects, overdue tasks, and home age and systems.">
-  <meta name="twitter:image" content="https://eavehome.app/og/features-upkeep-score.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/features-upkeep-score.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
     "@type": "WebPage",
     "name": "Upkeep Score — your home maintenance score at a glance",
     "description": "The Upkeep Score is a live 0–100 home health score that reflects your open projects, overdue tasks, and home age and systems — not a generic checklist.",
-    "url": "https://eavehome.app/features/upkeep-score",
-    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eavehome.app/" }
+    "url": "https://eaveproperty.com/features/upkeep-score",
+    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/" }
   }
   </script>
   <script type="application/ld+json">
@@ -59,14 +59,14 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eavehome.app/" },
-      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://eavehome.app/features" },
-      { "@type": "ListItem", "position": 3, "name": "Upkeep Score", "item": "https://eavehome.app/features/upkeep-score" }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://eaveproperty.com/features" },
+      { "@type": "ListItem", "position": 3, "name": "Upkeep Score", "item": "https://eaveproperty.com/features/upkeep-score" }
     ]
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the Upkeep Score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The Upkeep Score is a live 0–100 reading of your home's health. It reflects what's actually happening: how many projects are open, how many maintenance tasks are overdue, and how ready your home is. It updates as your home changes, so the number always reflects reality rather than a checklist someone else wrote."}}, {"@type": "Question", "name": "What raises my score?", "acceptedAnswer": {"@type": "Answer", "text": "Closing out open projects, staying current on maintenance so tasks aren't overdue, and keeping your home's records complete all move the score up. Letting high-priority projects stall or maintenance slip past due moves it down. The score rewards the work that genuinely keeps a home healthy, not busywork."}}, {"@type": "Question", "name": "Is the Upkeep Score free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The basic Upkeep Score is part of Eave's free tier for one property, forever, and runs in any browser at app.eavehome.app. Eave Intelligence ($2.99/mo) builds on it with the twelve-month upkeep plan, the project queue ranked with why-now reasoning, and Equipment Watch for your appliances."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the Upkeep Score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The Upkeep Score is a live 0–100 reading of your home's health. It reflects what's actually happening: how many projects are open, how many maintenance tasks are overdue, and how ready your home is. It updates as your home changes, so the number always reflects reality rather than a checklist someone else wrote."}}, {"@type": "Question", "name": "What raises my score?", "acceptedAnswer": {"@type": "Answer", "text": "Closing out open projects, staying current on maintenance so tasks aren't overdue, and keeping your home's records complete all move the score up. Letting high-priority projects stall or maintenance slip past due moves it down. The score rewards the work that genuinely keeps a home healthy, not busywork."}}, {"@type": "Question", "name": "Is the Upkeep Score free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The basic Upkeep Score is part of Eave's free tier for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence ($2.99/mo) builds on it with the twelve-month upkeep plan, the project queue ranked with why-now reasoning, and Equipment Watch for your appliances."}}]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
 </head>
@@ -123,8 +123,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -161,8 +161,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -250,7 +250,7 @@
       </div>
       <div class="qa-item">
         <h3>Is the Upkeep Score free?</h3>
-        <p>Yes. The basic Upkeep Score is part of Eave's free tier for one property, forever, and runs in any browser at app.eavehome.app. Eave Intelligence ($2.99/mo) builds on it with the twelve-month upkeep plan, the project queue ranked with why-now reasoning, and Equipment Watch for your appliances.</p>
+        <p>Yes. The basic Upkeep Score is part of Eave's free tier for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence ($2.99/mo) builds on it with the twelve-month upkeep plan, the project queue ranked with why-now reasoning, and Equipment Watch for your appliances.</p>
       </div>
     </div>
   </section>
@@ -278,7 +278,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>See your own number.</strong> Eave is free for one property and runs in any browser — your first capture takes about five seconds, and the score starts working from there.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -301,7 +301,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>

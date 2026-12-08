@@ -7,10 +7,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eavehome.app', 'app.eavehome.app'] } });
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
     // Cross-domain + conversion: fire a GA4 event on any click through to the app
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href*="app.eavehome.app"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
     });
   </script>
@@ -19,17 +19,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Eave — How much would you pay to actually know? — Eave</title>
   <meta name="description" content="Most people can't answer basic questions about the home they live in. See what not knowing actually costs — and how a home records system closes the gap.">
-  <link rel="canonical" href="https://eavehome.app/why-eave">
+  <link rel="canonical" href="https://eaveproperty.com/why-eave">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://eavehome.app/why-eave">
+  <meta property="og:url" content="https://eaveproperty.com/why-eave">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Why Eave — How much would you pay to actually know? — Eave">
   <meta property="og:description" content="The calm case for a home knowledge base: what not-knowing your own home actually costs, and how eave closes the gap. Free to start.">
-  <meta property="og:image" content="https://eavehome.app/og/why-eave.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/why-eave.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Why Eave — How much would you pay to actually know? — Eave">
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Why Eave — How much would you pay to actually know? — Eave">
   <meta name="twitter:description" content="The calm case for a home knowledge base: what not-knowing your own home actually costs, and how eave closes the gap. Free to start.">
-  <meta name="twitter:image" content="https://eavehome.app/og/why-eave.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/why-eave.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,12 +45,12 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  { "@context":"https://schema.org","@type":"WebPage","name":"Why Eave — How much would you pay to actually know?","description":"Most people can't answer basic questions about the home they live in. See why a home maintenance app is worth it, what not-knowing costs, and how a home records system closes the gap.","url":"https://eavehome.app/why-eave","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eavehome.app/"}}
+  { "@context":"https://schema.org","@type":"WebPage","name":"Why Eave — How much would you pay to actually know?","description":"Most people can't answer basic questions about the home they live in. See why a home maintenance app is worth it, what not-knowing costs, and how a home records system closes the gap.","url":"https://eaveproperty.com/why-eave","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://eavehome.app/"},
-    {"@type":"ListItem","position":2,"name":"Why Eave","item":"https://eavehome.app/why-eave"}
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Why Eave","item":"https://eaveproperty.com/why-eave"}
   ]}
   </script>
 
@@ -166,8 +166,8 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eavehome.app/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -204,8 +204,8 @@
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eavehome.app/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
   <div id="content" tabindex="-1"></div>
 
@@ -346,7 +346,7 @@
       </div>
       <div class="contact-strip" style="margin-top:32px;">
         <p><strong>See it on your own home.</strong> Eave is free for one property and runs in any browser — your first capture takes about five seconds.</p>
-        <a href="https://app.eavehome.app/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
       </div>
     </div>
   </section>
@@ -369,7 +369,7 @@
         <ul class="footer-links">
           <li><span style="color:var(--footer-text);">App Store — soon</span></li>
           <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
-          <li><a href="https://app.eavehome.app">app.eavehome.app</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
           <div class="footer-social-label">FOLLOW</div>
