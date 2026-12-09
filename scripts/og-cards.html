@@ -24,6 +24,15 @@ const CARDS = [
   { name: 'features-place', eyebrow: 'Features · Place intelligence', headline: 'The ground and the county, for any address.' },
   { name: 'features-intelligence', eyebrow: 'Features · Plans and priorities', headline: 'The score, this week, and the year ahead.' },
   { name: 'features-diy-or-pro', eyebrow: 'Features · DIY or pro', headline: 'Do it, learn it, or hire it out.' },
+  // App launch (render with ?only=launch)
+  { launch: true, name: 'get', eyebrow: 'Eave on your phone', headline: 'Get Eave Property for iPhone and Android.' },
+  { launch: true, name: 'support-the-eave-app', eyebrow: 'Support · The Eave Property app', headline: 'Your home, on your phone.' },
+  { launch: true, name: 'support-phone-install-and-sign-in', eyebrow: 'Support · Eave on your phone', headline: 'Install the app and sign in.' },
+  { launch: true, name: 'support-phone-capture-and-scans', eyebrow: 'Support · Eave on your phone', headline: 'Talk, snap and scan on your phone.' },
+  { launch: true, name: 'support-phone-notifications', eyebrow: 'Support · Eave on your phone', headline: 'Reminders and notifications on your phone.' },
+  { launch: true, name: 'support-phone-calendar-and-receipts', eyebrow: 'Support · Eave on your phone', headline: 'Google Calendar and receipts, from your phone.' },
+  { launch: true, name: 'support-phone-subscriptions', eyebrow: 'Support · Eave on your phone', headline: 'Subscribing in the app.' },
+  { launch: true, name: 'support-phone-partners', eyebrow: 'Support · Eave on your phone', headline: 'Eave Partners on your phone.' },
 ];
 
 function wrap(ctx, text, maxW) {
@@ -86,7 +95,7 @@ async function main() {
   const bg = new Image();
   await new Promise((res, rej) => { bg.onload = res; bg.onerror = () => rej(new Error('bg load failed')); bg.src = '/images/opt/hero-bg-blur-1200.webp'; });
   const out = [];
-  for (const card of (new URLSearchParams(location.search).get("only")==="new" ? CARDS.slice(-7) : CARDS)) {
+  for (const card of (((o) => o==="new" ? CARDS.slice(-7) : o==="launch" ? CARDS.filter(c => c.launch) : CARDS)(new URLSearchParams(location.search).get("only")))) {
     const c = document.createElement('canvas'); c.width = W; c.height = H; c.dataset.name = card.name;
     document.getElementById('cards').appendChild(c);
     draw(c.getContext('2d'), bg, card);
