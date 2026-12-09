@@ -190,7 +190,7 @@
         <li>Home projects: descriptions, photos, status updates, notes, and contractor assignments</li>
         <li>Contractor directory: names, contact information, and notes about service providers in your personal network</li>
         <li>Maintenance records: task completions, dates, and associated notes</li>
-        <li>Voice input: audio captured via the voice capture feature, processed locally by your browser and converted to text before transmission to our servers</li>
+        <li>Voice input: voice is turned into text by your device's or browser's speech service (Apple, Google, or your browser maker), on the device when it can be, before the text reaches Eave</li>
       </ul>
 
       <h3>1.2 Information Collected Automatically</h3>
@@ -204,6 +204,7 @@
       <h3>1.3 Information from Third Parties</h3>
       <ul>
         <li>Google OAuth: If you sign in with Google, we receive your name, email address, and profile photo as permitted by your Google account settings</li>
+        <li>Sign in with Apple: If you sign in with Apple, we receive your email address (or an Apple private relay address, if you choose to hide yours) and, if you choose to share it, your name</li>
         <li>Property data services: We may enrich your property profile with publicly available records from third-party data providers (such as ATTOM Data Solutions), including assessor records, ownership history, and structural data</li>
         <li>Weather and environmental data: We retrieve weather forecasts and environmental risk data (including FEMA flood zone information) tied to your property address via third-party APIs</li>
       </ul>
@@ -241,6 +242,7 @@
         <li>Aggregate and anonymize data for internal analytics and product improvement</li>
       </ul>
       <p>We do not sell your personal information, and we do not use your personal information to serve you targeted third-party advertising.</p>
+      <p>Product and marketing email is sent through Loops. Loops receives your email address, your name if you have given it, your Eave user ID and account type, product-email events (such as signing up or reaching a step in setup) that decide which emails you get, and the email address you enter in any waitlist form on our website. We use it to send product and marketing email about Eave, and you can unsubscribe at any time from the link in any of those emails.</p>
       <p>Push notifications (including task reminders, reorder suggestions, and recall and weather alerts) are delivered to your device via Expo's push notification service using a device token. You can disable them at any time in your device's system settings or in Eave's notification settings.</p>
 
       <h2>3. How We Share Your Information</h2>
@@ -251,14 +253,19 @@
         <li>Supabase, Inc. — database hosting, authentication, and file storage</li>
         <li>Vercel Inc. — application and website hosting</li>
         <li>Google LLC — AI language model processing (Google Gemini), OAuth sign-in, and Calendar integration</li>
+        <li>Google LLC — Google Maps Platform and Street View, for maps and street imagery of a property address</li>
+        <li>Apple Inc. — Sign in with Apple</li>
+        <li>Apple Inc. and Google LLC — billing for purchases made in the Eave Property app through the App Store or Google Play</li>
         <li>Stripe, Inc. — payment processing</li>
         <li>RevenueCat, Inc. — mobile subscription management</li>
         <li>Expo (650 Industries, Inc.) — push notification delivery</li>
         <li>Resend — transactional email delivery</li>
         <li>Loops — product and marketing email delivery</li>
         <li>PostHog — product analytics</li>
+        <li>Google LLC — website analytics on eaveproperty.com (Google Analytics)</li>
         <li>Sentry (Functional Software, Inc.) — error monitoring</li>
         <li>Cloudflare, Inc. — domain and network services</li>
+        <li>Notion Labs, Inc. — tracking problem reports you send us</li>
       </ul>
       <p>We also query public and ambient data sources on your behalf to enrich your property profile and to generate risk and weather alerts. These queries involve your property address but no account of yours: ATTOM Data Solutions, FEMA, NOAA and the National Weather Service, the US Census geocoder, the EPA, the USDA, the CPSC, and CAL FIRE.</p>
 
@@ -290,6 +297,8 @@
       <ul>
         <li>Session cookies: required for authentication; deleted when you close your browser</li>
         <li>Persistent cookies: store your preferences and keep you logged in</li>
+        <li>Analytics: PostHog, our product analytics provider, uses a cookie and your browser's local storage to recognize your browser across visits and record how the Services are used</li>
+        <li>Website analytics: Google Analytics sets cookies on eaveproperty.com to measure visits and which links are used</li>
       </ul>
       <p>Most browsers allow you to control cookies through settings. Disabling cookies may impair your ability to use the Services. We do not currently respond to Do Not Track (DNT) signals, but we do not track users across third-party websites.</p>
 
