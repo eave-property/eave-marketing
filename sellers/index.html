@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -50,7 +52,7 @@
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Eave for Sellers", "item": "https://eaveproperty.com/sellers"}]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I start?", "acceptedAnswer": {"@type": "Answer", "text": "The earlier the better; even a year out helps. The six months before you list are worth more than the six weeks. They’re what turn a stressful scramble into a calm handoff."}}, {"@type": "Question", "name": "Do I need my agent to use Eave?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can start on your own today, and Eave captures whatever your agent or inspector points out. If your agent works in Eave, they can start your prep list for you and it’s waiting when you sign in."}}, {"@type": "Question", "name": "Can I pass my home’s record to the buyer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When you sell, you choose when to hand off the home’s record, review what’s included, and confirm. Systems and their service history, projects and materials, contractors, and documents go with the house. Your login, billing, and other properties stay with you. How the hand-off works →"}}, {"@type": "Question", "name": "Does anything transfer automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nothing moves unless you choose to hand it off, and you can export everything you’ve captured at any time, on any plan, to keep your own copy."}}, {"@type": "Question", "name": "What happens once we accept an offer?", "acceptedAnswer": {"@type": "Answer", "text": "Your agent can turn on Escrow Desk for the listing side: a timeline of what you owe the buyer and by when, built from the executed agreement and kept current as dates move. It’s the same $10.99 escrow activation buyers pay, once per home. The offers grid, the repair-request view, and your own timeline page are on the way."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Start free for one home, forever. Add Eave Intelligence for $2.99 a month when you want the full plan: the list ranked by value and effort, and the 12-month schedule. If your agent covers you with a seat, Intelligence is on them."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I start?", "acceptedAnswer": {"@type": "Answer", "text": "The earlier the better; even a year out helps. The six months before you list are worth more than the six weeks. They’re what turn a stressful scramble into a calm handoff."}}, {"@type": "Question", "name": "Do I need my agent to use Eave?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can start on your own today, and Eave captures whatever your agent or inspector points out. If your agent works in Eave, they can start your prep list for you and it’s waiting when you sign in."}}, {"@type": "Question", "name": "Can I pass my home’s record to the buyer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When you sell, you choose when to hand off the home’s record, review what’s included, and confirm. Systems and their service history, projects and materials, contractors, and documents go with the house. Your login, billing, and other properties stay with you. How the hand-off works →"}}, {"@type": "Question", "name": "Does anything transfer automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nothing moves unless you choose to hand it off, and you can export everything you’ve captured at any time, on any plan, to keep your own copy."}}, {"@type": "Question", "name": "What happens once we accept an offer?", "acceptedAnswer": {"@type": "Answer", "text": "If your Partner works in Eave, they can turn on Escrow Desk for the listing side: a timeline of what you owe the buyer and by when, built from the executed agreement and kept current as dates move. It’s $10.99 once per home, and your Partner turns it on. The offers grid, the repair-request view, and your own timeline page are on the way."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Start free for one home, forever. Add Eave Intelligence for $2.99 a month when you want the full plan: the list ranked by value and effort, and the 12-month schedule. If your agent covers you with a seat, Intelligence is on them."}}]}
   </script>
 
   <style>
@@ -280,19 +282,6 @@
     }    /* ── Waitlist email capture form ── */
     .waitlist-form { width: 100%; max-width: 480px; }
     .waitlist-row { display: flex; gap: 8px; }
-    /* App-store "coming soon" badges + browser-first CTA */
-    .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .store-badge {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 8px 16px 8px 12px;
-      background: var(--ink); border-radius: 10px;
-      opacity: .82; cursor: default; user-select: none;
-    }
-    .store-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
-    .store-badge-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-    .store-badge-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: rgba(244,239,230,.55); text-transform: uppercase; }
-    .store-badge-name { font-size: 13px; font-weight: 600; color: var(--bg); }
-    .store-badges-dark .store-badge { background: rgba(255,255,255,.1); border: 1px solid rgba(244,239,230,.18); }
     .cta-fine { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--slate); margin-top: 10px; }
     .waitlist-input {
       flex: 1;
@@ -865,18 +854,6 @@
     #download p { color: rgba(244,239,230,.6); }
     .download-inner { text-align: center; max-width: 640px; margin: 0 auto; }
     .download-fine { font-size: 12px; color: rgba(244,239,230,.35); margin-top: 28px; line-height: 1.7; }
-    /* iOS launch waitlist */
-    .waitlist { max-width: 470px; margin: 30px auto 0; }
-    .waitlist-kicker { font-size: 13px; color: rgba(244,239,230,.78); margin-bottom: 12px; }
-    .wl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: var(--chamfer); border: 1px solid rgba(244,239,230,.28); background: rgba(244,239,230,.96); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
-    .wl-input::placeholder { color: var(--dim); }
-    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
-    .wl-btn { flex: 0 0 auto; white-space: nowrap; }
-    .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .wl-status { font-size: 12px; color: rgba(244,239,230,.9); margin-top: 11px; min-height: 1em; }
-    .wl-form[data-submitted="true"] .wl-row { display: none; }
-    .wl-form[data-submitted="true"] .waitlist-kicker { display: none; }
     .web-app-link {
       color: rgba(244,239,230,.5);
       text-decoration: none;
@@ -1307,6 +1284,7 @@
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1538,7 +1516,7 @@
         <p class="label">Under contract &middot; the listing side of Escrow Desk</p>
         <div class="section-head" style="max-width:760px;">
           <h2>After you accept an offer,<br>know what you owe the buyer, and when.</h2>
-          <p>When you accept an offer, your agent can turn on Escrow Desk for the listing side. Eave reads the executed agreement and lays out what you owe the buyer and by when, next to the buyer&rsquo;s own dates, and keeps it current as extensions land. More of the seller&rsquo;s side is on the way.</p>
+          <p>When you accept an offer, your Partner can turn on Escrow Desk for the listing side. Eave reads the executed agreement and lays out what you owe the buyer and by when, next to the buyer&rsquo;s own dates, and keeps it current as extensions land. More of the seller&rsquo;s side is on the way.</p>
         </div>
       </div>
       <div class="ed-grid fade-in" style="transition-delay:.1s;">
@@ -1551,7 +1529,7 @@
       </div>
       <div class="ed-note"><strong>Eave counts days; it doesn&rsquo;t advise.</strong> Every date carries the label &ldquo;Computed reference dates, from the dates as written,&rdquo; with the document it came from. What to do about a date is between you, your agent, and your attorney.</div>
       <p style="font-size:14px;color:var(--muted);margin-top:18px;max-width:760px;"><strong style="color:var(--ink);">Also on the way:</strong> your own timeline page in your Eave home, so you see what&rsquo;s yours to do without asking.</p>
-      <div class="ed-note"><strong>$10.99 once, when an offer is accepted.</strong> The same escrow activation buyers pay, per home, launch price, whether you or your agent turns it on. Your prep list and your home&rsquo;s record don&rsquo;t need it.</div>
+      <div class="ed-note"><strong>$10.99 once, when an offer is accepted.</strong> Your Partner turns it on for the listing side. Your prep list and your home&rsquo;s record don&rsquo;t need it.</div>
     </div>
   </section>
   <!-- ESCROW-DESK:END -->
@@ -1618,7 +1596,7 @@
           <div style="margin-top:24px;"><a href="/pricing#plans" class="btn btn-outline" style="width:100%;text-align:center;color:var(--bg);border-color:rgba(244,239,230,.35);">Full pricing &rarr;</a></div>
         </div>
       </div>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.7);margin-top:28px;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto;">Under contract, the listing side of Escrow Desk is the same $10.99 escrow activation buyers pay, once per home when an offer is accepted.</p>
+      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.7);margin-top:28px;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto;">Under contract, your Partner can turn on the listing side of Escrow Desk: $10.99 once per home, when an offer is accepted.</p>
     </div>
   </section>
 
@@ -1638,7 +1616,7 @@
         <p class="label">The engine underneath</p>
         <div class="section-head"><h2>Built on the same engine<br>as every Eave.</h2><p>These are the capabilities doing the work on this page. Each one has its own page if you want the detail. <a href="/features" style="color:var(--jade-text);">See how they fit together &rarr;</a></p></div>
       </div>
-      <div class="eng-grid fade-in" style="transition-delay:.1s;"><a href="/features/capture"><strong>Capture</strong><span>Every fix your agent mentions, captured.</span></a><a href="/features/intelligence"><strong>Plans and priorities</strong><span>The prep list, ranked for the time you have.</span></a><a href="/features/diy-or-pro"><strong>DIY or pro</strong><span>Every prep job costed both ways.</span></a><a href="/features/home-knowledge-base"><strong>Home knowledge graph</strong><span>The record that goes with the house.</span></a><a href="/features/documents"><strong>Document intelligence</strong><span>Receipts and permits, read into the systems they prove.</span></a><a href="/features/connected-sources"><strong>Sources</strong><span>Past receipts and orders, found in your inbox.</span></a><a href="/features/product-knowledge"><strong>Product knowledge graph</strong><span>What the maker says about each appliance that conveys.</span></a></div>
+      <div class="eng-grid fade-in" style="transition-delay:.1s;"><a href="/features/capture"><strong>Capture</strong><span>Every fix your agent mentions, captured.</span></a><a href="/features/intelligence"><strong>Plans and priorities</strong><span>The prep list, ranked for the time you have.</span></a><a href="/features/diy-or-pro"><strong>DIY or pro</strong><span>Every prep job costed both ways.</span></a><a href="/features/home-knowledge-base"><strong>Home knowledge graph</strong><span>The record that goes with the house.</span></a><a href="/features/documents"><strong>Document intelligence</strong><span>Receipts and permits, read into the systems they prove.</span></a><a href="/features/connected-sources"><strong>Sources</strong><span>Past receipts and orders, from a receipt photo or your Amazon order file.</span></a><a href="/features/product-knowledge"><strong>Product knowledge graph</strong><span>What the maker says about each appliance that conveys.</span></a></div>
     </div>
   </section>
 
@@ -1651,7 +1629,7 @@
         <div class="home-faq-item"><h3 class="home-faq-q">Do I need my agent to use Eave?</h3><div class="home-faq-a">No. You can start on your own today, and Eave captures whatever your agent or inspector points out. If your agent works in Eave, they can start your prep list for you and it&rsquo;s waiting when you sign in.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Can I pass my home&rsquo;s record to the buyer?</h3><div class="home-faq-a">Yes. When you sell, you choose when to hand off the home&rsquo;s record, review what&rsquo;s included, and confirm. Systems and their service history, projects and materials, contractors, and documents go with the house. Your login, billing, and other properties stay with you. <a href="/support/transferring-your-home">How the hand-off works &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Does anything transfer automatically?</h3><div class="home-faq-a">No. Nothing moves unless you choose to hand it off, and you can export everything you&rsquo;ve captured at any time, on any plan, to keep your own copy.</div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">What happens once we accept an offer?</h3><div class="home-faq-a">Your agent can turn on Escrow Desk for the listing side: a timeline of what you owe the buyer and by when, built from the executed agreement and kept current as dates move. It&rsquo;s the same $10.99 escrow activation buyers pay, once per home. The offers grid, the repair-request view, and your own timeline page are on the way.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">What happens once we accept an offer?</h3><div class="home-faq-a">If your Partner works in Eave, they can turn on Escrow Desk for the listing side: a timeline of what you owe the buyer and by when, built from the executed agreement and kept current as dates move. It&rsquo;s $10.99 once per home, and your Partner turns it on. The offers grid, the repair-request view, and your own timeline page are on the way.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Is it free?</h3><div class="home-faq-a">Start free for one home, forever. Add Eave Intelligence for $2.99 a month when you want the full plan: the list ranked by value and effort, and the 12-month schedule. If your agent covers you with a seat, Intelligence is on them.</div></div>
       </div>
     </div>
@@ -1688,8 +1666,8 @@
           <li><a href="/guides">Guides</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--muted);">App Store — soon</span></li>
-          <li><span style="color:var(--muted);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--muted);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--muted);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -1709,7 +1687,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

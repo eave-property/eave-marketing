@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -58,12 +60,13 @@
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type": "Question", "name": "Do I lose my data if I downgrade?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your records are always available. Only the AI planning features turn off."}},
       {"@type": "Question", "name": "What's the difference between the Upkeep Score and the Upkeep Plan?", "acceptedAnswer": {"@type": "Answer", "text": "The Score is a free health read-out. The Plan is the Intelligence feature that builds your 12-month schedule."}},
-      {"@type": "Question", "name": "How do I cancel or update my card?", "acceptedAnswer": {"@type": "Answer", "text": "Membership page → **Manage Billing** opens the Stripe portal, where you can cancel, update payment, or download invoices."}},
-      {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Refunds aren't self-serve — reach out to support@eaveproperty.com and the team will help."}},
+      {"@type": "Question", "name": "How do I cancel or update my card?", "acceptedAnswer": {"@type": "Answer", "text": "Bought on the web: open Membership, then Manage under Billing & subscription. The Stripe portal opens, where you can cancel, update payment, or download invoices. Bought in the app: cancel in your App Store or Google Play subscription settings."}},
+      {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "For a web purchase, email support@eaveproperty.com from the address on your account. For an App Store or Google Play purchase, ask Apple or Google; we can't refund those for you."}},
       {"@type": "Question", "name": "Can I manage more than one property?", "acceptedAnswer": {"@type": "Answer", "text": "Free and Intelligence each cover one property. Eave Multi-Property is an add-on to Eave Intelligence that covers 2–5 properties on one account: $4.99/mo or $39/yr on top of Intelligence, so $7.99/mo or $63/yr in all. Condition reports and a tenant issue link are on the roadmap. For 6+ properties, Eave Portfolio is on the way — join the waitlist."}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -187,7 +190,7 @@
       <h2>What Free includes</h2>
       <p>Everything you need to keep your home's records in one place, with no time limit:</p>
       <ul><li><strong>Projects</strong> — track and manage all your home work</li><li><strong>Tasks</strong> — a recurring maintenance scheduler</li><li><strong>Systems & Appliances</strong> — a registry with warranty tracking and reminders</li><li><strong>Spaces & Areas</strong> — your home layout and room inventory</li><li><strong>Budgets</strong> — cost tracking and actuals</li><li><strong>Contractors</strong> — your contact book</li><li><strong>Upkeep Score</strong> — a simple 0–100 read on how well your home is being kept up</li></ul>
-      <p>You also get the everyday AI helpers on Free: Quick Capture by typing, document import (inspection reports, manuals, warranties, and insurance pages), Connected Sources including the Gmail receipt scan, "Enrich with AI" on appliances, and shopping-list generation. Voice capture and photo reading are Intelligence features. These run AI but aren't gated by plan — they're only subject to generous daily limits.</p>
+      <p>You also get the everyday AI helpers on Free: Quick Capture by typing, document import (inspection reports, manuals, warranties, and insurance pages), Connected Sources, "Enrich with AI" on appliances, and shopping-list generation. Voice capture and photo reading are Intelligence features. These run AI but aren't gated by plan — they're only subject to generous daily limits.</p>
       <h2>What Eave Intelligence unlocks</h2>
       <p>Intelligence turns your records into a plan:</p>
       <ul><li><strong>Guided project plans</strong> — a few questions, then a plan researched for the job</li><li><strong>Upkeep Plan</strong> — an AI-generated 12-month maintenance schedule</li><li><strong>AI Project Queue</strong> — your projects prioritized, with plain "why now" reasoning</li><li><strong>Materials Estimates</strong> — a DIY cost breakdown per project</li><li><strong>AI Vendor Research</strong> — find local pros for a specific project</li><li><strong>AI calendar tasks</strong> — intelligent seasonal recommendations added to your schedule</li></ul>
@@ -196,9 +199,9 @@
       <p>Eave Intelligence, self-serve:</p>
       <ul><li><strong>$2.99/month</strong></li><li><strong>$24/year</strong> (about $2/month)</li></ul>
       <p>The $49 lifetime option is no longer sold. If you bought it, nothing changes — Early Members keep Intelligence forever.</p>
-      <p>To subscribe, open your profile menu and go to <strong>Membership</strong>, then choose a plan. Checkout runs through Stripe.</p>
+      <p>To subscribe on the web, open the profile menu (your initials, at the bottom of the left sidebar; on a phone, tap ☰ then your name), choose <strong>Membership</strong>, then pick a plan. Checkout runs through Stripe. The Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. When you subscribe in the app, Apple or Google bills you instead, and you manage it in your store's subscription settings. <a href="/support/billing">More on billing &rarr;</a></p>
       <h2>Your records stay yours</h2>
-      <p>We gate the intelligence, never your memory. If you cancel Intelligence or a subscription lapses, everything you've entered — projects, appliances, documents, contractors, history — stays exactly where it is. You simply return to the Free feature set. A lifetime purchase never expires. And at every tier, including Free, you can download a full JSON export of everything you own from <strong>My Account</strong>.</p>
+      <p>We gate the intelligence, never your memory. If you cancel Intelligence or a subscription lapses, everything you've entered — projects, appliances, documents, contractors, history — stays exactly where it is. You simply return to the Free feature set. A lifetime purchase never expires. And at every tier, including Free, you can download a full JSON export of everything you own from <strong>Account &amp; Access</strong>.</p>
       </div>
     </div>
   </section>
@@ -217,11 +220,11 @@
       </div>
       <div class="qa-item">
         <h3>How do I cancel or update my card?</h3>
-        <p>Membership page → <strong>Manage Billing</strong> opens the Stripe portal, where you can cancel, update payment, or download invoices.</p>
+        <p>Bought on the web: open <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>. The Stripe portal opens, where you can cancel, update payment, or download invoices. Bought in the app: cancel in your App Store or Google Play subscription settings.</p>
       </div>
       <div class="qa-item">
         <h3>Can I get a refund?</h3>
-        <p>Refunds aren't self-serve — reach out to support@eaveproperty.com and the team will help.</p>
+        <p>For a web purchase, email support@eaveproperty.com from the address on your account. For an App Store or Google Play purchase, ask Apple or Google; we can't refund those for you.</p>
       </div>
       <div class="qa-item">
         <h3>Can I manage more than one property?</h3>
@@ -237,7 +240,7 @@
       <div class="xlink-grid">
         <a class="xlink-card" href="/support/billing">
           <div class="xlink-title">Billing: subscribing, canceling, and refunds</div>
-          <div class="xlink-desc">How to subscribe through Stripe, manage or cancel your plan, and request a refund.</div>
+          <div class="xlink-desc">How to subscribe, where to manage or cancel your plan, one-time home search charges, and how refunds work.</div>
         </a>
         <a class="xlink-card" href="/support">
           <div class="xlink-title">All help topics</div>
@@ -267,8 +270,8 @@
           <li><a href="/about">About</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -279,7 +282,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
           <a href="/accessibility">Accessibility</a>
           <a href="/delete-account">Delete account</a></div>

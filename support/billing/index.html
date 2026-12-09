@@ -12,13 +12,15 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Billing: subscribing, canceling, and refunds — Eave Support</title>
-  <meta name="description" content="How to subscribe through Stripe, manage or cancel your plan, and request a refund.">
+  <meta name="description" content="How to subscribe, where to manage or cancel your plan, one-time home search charges, and how refunds work.">
   <link rel="canonical" href="https://eaveproperty.com/support/billing">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -28,7 +30,7 @@
   <meta property="og:url" content="https://eaveproperty.com/support/billing">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Billing: subscribing, canceling, and refunds — Eave Support">
-  <meta property="og:description" content="How to subscribe through Stripe, manage or cancel your plan, and request a refund.">
+  <meta property="og:description" content="How to subscribe, where to manage or cancel your plan, one-time home search charges, and how refunds work.">
   <meta property="og:image" content="https://eaveproperty.com/og/support-billing.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,7 +38,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Billing: subscribing, canceling, and refunds — Eave Support">
-  <meta name="twitter:description" content="How to subscribe through Stripe, manage or cancel your plan, and request a refund.">
+  <meta name="twitter:description" content="How to subscribe, where to manage or cancel your plan, one-time home search charges, and how refunds work.">
   <meta name="twitter:image" content="https://eaveproperty.com/og/support-billing.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +47,7 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Billing: subscribing, canceling, and refunds — Eave Support","description":"How to subscribe through Stripe, manage or cancel your plan, and request a refund.","url":"https://eaveproperty.com/support/billing","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Billing: subscribing, canceling, and refunds — Eave Support","description":"How to subscribe, where to manage or cancel your plan, one-time home search charges, and how refunds work.","url":"https://eaveproperty.com/support/billing","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -56,14 +58,15 @@
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-      {"@type": "Question", "name": "Can I switch between monthly and annual?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — use **Manage Billing** to change your plan in the Stripe portal."}},
-      {"@type": "Question", "name": "Where are my receipts?", "acceptedAnswer": {"@type": "Answer", "text": "In the Stripe Customer Portal, under your billing history, via **Manage Billing**."}},
-      {"@type": "Question", "name": "I subscribed on my phone.", "acceptedAnswer": {"@type": "Answer", "text": "Purchases made through a mobile app store are managed in that store's subscription settings rather than the Stripe portal."}},
-      {"@type": "Question", "name": "Does canceling delete my home?", "acceptedAnswer": {"@type": "Answer", "text": "No. Canceling only ends Intelligence. Your home's data stays put, and you can export everything anytime from **My Account**."}},
+      {"@type": "Question", "name": "Can I switch between monthly and annual?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For a plan bought on the web, open Membership, then Manage under Billing & subscription, and change it in the Stripe portal. For a plan bought in the app, change it in your App Store or Google Play subscription settings."}},
+      {"@type": "Question", "name": "Where are my receipts?", "acceptedAnswer": {"@type": "Answer", "text": "For a web purchase, in the Stripe Customer Portal under your billing history: open Membership, then Manage under Billing & subscription. For an App Store or Google Play purchase, Apple or Google sends the receipt."}},
+      {"@type": "Question", "name": "What if I subscribe in the app?", "acceptedAnswer": {"@type": "Answer", "text": "Then Apple or Google bills you, and you manage or cancel it in Apple's subscription settings (https://apps.apple.com/account/subscriptions) or Google Play's (https://play.google.com/store/account/subscriptions), not in Membership. Plans bought on the web, including in your phone's browser, are managed from Membership in the web app."}},
+      {"@type": "Question", "name": "Does canceling delete my home?", "acceptedAnswer": {"@type": "Answer", "text": "No. Canceling only ends Intelligence. Your home's data stays put, and you can export everything anytime from Account & Access."}},
       {"@type": "Question", "name": "Will I lose my data if I go back to Free?", "acceptedAnswer": {"@type": "Answer", "text": "No. You keep all your free features; only the Intelligence-only features (like your AI Upkeep Plan) pause until you resubscribe. Still stuck? Reach us anytime at **support@eaveproperty.com**."}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -175,7 +178,7 @@
     <div class="container">
       <p class="label">Support · Plans &amp; billing</p>
       <h1>Billing: subscribing, canceling, and refunds</h1>
-      <p>How to subscribe through Stripe, manage or cancel your plan, and request a refund.</p>
+      <p>How to subscribe, where to manage or cancel your plan, one-time home search charges, and how refunds work.</p>
     </div>
   </div>
 
@@ -183,26 +186,33 @@
   <section class="support-section">
     <div class="container">
       <div class="doc">
-      <p>Eave Intelligence is an optional upgrade billed through Stripe, and Eave Guardian is coming soon. Here's how to subscribe, change your plan, and handle billing questions — all from one place.</p>
-      <h2>Where billing lives</h2>
-      <p>Open your profile menu (your avatar, bottom-left) and choose <strong>Membership</strong>. This page shows your current plan and every billing action.</p>
-      <h2>How to subscribe</h2>
-      <ol><li>Go to <strong>Membership</strong>.</li><li>Pick the plan that fits you:</li></ol>
-      <ul><li><strong>Eave Intelligence — Monthly</strong> — $2.99/mo</li><li><strong>Eave Intelligence — Annual</strong> — $24/yr (about $2/mo)</li><li><strong>Eave Guardian — Monthly</strong> — $24.99/mo</li><li><strong>Eave Guardian — Annual</strong> — $199/yr</li></ul>
-      <p>The $49 lifetime option is no longer sold. If you bought it, nothing changes — Early Members keep Intelligence forever.</p>
-      <ol><li>You'll be taken to <strong>Stripe Checkout</strong> to enter payment details.</li><li>After payment, you're returned to Eave with your plan already active.</li></ol>
+      <p>Eave Intelligence is an optional upgrade. Buy it on the web through Stripe. The Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. When you subscribe in the app, you buy through your App Store or Google Play account instead. Eave Guardian is coming soon and can't be bought yet.</p>
+      <h2>Where you subscribed decides where you manage it</h2>
+      <ul><li><strong>Bought on the web</strong> at app.eaveproperty.com: open the profile menu (your initials, at the bottom of the left sidebar; on a phone, tap ☰ then your name) and choose <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>, to change plans, update your card, download receipts or cancel.</li><li><strong>Bought in the iPhone app:</strong> Settings → your name → Subscriptions, or <a href="https://apps.apple.com/account/subscriptions">Apple's subscription settings</a>. Apple handles refunds.</li><li><strong>Bought in the Android app:</strong> Google Play → Payments &amp; subscriptions, or <a href="https://play.google.com/store/account/subscriptions">Google Play's subscription settings</a>. Google handles refunds.</li></ul>
+      <p>Your plan works on every device either way. It's one account on the web and in the app.</p>
+      <h2>How to subscribe on the web</h2>
+      <ol><li>Open the profile menu and choose <strong>Membership</strong>.</li><li>Pick the plan that fits you:</li></ol>
+      <ul><li><strong>Eave Intelligence — Monthly</strong> — $2.99/mo</li><li><strong>Eave Intelligence — Annual</strong> — $24/yr (about $2/mo)</li></ul>
+      <ol start="3"><li>You'll be taken to <strong>Stripe Checkout</strong> to enter payment details.</li><li>After payment, you're returned to Eave with your plan already active.</li></ol>
       <p>Your free features — projects, tasks, appliances, spaces, budgets, contractors, and your Upkeep Score — stay free and are never affected by upgrading.</p>
-      <h2>How to manage or cancel</h2>
-      <p>On the <strong>Membership</strong> page, choose <strong>Manage Billing</strong>. This opens the <strong>Stripe Customer Portal</strong>, where you can:</p>
-      <ul><li>cancel your subscription</li><li>update your card</li><li>view and download past invoices</li></ul>
+      <h2>Buying in the app</h2>
+      <p>The Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. When you subscribe in the app, Intelligence ($2.99 a month or $24 a year) and a home search ($3.99 a month) are bought through your App Store or Google Play account. The store bills you, sends the receipt, and handles cancelling and refunds. The $39.99 paid-once search is bought on the web.</p>
+      <h2>How to manage or cancel on the web</h2>
+      <p>On the <strong>Membership</strong> page, choose <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>. This opens the <strong>Stripe Customer Portal</strong>, where you can:</p>
+      <ul><li>switch between monthly and annual</li><li>cancel your subscription</li><li>update your card</li><li>view and download past invoices</li></ul>
       <p>When you cancel, your plan returns to Free. If a payment fails, you keep your plan's features during a short grace period before anything changes, so a temporary card hiccup won't lock you out.</p>
+      <p>Deleting your Eave account doesn't cancel a subscription bought through the App Store or Google Play. Cancel it in your store's subscription settings first.</p>
       <p>If you're an Early Member on the legacy lifetime plan, there's nothing to cancel — it never expires.</p>
+      <h2>One-time charges for a home search</h2>
+      <p>A home search in <a href="/buyers">Eave for Buyers</a> is $3.99 a month for the whole process, from the hunt through escrow. These charges are paid once, not every month:</p>
+      <ul><li><strong>$39.99 paid-once search</strong> — the whole hunt and the whole escrow up front, with no term and no expiry. Bought on the web only.</li><li><strong>$19.99 conversion at close</strong> — on either kind of search, carries it into your home in Residential Upkeep, already set up.</li><li><strong>$0.99 for 5 more document reads</strong> on a search.</li></ul>
+      <p>A one-time charge doesn't renew, so there's nothing to cancel. Escrow Desk is turned on by a Partner who works in Eave, for $10.99 once per home, per side. Turning it on yourself is coming soon. <a href="/pricing#buyers-plan">Search prices &rarr;</a></p>
       <h2>A note for Early Members</h2>
-      <p>The $49 lifetime Intelligence purchase is no longer sold. If you bought it before it retired, nothing changes for you: you're grandfathered as an <strong>Early Member</strong> and keep Intelligence forever, at no additional cost. New pricing and plans, including Eave Guardian, apply to new signups only.</p>
+      <p>The $49 lifetime Intelligence purchase is no longer sold. If you bought it before it retired, nothing changes for you: you're grandfathered as an <strong>Early Member</strong> and keep Intelligence forever, at no additional cost.</p>
       <h2>Promo codes</h2>
-      <p>If you have a promo code, enter it on the payment screen in Stripe Checkout. The discount is applied before you confirm, so you'll see the adjusted price before paying.</p>
+      <p>Promo codes work on the web only. Enter yours on the payment screen in Stripe Checkout. The discount is applied before you confirm, so you'll see the adjusted price before paying.</p>
       <h2>How refunds work</h2>
-      <p>Eave doesn't have a self-serve refund button. If you'd like a refund, email us at <strong>support@eaveproperty.com</strong> and we'll take care of it directly. Please include the email address on your account so we can find your billing record.</p>
+      <p>For a web purchase, email <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a> from the address on your account. For an App Store or Google Play purchase, ask Apple or Google; we can't refund those for you.</p>
       <h2>A note on Eave Pro</h2>
       <p><strong>Eave Pro</strong> (hands-on concierge services like a Home Audit or Seasonal Manager) is a separate, waitlist-only offering. Its buttons say <strong>Join Waitlist</strong> — there's no automated checkout, and it's billed and arranged by our team, not through the steps above.</p>
       </div>
@@ -215,19 +225,19 @@
       <div class="section-header"><p class="label">Common questions</p><h2>Quick answers</h2></div>
       <div class="qa-item">
         <h3>Can I switch between monthly and annual?</h3>
-        <p>Yes — use <strong>Manage Billing</strong> to change your plan in the Stripe portal.</p>
+        <p>Yes. For a plan bought on the web, open <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>, and change it in the Stripe portal. For a plan bought in the app, change it in your App Store or Google Play subscription settings.</p>
       </div>
       <div class="qa-item">
         <h3>Where are my receipts?</h3>
-        <p>In the Stripe Customer Portal, under your billing history, via <strong>Manage Billing</strong>.</p>
+        <p>For a web purchase, in the Stripe Customer Portal under your billing history: open <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>. For an App Store or Google Play purchase, Apple or Google sends the receipt.</p>
       </div>
       <div class="qa-item">
-        <h3>I subscribed on my phone.</h3>
-        <p>Purchases made through a mobile app store are managed in that store's subscription settings rather than the Stripe portal.</p>
+        <h3>What if I subscribe in the app?</h3>
+        <p>Then Apple or Google bills you, and you manage or cancel it in <a href="https://apps.apple.com/account/subscriptions">Apple's subscription settings</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play's</a>, not in Membership. Plans bought on the web, including in your phone's browser, are managed from <strong>Membership</strong> in the web app.</p>
       </div>
       <div class="qa-item">
         <h3>Does canceling delete my home?</h3>
-        <p>No. Canceling only ends Intelligence. Your home's data stays put, and you can export everything anytime from <strong>My Account</strong>.</p>
+        <p>No. Canceling only ends Intelligence. Your home's data stays put, and you can export everything anytime from <strong>Account &amp; Access</strong>.</p>
       </div>
       <div class="qa-item">
         <h3>Will I lose my data if I go back to Free?</h3>
@@ -273,8 +283,8 @@
           <li><a href="/about">About</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -285,7 +295,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
           <a href="/accessibility">Accessibility</a>
           <a href="/delete-account">Delete account</a></div>

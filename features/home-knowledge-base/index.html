@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -280,19 +282,6 @@
     }    /* ── Waitlist email capture form ── */
     .waitlist-form { width: 100%; max-width: 480px; }
     .waitlist-row { display: flex; gap: 8px; }
-    /* App-store "coming soon" badges + browser-first CTA */
-    .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .store-badge {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 8px 16px 8px 12px;
-      background: var(--ink); border-radius: 10px;
-      opacity: .82; cursor: default; user-select: none;
-    }
-    .store-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
-    .store-badge-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-    .store-badge-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: rgba(244,239,230,.55); text-transform: uppercase; }
-    .store-badge-name { font-size: 13px; font-weight: 600; color: var(--bg); }
-    .store-badges-dark .store-badge { background: rgba(255,255,255,.1); border: 1px solid rgba(244,239,230,.18); }
     .cta-fine { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--slate); margin-top: 10px; }
     .waitlist-input {
       flex: 1;
@@ -865,18 +854,6 @@
     #download p { color: rgba(244,239,230,.6); }
     .download-inner { text-align: center; max-width: 640px; margin: 0 auto; }
     .download-fine { font-size: 12px; color: rgba(244,239,230,.35); margin-top: 28px; line-height: 1.7; }
-    /* iOS launch waitlist */
-    .waitlist { max-width: 470px; margin: 30px auto 0; }
-    .waitlist-kicker { font-size: 13px; color: rgba(244,239,230,.78); margin-bottom: 12px; }
-    .wl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: var(--chamfer); border: 1px solid rgba(244,239,230,.28); background: rgba(244,239,230,.96); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
-    .wl-input::placeholder { color: var(--dim); }
-    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
-    .wl-btn { flex: 0 0 auto; white-space: nowrap; }
-    .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .wl-status { font-size: 12px; color: rgba(244,239,230,.9); margin-top: 11px; min-height: 1em; }
-    .wl-form[data-submitted="true"] .wl-row { display: none; }
-    .wl-form[data-submitted="true"] .waitlist-kicker { display: none; }
     .web-app-link {
       color: rgba(244,239,230,.5);
       text-decoration: none;
@@ -1385,6 +1362,7 @@
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1509,7 +1487,7 @@
     <div class="section-photo-bg" aria-hidden="true"><img src="/images/opt/problem-bg-1400.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="section-frost"></div>
     <div class="container">
-      <div class="fade-in"><p class="label">The connections</p><div class="section-head"><h2>Most records are lists.<br>A house isn&rsquo;t.</h2><p>Most people can&rsquo;t answer basic questions about the home they live in: the furnace filter size, when the water heater went in, who fixed the roof, which company to call when the power goes out on a Sunday night. The answers exist. They&rsquo;re just scattered across a drawer, an inbox, and a folder from closing.</p><p style="margin-top:14px;">Eave keeps them in one record per property, and it links them. A fact isn&rsquo;t filed in a list; it&rsquo;s attached to the thing it&rsquo;s about, and that thing is attached to everything that touches it. Here&rsquo;s the water heater:</p></div></div><div class="flow fade-in" style="transition-delay:.1s;"><div class="flow-step"><span class="flow-num">01</span><a class="flow-cap" href="/features/documents">Documents</a><h3>Its age</h3><p>A Rheem, 11 years old, read from the inspection or entered by you, and marked with where that came from.</p></div><div class="flow-step"><span class="flow-num">02</span><a class="flow-cap" href="/features/connected-sources">Sources</a><h3>Its receipt</h3><p>The Gmail scan or a receipt photo added it to the home&rsquo;s registry, matched by model number, then by name.</p></div><div class="flow-step"><span class="flow-num">03</span><a class="flow-cap" href="/features/product-knowledge">Product knowledge</a><h3>Its manual</h3><p>The manual and warranty card, read into upkeep intervals and the date the warranty ends.</p></div><div class="flow-step"><span class="flow-num">04</span><a class="flow-cap" href="/features/diy-or-pro">DIY or pro</a><h3>The plumber who serviced it</h3><p>Saved in your contractors with a phone number, tied to the work they did, so &ldquo;who do I call?&rdquo; has an answer.</p></div><div class="flow-step"><span class="flow-num">05</span><a class="flow-cap" href="/features/intelligence">Plans and priorities</a><h3>Its next flush</h3><p>&ldquo;Flush water heater tank, annual&rdquo; sits on the record as suggested upkeep. One tap adds it to your plan.</p></div><div class="flow-step"><span class="flow-num">06</span><a class="flow-cap" href="/features/place">Place</a><h3>The utility behind it</h3><p>Intermountain Gas, found from your address and linked as the company that serves it.</p></div></div><p class="pull fade-in">You answer it once, and the home remembers. Everything else on this page is how.</p>
+      <div class="fade-in"><p class="label">The connections</p><div class="section-head"><h2>Most records are lists.<br>A house isn&rsquo;t.</h2><p>Most people can&rsquo;t answer basic questions about the home they live in: the furnace filter size, when the water heater went in, who fixed the roof, which company to call when the power goes out on a Sunday night. The answers exist. They&rsquo;re just scattered across a drawer, an inbox, and a folder from closing.</p><p style="margin-top:14px;">Eave keeps them in one record per property, and it links them. A fact isn&rsquo;t filed in a list; it&rsquo;s attached to the thing it&rsquo;s about, and that thing is attached to everything that touches it. Here&rsquo;s the water heater:</p></div></div><div class="flow fade-in" style="transition-delay:.1s;"><div class="flow-step"><span class="flow-num">01</span><a class="flow-cap" href="/features/documents">Documents</a><h3>Its age</h3><p>A Rheem, 11 years old, read from the inspection or entered by you, and marked with where that came from.</p></div><div class="flow-step"><span class="flow-num">02</span><a class="flow-cap" href="/features/connected-sources">Sources</a><h3>Its receipt</h3><p>A receipt photo added it to the home&rsquo;s registry, matched by model number, then by name.</p></div><div class="flow-step"><span class="flow-num">03</span><a class="flow-cap" href="/features/product-knowledge">Product knowledge</a><h3>Its manual</h3><p>The manual and warranty card, read into upkeep intervals and the date the warranty ends.</p></div><div class="flow-step"><span class="flow-num">04</span><a class="flow-cap" href="/features/diy-or-pro">DIY or pro</a><h3>The plumber who serviced it</h3><p>Saved in your contractors with a phone number, tied to the work they did, so &ldquo;who do I call?&rdquo; has an answer.</p></div><div class="flow-step"><span class="flow-num">05</span><a class="flow-cap" href="/features/intelligence">Plans and priorities</a><h3>Its next flush</h3><p>&ldquo;Flush water heater tank, annual&rdquo; sits on the record as suggested upkeep. One tap adds it to your plan.</p></div><div class="flow-step"><span class="flow-num">06</span><a class="flow-cap" href="/features/place">Place</a><h3>The utility behind it</h3><p>Intermountain Gas, found from your address and linked as the company that serves it.</p></div></div><p class="pull fade-in">You answer it once, and the home remembers. Everything else on this page is how.</p>
     </div>
   </section>
 
@@ -1541,7 +1519,7 @@
 
   <section id="records">
     <div class="container">
-      <div class="fade-in"><p class="label">Documents, receipts &amp; sources</p><div class="section-head"><h2>Every fact knows<br>where it came from.</h2><p>The record isn&rsquo;t just what&rsquo;s true about the house. It&rsquo;s who said so. Each fact carries its source, like &ldquo;The seller &middot; Aug 11&rdquo; or &ldquo;Public records&rdquo;, so you can tell what came from paperwork, what came from you, and what Eave found.</p></div></div><div class="ed-grid fade-in" style="transition-delay:.1s;"><div class="ed-card"><div class="ed-num">01</div><h3>Documents, filed onto what they describe</h3><p>The inspection, the manuals, the declarations page, the permits. Eave reads each one and attaches what it finds to the right system, space, or service. Up to 100 MB a file; 1 GB of storage on Free, 10 GB on Intelligence.</p><a class="ed-link" href="/features/documents">DOCUMENT INTELLIGENCE &rarr;</a></div><div class="ed-card"><div class="ed-num">02</div><h3>Receipts become records</h3><p>Scan your inbox or photograph a receipt. Once you confirm it, what you bought joins the registry, the appliance, the tools, the materials, matched to what&rsquo;s already there by model number, then by name.</p><a class="ed-link" href="/features/connected-sources">SOURCES &rarr;</a></div><div class="ed-card"><div class="ed-num">03</div><h3>Needs a decision</h3><p>When the inspection and the disclosure disagree on the roof&rsquo;s age, Eave changes nothing and shows you both. Use one, keep both as a range, or dismiss it.</p><a class="ed-link" href="/features/documents">HOW CONFLICTS WORK &rarr;</a></div></div><div class="crop-row fade-in" style="transition-delay:.15s;grid-template-columns:repeat(2,1fr);"><figure class="device"><div class="device-crop"><div class="tag">Utilities &middot; electric</div><img src="/images/opt/crop-found-by-eave.webp" width="701" height="240" loading="lazy" decoding="async" alt="An Idaho Power utility card marked Found by Eave, check the number once, serving the electrical panel, with a link to a system or space"></div><figcaption class="shot-caption">Found by Eave, and marked that way.</figcaption></figure><figure class="device"><div class="device-crop"><div class="tag">Utilities &middot; internet</div><img src="/images/opt/crop-empty-state.webp" width="702" height="203" loading="lazy" decoding="async" alt="An empty internet card asking who do you call when the internet drops, with Find it for me, Scan a bill, Add manually, and I don&rsquo;t have this"></div><figcaption class="shot-caption">Not found yet? Find it, scan a bill, or type it.</figcaption></figure></div>
+      <div class="fade-in"><p class="label">Documents, receipts &amp; sources</p><div class="section-head"><h2>Every fact knows<br>where it came from.</h2><p>The record isn&rsquo;t just what&rsquo;s true about the house. It&rsquo;s who said so. Each fact carries its source, like &ldquo;The seller &middot; Aug 11&rdquo; or &ldquo;Public records&rdquo;, so you can tell what came from paperwork, what came from you, and what Eave found.</p></div></div><div class="ed-grid fade-in" style="transition-delay:.1s;"><div class="ed-card"><div class="ed-num">01</div><h3>Documents, filed onto what they describe</h3><p>The inspection, the manuals, the declarations page, the permits. Eave reads each one and attaches what it finds to the right system, space, or service. Up to 100 MB a file; 1 GB of storage on Free, 10 GB on Intelligence.</p><a class="ed-link" href="/features/documents">DOCUMENT INTELLIGENCE &rarr;</a></div><div class="ed-card"><div class="ed-num">02</div><h3>Receipts become records</h3><p>Photograph a receipt. Once you confirm it, what you bought joins the registry, the appliance, the tools, the materials, matched to what&rsquo;s already there by model number, then by name.</p><a class="ed-link" href="/features/connected-sources">SOURCES &rarr;</a></div><div class="ed-card"><div class="ed-num">03</div><h3>Needs a decision</h3><p>When the inspection and the disclosure disagree on the roof&rsquo;s age, Eave changes nothing and shows you both. Use one, keep both as a range, or dismiss it.</p><a class="ed-link" href="/features/documents">HOW CONFLICTS WORK &rarr;</a></div></div><div class="crop-row fade-in" style="transition-delay:.15s;grid-template-columns:repeat(2,1fr);"><figure class="device"><div class="device-crop"><div class="tag">Utilities &middot; electric</div><img src="/images/opt/crop-found-by-eave.webp" width="701" height="240" loading="lazy" decoding="async" alt="An Idaho Power utility card marked Found by Eave, check the number once, serving the electrical panel, with a link to a system or space"></div><figcaption class="shot-caption">Found by Eave, and marked that way.</figcaption></figure><figure class="device"><div class="device-crop"><div class="tag">Utilities &middot; internet</div><img src="/images/opt/crop-empty-state.webp" width="702" height="203" loading="lazy" decoding="async" alt="An empty internet card asking who do you call when the internet drops, with Find it for me, Scan a bill, Add manually, and I don&rsquo;t have this"></div><figcaption class="shot-caption">Not found yet? Find it, scan a bill, or type it.</figcaption></figure></div>
     </div>
   </section>
 
@@ -1592,7 +1570,7 @@
   <!-- ═══ MORE OF THE ENGINE ═══ -->
   <section id="more" class="alt">
     <div class="container">
-      <div class="fade-in"><p class="label">The rest of the engine</p><div class="section-head"><h2>Every capability feeds the others.</h2><p>Each one is useful alone. Together they&rsquo;re why a receipt in your inbox ends up as a reminder in your plan. <a href="/features" style="color:var(--jade-text);">See how they fit together &rarr;</a></p></div></div>
+      <div class="fade-in"><p class="label">The rest of the engine</p><div class="section-head"><h2>Every capability feeds the others.</h2><p>Each one is useful alone. Together they&rsquo;re why a receipt you snap ends up as a reminder in your plan. <a href="/features" style="color:var(--jade-text);">See how they fit together &rarr;</a></p></div></div>
       <div class="cap-mini fade-in" style="transition-delay:.1s;"><a href="/features/connected-sources"><span class="k">Bring it in</span><strong>Sources</strong><span class="d">Accounts you link and things you hand over, read into the record, with you reviewing what gets saved.</span></a><a href="/features/capture"><span class="k">Bring it in</span><strong>Capture</strong><span class="d">Say it, snap it, or type it.</span></a><a href="/features/documents"><span class="k">Bring it in</span><strong>Document intelligence</strong><span class="d">Any document, recognized and read into facts filed where they belong, with every version kept.</span></a><a href="/features/product-knowledge"><span class="k">Know the home</span><strong>Product knowledge graph</strong><span class="d">What the maker says about your exact model: its upkeep schedule, known issues by age, and parts.</span></a><a href="/features/place"><span class="k">Know the home</span><strong>Place intelligence</strong><span class="d">The ground and the county for any address: flood, fire, and seismic zones, soil, utilities, and taxes, each with its source.</span></a><a href="/features/intelligence"><span class="k">Decide what&rsquo;s next</span><strong>Plans and priorities</strong><span class="d">The Upkeep Score, a 12-month plan, and one ranked list of what needs you this week.</span></a><a href="/features/diy-or-pro"><span class="k">Decide what&rsquo;s next</span><strong>DIY or pro</strong><span class="d">Do it yourself, learn how, or hire it out: materials, tutorials, and local pros for every job.</span></a></div>
     </div>
   </section>
@@ -1628,8 +1606,8 @@
           <li><a href="/guides">Guides</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--muted);">App Store — soon</span></li>
-          <li><span style="color:var(--muted);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--muted);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--muted);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -1649,7 +1627,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

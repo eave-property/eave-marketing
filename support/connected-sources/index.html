@@ -12,13 +12,15 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connected sources: email receipts — Eave Support</title>
-  <meta name="description" content="Connect Gmail so Eave reads your order emails — no store password ever required.">
+  <title>Connected sources: receipts, orders and calendars — Eave Support</title>
+  <meta name="description" content="Snap a receipt and Eave reads the store, the date and each item. Import your Amazon order history from the file Amazon gives you. No store password, ever.">
   <link rel="canonical" href="https://eaveproperty.com/support/connected-sources">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -27,16 +29,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eaveproperty.com/support/connected-sources">
   <meta property="og:site_name" content="Eave">
-  <meta property="og:title" content="Connected sources: email receipts — Eave Support">
-  <meta property="og:description" content="Connect Gmail so Eave reads your order emails — no store password ever required.">
+  <meta property="og:title" content="Connected sources: receipts, orders and calendars — Eave Support">
+  <meta property="og:description" content="Snap a receipt and Eave reads the store, the date and each item. Import your Amazon order history from the file Amazon gives you. No store password, ever.">
   <meta property="og:image" content="https://eaveproperty.com/og/support-connected-sources.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Connected sources: email receipts — Eave Support">
+  <meta property="og:image:alt" content="Connected sources: receipts, orders and calendars — Eave Support">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Connected sources: email receipts — Eave Support">
-  <meta name="twitter:description" content="Connect Gmail so Eave reads your order emails — no store password ever required.">
+  <meta name="twitter:title" content="Connected sources: receipts, orders and calendars — Eave Support">
+  <meta name="twitter:description" content="Snap a receipt and Eave reads the store, the date and each item. Import your Amazon order history from the file Amazon gives you. No store password, ever.">
   <meta name="twitter:image" content="https://eaveproperty.com/og/support-connected-sources.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,26 +47,27 @@
   <link rel="stylesheet" href="/assets/support.css">
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Connected sources: email receipts — Eave Support","description":"Connect Gmail so Eave reads your order emails — no store password ever required.","url":"https://eaveproperty.com/support/connected-sources","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Connected sources: receipts, orders and calendars — Eave Support","description":"Snap a receipt and Eave reads the store, the date and each item. Import your Amazon order history from the file Amazon gives you. No store password, ever.","url":"https://eaveproperty.com/support/connected-sources","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
     {"@type":"ListItem","position":2,"name":"Support","item":"https://eaveproperty.com/support"},
-    {"@type":"ListItem","position":3,"name":"Connected sources: email receipts","item":"https://eaveproperty.com/support/connected-sources"}
+    {"@type":"ListItem","position":3,"name":"Connected sources: receipts, orders and calendars","item":"https://eaveproperty.com/support/connected-sources"}
   ]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-      {"@type": "Question", "name": "Can I connect my Home Depot account?", "acceptedAnswer": {"@type": "Answer", "text": "No store login is needed or collected. Connect Gmail and Eave reads your order emails."}},
-      {"@type": "Question", "name": "Is this a free feature?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connecting sources and scanning your inbox are available on the free plan."}},
-      {"@type": "Question", "name": "What if my browser scan finds a wrong receipt?", "acceptedAnswer": {"@type": "Answer", "text": "Just skip it in the preview. Only receipts you confirm are saved."}},
-      {"@type": "Question", "name": "Can I import Amazon without Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — upload an exported Amazon order-history file (.csv or .txt) with **Import order file**."}},
-      {"@type": "Question", "name": "How many emails does one scan check?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 30 messages per run. Run it again anytime to check more."}},
-      {"@type": "Question", "name": "Can I remove or re-scan a connected source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Manage your connections anytime from the Sources tab or the Connected Sources link in your profile menu. If a scan isn't finding what you expect, or you'd like it to look at more messages, reach out at **support@eaveproperty.com**."}}
+      {"@type": "Question", "name": "Can I connect my Home Depot account?", "acceptedAnswer": {"@type": "Answer", "text": "No store login is needed or collected. Snap the receipt and Eave reads the store, the date and each item."}},
+      {"@type": "Question", "name": "Is this a free feature?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Receipt scans, order-file imports, calendars, pro profiles and SmartThings all work on the free plan."}},
+      {"@type": "Question", "name": "What if Eave misreads a receipt?", "acceptedAnswer": {"@type": "Answer", "text": "Discard it. Nothing from a receipt saves until you press **Save**."}},
+      {"@type": "Question", "name": "How do I import my Amazon orders?", "acceptedAnswer": {"@type": "Answer", "text": "Request your order history from Amazon (Account → Request My Data), then upload the file (.csv or .txt) with **Import order file**. Orders save as soon as the file is read, and importing the same file again adds them again."}},
+      {"@type": "Question", "name": "Does Google Calendar read my events?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works one way: Eave adds its tasks to a calendar named Eave in your Google Calendar and reads nothing else. Using Apple Calendar or Outlook? Download the .ics file instead, and download it again after your plan changes."}},
+      {"@type": "Question", "name": "Can I disconnect a source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Manage your sources anytime from the Sources page or the Connected Sources link in the menu under your initials. Disconnecting makes Eave forget the source and stop reading it; what it already imported stays. If something isn't coming in the way you expect, reach out at **support@eaveproperty.com**."}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -166,7 +169,7 @@
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/support">Support</a></li>
-        <li><span aria-current="page">Connected sources: email receipts</span></li>
+        <li><span aria-current="page">Connected sources: receipts, orders and calendars</span></li>
       </ol>
     </div>
   </div>
@@ -175,8 +178,8 @@
   <div class="page-hero">
     <div class="container">
       <p class="label">Support · Importing documents &amp; records</p>
-      <h1>Connected sources: email receipts</h1>
-      <p>Connect Gmail so Eave reads your order emails — no store password ever required.</p>
+      <h1>Connected sources: receipts, orders and calendars</h1>
+      <p>Snap a receipt and Eave reads the store, the date and each item. Import your Amazon order history from the file Amazon gives you. No store password, ever.</p>
     </div>
   </div>
 
@@ -184,20 +187,20 @@
   <section class="support-section">
     <div class="container">
       <div class="doc">
-      <p>Eave is your home's memory, so it helps to remember what you've bought for your home — appliances, filters, warranties. Instead of asking you to log in to every store, Eave reads the order emails that are already in your inbox, and always shows you what it found before saving anything.</p>
-      <h2>Connect your email</h2>
-      <ol><li>Go to <strong>Sources</strong> in the sidebar (under People & Sources).</li><li>Under <strong>Email & receipts</strong>, choose your provider:</li></ol>
-      <ul><li><strong>Gmail</strong> — connect with your Google sign-in, then use <strong>Scan inbox</strong>.</li><li><strong>Outlook</strong> — marked <strong>coming soon</strong> and not yet available. Check back later.</li></ul>
-      <ol><li>When you scan, Eave looks for appliance receipts, contractor invoices, warranty emails, and purchase history.</li></ol>
-      <p>Each scan reviews up to 30 messages at a time. That keeps things quick and easy to check.</p>
-      <figure class="device"><div class="device-crop"><div class="tag">Sources · Email & receipts</div><img src="/images/opt/crop-gmail-card.webp" width="514" height="316" loading="lazy" decoding="async" alt="Email and receipts source card: Gmail live with 132 items found"></div><figcaption class="shot-caption">Gmail, once connected, keeps reading for receipts and warranties.</figcaption></figure>
-      <h2>Preview before anything is saved</h2>
-      <p>Nothing goes into your home from an email scan until you say so. For every receipt Eave finds, it shows you a summary and you <strong>confirm or skip</strong> it, one by one. Imported appliances and contractors get the same review step. If Eave misreads something, you can skip it — your home's record only holds what you've approved.</p>
-      <figure class="device"><div class="device-crop"><div class="tag">Sources · Waiting for review</div><img src="/images/opt/crop-review-bar.webp" width="1200" height="57" loading="lazy" decoding="async" alt="Last sync two hours ago; Gmail found three new receipts waiting for review, with Review 3 found and Sync all buttons"></div><figcaption class="shot-caption">Nothing saves until you review it.</figcaption></figure>
+      <p>Eave is your home's memory, so it helps to remember what you've bought for your home — appliances, filters, warranties. Instead of asking you to log in to every store, Eave reads the receipts and order files you hand it.</p>
+      <h2>Where to find Sources</h2>
+      <p>Go to <strong>Sources</strong> in the sidebar, under Memory. The <strong>Connected Sources</strong> link in the menu under your initials opens the same page.</p>
+      <h2>Snap a receipt</h2>
+      <p>Under <strong>Email and receipts</strong>, choose <strong>Scan a receipt photo</strong>, then <strong>Open camera</strong>. Take a picture of a receipt or invoice, or pick a photo of one, and Eave reads the store, the date, the prices and each item, including appliance details. You <strong>Save</strong> it or <strong>Discard</strong> it. Nothing from a receipt goes into your home until you save it.</p>
+      <h2>Import your Amazon order history</h2>
+      <p>Under <strong>Purchases</strong>, Amazon takes the order-history file Amazon gives you. Request it from Amazon (Account → Request My Data), then upload it (.csv or .txt) with <strong>Import order file</strong>. Eave imports every home-related purchase. There's no review step for a file: orders save as soon as it's read, and importing the same file again adds them again.</p>
+      <h2>Calendars</h2>
+      <ul><li><strong>Google Calendar</strong> — connect with your Google sign-in. It works one way: Eave adds your maintenance tasks to a calendar named Eave and reads nothing else in your calendar. Press <strong>Sync now</strong> after your plan changes.</li><li><strong>Apple Calendar / .ics</strong> — download an .ics file for Apple Calendar, Outlook or any calendar app. It's a snapshot, so download it again after your plan changes.</li></ul>
+      <h2>Pros and smart home</h2>
+      <ul><li><strong>Pros and marketplaces</strong> — paste a Thumbtack, Angi, Yelp or Houzz profile link. Eave pulls in the contact details, specialty and ratings, and you confirm them before they save to your contractors. No login needed.</li><li><strong>SmartThings</strong> — a one-time import of your device inventory: names, manufacturers and models. You pick which devices to keep before anything saves, and they land in Appliances.</li></ul>
+      <p>Outlook, Google Home / Nest and Amazon Alexa are marked <strong>coming soon</strong> and aren't available yet.</p>
       <h2>Why there&#x27;s no Home Depot or Lowe&#x27;s login</h2>
-      <p>You'll see <strong>Home Depot</strong>, <strong>Lowe's</strong>, and <strong>Amazon</strong> listed under Purchases, but Eave never asks for a store password. Here's how those work:</p>
-      <ul><li><strong>Home Depot and Lowe's</strong> — order-confirmation emails import automatically once Gmail is connected. The card reads "via email scan."</li><li><strong>Amazon</strong> — imports through your Gmail scan, or you can upload an order-history file (Account → Request my data) using <strong>Import order file</strong>.</li></ul>
-      <p>So the mechanism is email receipts, your secure Google connection, and file import — not a stored store password. A direct store account link is described only as a future possibility "when the retailer allows it." Your retail purchases are captured the same safe way regardless.</p>
+      <p>Eave never asks for a store password. For Home Depot, Lowe's or any other store, snap the receipt. For Amazon, upload the order-history file. Either way, your purchases come in without Eave ever holding a store login.</p>
       </div>
     </div>
   </section>
@@ -208,27 +211,27 @@
       <div class="section-header"><p class="label">Common questions</p><h2>Quick answers</h2></div>
       <div class="qa-item">
         <h3>Can I connect my Home Depot account?</h3>
-        <p>No store login is needed or collected. Connect Gmail and Eave reads your order emails.</p>
+        <p>No store login is needed or collected. Snap the receipt and Eave reads the store, the date and each item.</p>
       </div>
       <div class="qa-item">
         <h3>Is this a free feature?</h3>
-        <p>Yes. Connecting sources and scanning your inbox are available on the free plan.</p>
+        <p>Yes. Receipt scans, order-file imports, calendars, pro profiles and SmartThings all work on the free plan.</p>
       </div>
       <div class="qa-item">
-        <h3>What if my browser scan finds a wrong receipt?</h3>
-        <p>Just skip it in the preview. Only receipts you confirm are saved.</p>
+        <h3>What if Eave misreads a receipt?</h3>
+        <p>Discard it. Nothing from a receipt saves until you press <strong>Save</strong>.</p>
       </div>
       <div class="qa-item">
-        <h3>Can I import Amazon without Gmail?</h3>
-        <p>Yes — upload an exported Amazon order-history file (.csv or .txt) with <strong>Import order file</strong>.</p>
+        <h3>How do I import my Amazon orders?</h3>
+        <p>Request your order history from Amazon (Account → Request My Data), then upload the file (.csv or .txt) with <strong>Import order file</strong>. Orders save as soon as the file is read, and importing the same file again adds them again.</p>
       </div>
       <div class="qa-item">
-        <h3>How many emails does one scan check?</h3>
-        <p>Up to 30 messages per run. Run it again anytime to check more.</p>
+        <h3>Does Google Calendar read my events?</h3>
+        <p>No. It works one way: Eave adds its tasks to a calendar named Eave in your Google Calendar and reads nothing else. Using Apple Calendar or Outlook? Download the .ics file instead, and download it again after your plan changes.</p>
       </div>
       <div class="qa-item">
-        <h3>Can I remove or re-scan a connected source?</h3>
-        <p>Yes. Manage your connections anytime from the Sources tab or the Connected Sources link in your profile menu. If a scan isn't finding what you expect, or you'd like it to look at more messages, reach out at <strong>support@eaveproperty.com</strong>.</p>
+        <h3>Can I disconnect a source?</h3>
+        <p>Yes. Manage your sources anytime from the Sources page or the Connected Sources link in the menu under your initials. Disconnecting makes Eave forget the source and stop reading it; what it already imported stays. If something isn&#x27;t coming in the way you expect, reach out at <strong>support@eaveproperty.com</strong>.</p>
       </div>
     </div>
   </section>
@@ -274,8 +277,8 @@
           <li><a href="/about">About</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -286,7 +289,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
           <a href="/accessibility">Accessibility</a>
           <a href="/delete-account">Delete account</a></div>

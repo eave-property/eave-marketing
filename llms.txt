@@ -34,8 +34,9 @@
   then backlog health, then readiness. Adding tasks can never lower it.
 - Household sharing: invite a co-owner, a helper, or a time-boxed house
   sitter. No per-person charge.
-- Connected sources: Gmail and Google Calendar today, plus an .ics feed;
-  Outlook, store accounts, and smart-home connections are coming. Everything
+- Connected sources: receipt photos, Amazon order-history file, Google
+  Calendar and .ics, SmartThings device import, pro profiles from Thumbtack,
+  Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Everything
   found is reviewed by the owner before it saves.
 - Partners: real-estate agents keep a client book, fund a client's
   Intelligence seat ($2.99/seat/month), and stay named in the client's app.
@@ -64,8 +65,8 @@
 
 ## Facts
 
-- Platform: web app live at https://app.eaveproperty.com; native iOS and Android
-  apps coming soon.
+- Platform: web app at https://app.eaveproperty.com; iPhone and Android apps
+  in store review.
 - Data policy: connected-source imports are reviewed by the owner before
   anything saves. Documents and photos are private. Export at every plan.
 - Company: Limbic Ventures. Support: support@eaveproperty.com.
@@ -79,16 +80,16 @@ Property upkeep: keep a property up.
 - https://eaveproperty.com/residential — Residential Upkeep (Eave Residential): the homeowner app in depth — capture, home memory, intelligence, upkeep plan, and pricing
 - https://eaveproperty.com/commercial — Commercial Upkeep (Eave Commercial): editions for businesses, HOAs/condos, churches/nonprofits, and small multifamily (waitlist)
 Property transactions: get through a sale, on either side.
-- https://eaveproperty.com/buyers — Eave for Buyers: the pre-close product. Line up candidate homes, see the facts a listing leaves out (sourced and dated), read the seller’s documents into decisions, compare on the all-in range, run escrow with version control, close into a home that is already set up. $3.99/mo per search for the whole process (hunt through escrow) · $19.99 conversion at close on either plan · $39.99 upfront until it closes, escrow activation included · $10.99 one-time escrow activation per home under contract (launch price); up to 30 homes per search, 2 reads per home in the hunt, 10 in escrow; agent-paid or buyer-paid; free try on 3 homes
-- https://eaveproperty.com/sellers — Eave for Sellers: get a home ready to sell and hand the buyer its record. Capture every fix the agent and inspector mention, a prep list ranked by value and effort (Residential Upkeep: free, or Intelligence $2.99/mo; an agent can cover it with a $2.99 seat), documents and systems in order, and the home record (systems, service history, projects, contractors, documents) transferred to the buyer when the seller chooses. Listing side of Escrow Desk: the agent turns it on at acceptance for a timeline of what the seller owes and the buyer’s dates, from the executed agreement ($10.99 escrow activation, same as buyers); offers grid, repair-request view, and the seller’s own timeline page coming. Agents can add pre-listing starter tasks (curb appeal, quick value, must-fix before showings)
-- https://eaveproperty.com/partners — Eave Partners, for real estate agents: a free console for the whole client book (Needs you, Searches, team); buyer searches from first showing to close; Escrow Desk, turned on per home under contract for a one-time $10.99 escrow activation per side at launch price, the same price whether the buyer or the agent pays (shared escrow timeline from the executed agreement that moves with extensions, client timeline and calendar, every document version with what changed, send for review with read receipts, a digest of what the documents say; first activation free per new firm; included in the $39.99 paid-once search); client seats $2.99/client/mo; Eave Leads in a closed pilot; flat pricing, never a commission cut. Home inspectors: coming soon.
+- https://eaveproperty.com/buyers — Eave for Buyers: the pre-close product. Line up candidate homes, see the facts a listing leaves out (sourced and dated), read the seller’s documents into decisions, compare on the all-in range, run escrow with version control, close into a home that is already set up. $3.99/mo per search for the whole process (hunt through escrow) · $19.99 conversion at close on either plan · $39.99 upfront until it closes, escrow activation included if your Partner opens escrow · Escrow Desk: a Partner who works in Eave turns it on per home under contract for $10.99 one-time (launch price); buyers turning it on themselves is coming; up to 30 homes per search, 2 reads per home in the hunt, 10 in escrow; agent-paid or buyer-paid; free try on 3 homes
+- https://eaveproperty.com/sellers — Eave for Sellers: get a home ready to sell and hand the buyer its record. Capture every fix the agent and inspector mention, a prep list ranked by value and effort (Residential Upkeep: free, or Intelligence $2.99/mo; an agent can cover it with a $2.99 seat), documents and systems in order, and the home record (systems, service history, projects, contractors, documents) transferred to the buyer when the seller chooses. Listing side of Escrow Desk: the seller's Partner turns it on at acceptance for a timeline of what the seller owes and the buyer’s dates, from the executed agreement ($10.99 escrow activation, same as buyers); offers grid, repair-request view, and the seller’s own timeline page coming. Agents can add pre-listing starter tasks (curb appeal, quick value, must-fix before showings)
+- https://eaveproperty.com/partners — Eave Partners, for real estate agents: a free console for the whole client book (Needs you, Searches, team); buyer searches from first showing to close; Escrow Desk, turned on per home under contract for a one-time $10.99 escrow activation per side at launch price (shared escrow timeline from the executed agreement that moves with extensions, client timeline and calendar, every document version with what changed, send for review with read receipts, a digest of what the documents say; first activation free per new firm; included when the buyer is on the $39.99 paid-once search); client seats $2.99/client/mo; Eave Leads in a closed pilot; flat pricing, never a commission cut. Home inspectors: coming soon.
 Add-ons to Residential Upkeep: Guardian (coming soon), Pro (home concierge).
 
 ## Features (the engine under every product)
 One engine runs under Residential, Commercial, Buyers, Sellers, and Partners. Each capability has its own page.
 - https://eaveproperty.com/features — the capability hub: which capability powers which product, and one receipt followed through the whole engine
 Bring it in:
-- https://eaveproperty.com/features/connected-sources — Sources: Gmail (read-only receipt and order scan), receipt photos, Amazon order-history import, pro profiles from Thumbtack/Angi/Yelp/Houzz, SmartThings device import, upkeep tasks to Google Calendar or .ics; things you hand over (inspection, manuals, policies, business cards, room photos); public property data pulled automatically
+- https://eaveproperty.com/features/connected-sources — Sources: receipt photos, Amazon order-history import, pro profiles from Thumbtack/Angi/Yelp/Houzz, SmartThings device import, upkeep tasks to Google Calendar or .ics; things you hand over (inspection, manuals, policies, business cards, room photos); public property data pulled automatically
 - https://eaveproperty.com/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, then builds a plan; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
 - https://eaveproperty.com/features/documents — Document intelligence: 46 kinds of property document recognized on upload, 10 readers, facts filed where they belong, every version kept with what changed, "Needs a decision" when two sources disagree
 - https://eaveproperty.com/features/setup — Intelligent Home Setup: set up a home from its paperwork (closing folder, bills, manuals, inspection)
@@ -139,7 +140,6 @@ Decide what's next:
 - https://eaveproperty.com/guides/first-10-minutes-in-eave — full first-time setup
 - https://eaveproperty.com/guides/scanning-a-room-with-photos — photo room scanning
 - https://eaveproperty.com/guides/capturing-a-project-by-voice-or-text — AI capture
-- https://eaveproperty.com/guides/connecting-gmail-for-receipts — Gmail connection
 - https://eaveproperty.com/guides/seasonal-maintenance-setup — seasonal checklist
 - https://eaveproperty.com/guides/getting-your-home-ready-to-sell — calm, early pre-sale checklist
 - https://eaveproperty.com/guides/home-inspection-to-upkeep-plan — turn an inspection report into a prioritized upkeep plan

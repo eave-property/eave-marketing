@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -308,6 +310,18 @@
       left: 2px;
       color: var(--jade-text);
     }
+    /* ── EAVE ON YOUR PHONE ── */
+    .phone-note {
+      background: var(--surface);
+      border: 1px solid var(--stone);
+      border-radius: var(--chamfer);
+      padding: 26px 28px;
+      max-width: 760px;
+    }
+    .phone-note p { font-size: 13px; color: var(--ink); line-height: 1.7; margin-bottom: 14px; }
+    .phone-note .topic-card-links { margin-bottom: 0; gap: 8px; }
+    .phone-note .topic-card-links li { font-size: 13px; line-height: 1.6; }
+    .phone-note a { color: var(--jade-text); text-decoration: underline; }
     .topic-card-more {
       margin-top: auto;
       font-family: 'Space Grotesk', sans-serif;
@@ -679,6 +693,7 @@
 
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -797,6 +812,24 @@
       <p>Answers, guides, and a direct line to the team. Eave is built and supported by a small crew — real humans read every message.</p>
     </div>
   </div>
+
+  <!-- ── EAVE ON YOUR PHONE (store Support URL) ── -->
+  <section id="phone" class="support-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Phone app</p>
+        <h2>Eave on your phone</h2>
+      </div>
+      <div class="phone-note">
+        <p>The Eave Property app for iPhone and Android phones (coming to the US App Store and Google Play) uses the same account as app.eaveproperty.com. Sign in the way you do on the web and your home is already there.</p>
+        <ul class="topic-card-links">
+          <li><strong>Subscribed in the app?</strong> Apple or Google bills you. Manage or cancel it in your phone&rsquo;s subscription settings. <a href="/support/billing">Billing help &rarr;</a></li>
+          <li><strong>Delete your account:</strong> in the app, Settings, then Delete account. Or use <a href="/delete-account">eaveproperty.com/delete-account</a> without signing in.</li>
+          <li><strong>Write to us:</strong> <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <!-- ══════════════════════════════════════════ -->
   <!-- SECTION 1: Help Topics (5 groups)         -->
@@ -922,7 +955,7 @@
 
         <a class="topic-card" href="/support/connected-sources">
           <div class="topic-card-title">Connected sources</div>
-          <p class="topic-card-desc">Connect Gmail for receipts — no store password required.</p>
+          <p class="topic-card-desc">Snap receipts and import your Amazon order history — no store password, ever.</p>
           <span class="topic-card-more">Read →</span>
         </a>
       </div>
@@ -943,7 +976,7 @@
 
         <a class="topic-card" href="/support/billing">
           <div class="topic-card-title">Billing & refunds</div>
-          <p class="topic-card-desc">Subscribe through Stripe, manage or cancel, request a refund.</p>
+          <p class="topic-card-desc">Where to manage or cancel your plan, one-time search charges, and refunds.</p>
           <span class="topic-card-more">Read →</span>
         </a>
       </div>
@@ -1006,9 +1039,9 @@
           <p class="topic-card-desc">Describe it in plain language; Eave structures and prioritizes it.</p>
           <span class="topic-card-more">Read the guide →</span>
         </a>
-        <a class="topic-card" href="/guides/connecting-gmail-for-receipts">
-          <div class="topic-card-title">04&ensp;·&ensp;Connecting Gmail to auto-find receipts</div>
-          <p class="topic-card-desc">Read-only access surfaces receipts and warranties for your review.</p>
+        <a class="topic-card" href="/guides/home-inspection-to-upkeep-plan">
+          <div class="topic-card-title">04&ensp;·&ensp;Turning a home inspection into an upkeep plan</div>
+          <p class="topic-card-desc">Sort the report into urgent, soon, and someday, with rough costs attached.</p>
           <span class="topic-card-more">Read the guide →</span>
         </a>
         <a class="topic-card" href="/guides/seasonal-maintenance-setup">
@@ -1118,8 +1151,8 @@
           <li><a href="/guides">Guides</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -1139,7 +1172,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

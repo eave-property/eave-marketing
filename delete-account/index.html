@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -90,6 +92,7 @@
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -241,9 +244,9 @@
       </ol>
       <p>Photos belong to the record they were captured for. Deleting that project or record erases its photos, and deleting your account erases every photo. If you need one photo removed on its own, write to us using the form below and we will do it by hand.</p>
 
-      <h3>Connected sources (Gmail, Google Calendar and others)</h3>
+      <h3>Connected sources (Google Calendar, Gmail for people who connected it before December 2026, and others)</h3>
       <ol>
-        <li>In the web app, open the profile menu (your initials, top right) and choose <strong>Connected Sources</strong>.</li>
+        <li>In the web app, open the profile menu (your initials, at the bottom of the left sidebar; on a phone, tap ☰ then your name) and choose <strong>Connected Sources</strong>.</li>
         <li>Next to the source, choose <strong>Disconnect</strong>.</li>
       </ol>
       <p>Disconnecting deletes the access token Eave held, so Eave can no longer read that account. Items you already confirmed into your home stay until you delete them. You can also revoke Eave from your Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. The mobile apps show your sources but connecting and disconnecting happen on the web. SmartThings imports use a one-time token that is never stored, so there is nothing to disconnect.</p>
@@ -252,13 +255,13 @@
       <p>Deleting your account removes everything listed under <a href="#deleted">what gets deleted</a>. It takes effect immediately and there is no undo.</p>
 
       <div class="callout">
-        <p><strong>Before you delete.</strong> From <strong>Account &amp; Access</strong> you can export everything in your home as one file; do that first if you want a copy. Deleting your account does not cancel a subscription you bought through the App Store or Google Play. Cancel it in your Apple or Google subscription settings. A plan bought on the web is cancelled from <strong>Membership</strong>, then <strong>Manage billing</strong>; do that before you delete.</p>
+        <p><strong>Before you delete.</strong> From <strong>Account &amp; Access</strong> you can export everything in your home as one file; do that first if you want a copy. Deleting your account does not cancel a subscription you bought through the App Store or Google Play. Cancel it in your Apple or Google subscription settings. A plan bought on the web is cancelled from <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>; do that before you delete.</p>
       </div>
 
       <h3>In the web app</h3>
       <ol>
         <li>Sign in at <a href="https://app.eaveproperty.com/login">app.eaveproperty.com</a>.</li>
-        <li>Open the profile menu (your initials, top right) and choose <strong>Account &amp; Access</strong>.</li>
+        <li>Open the profile menu (your initials, at the bottom of the left sidebar; on a phone, tap ☰ then your name) and choose <strong>Account &amp; Access</strong>.</li>
         <li>Scroll to <strong>Danger Zone</strong> and choose <strong>Delete</strong>.</li>
         <li>Eave checks what goes with your account and tells you, for example a home you share or an open escrow desk that needs handing over first.</li>
         <li>Type <strong>DELETE</strong> to confirm, then choose <strong>Delete My Account</strong>. You are signed out and the account is gone.</li>
@@ -305,7 +308,7 @@
         <li><strong>Your records:</strong> projects, tasks and task history, reminders, appliances and systems, contractors, purchase records, life events, score history and badges.</li>
         <li><strong>Documents and photos:</strong> the stored files and the facts Eave read from them.</li>
         <li><strong>Notes:</strong> on every record and search you own.</li>
-        <li><strong>Connected-source tokens:</strong> Gmail, Google Calendar and any other linked account. Eave never stored the contents of your mailbox; items you confirmed into your home are deleted with the records above.</li>
+        <li><strong>Connected-source tokens:</strong> Google Calendar, Gmail for people who connected it before December 2026, and any other linked account. Eave never stored the contents of your mailbox; items you confirmed into your home are deleted with the records above.</li>
         <li><strong>Home searches you own as a buyer</strong>, including their candidates, documents and questions.</li>
         <li><strong>Your household memberships</strong>, and any Eave access you were paying for on someone else's behalf.</li>
       </ul>
@@ -385,8 +388,8 @@
           <li><a href="/about">About</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -397,7 +400,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
           <a href="/accessibility">Accessibility</a>
           <a href="/delete-account">Delete account</a></div>

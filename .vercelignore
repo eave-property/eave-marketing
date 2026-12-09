@@ -4,3 +4,11 @@ scripts/
 .claude/
 *.md
 !llms.txt
+# Launch kit and stray assets: not for public URLs (launch audit 2026-12-08, item 5).
+social-assets/
+*.xlsx
+og-image.png
+og-cover.png
+og/for-home-sellers.jpg
+og/partners-home-inspectors.jpg
+og/partners.jpg

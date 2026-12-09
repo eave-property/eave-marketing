@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -52,9 +54,9 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Eave",
-    "description": "Home upkeep without the overwhelm. Eave is your home's memory: capture projects by voice or photo, track systems and appliances with auto-researched specs and warranty alerts, and get reminders with one-tap actions before things matter. Free for one home; Eave Intelligence adds an AI upkeep plan, seasonal prep, and ranked priorities.",
+    "description": "Home upkeep without the overwhelm. Eave is your home's memory: capture projects by voice or photo, track systems and appliances with auto-researched specs and warranty alerts, and get reminders before things matter. Free for one home; Eave Intelligence adds an AI upkeep plan, seasonal prep, and ranked priorities.",
     "applicationCategory": "LifestyleApplication",
-    "operatingSystem": "iOS, Android, Web",
+    "operatingSystem": "Web",
     "url": "https://eaveproperty.com",
     "offers": {
       "@type": "Offer",
@@ -312,19 +314,8 @@
     }    /* ── Waitlist email capture form ── */
     .waitlist-form { width: 100%; max-width: 480px; }
     .waitlist-row { display: flex; gap: 8px; }
-    /* App-store "coming soon" badges + browser-first CTA */
+    /* Store slots (see /assets/stores.css) + browser-first CTA */
     .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .store-badge {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 8px 16px 8px 12px;
-      background: var(--ink); border-radius: 10px;
-      opacity: .82; cursor: default; user-select: none;
-    }
-    .store-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
-    .store-badge-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-    .store-badge-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: rgba(244,239,230,.55); text-transform: uppercase; }
-    .store-badge-name { font-size: 13px; font-weight: 600; color: var(--bg); }
-    .store-badges-dark .store-badge { background: rgba(255,255,255,.1); border: 1px solid rgba(244,239,230,.18); }
     .cta-fine { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--slate); margin-top: 10px; }
     .waitlist-input {
       flex: 1;
@@ -1393,6 +1384,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1509,16 +1501,11 @@
           <div style="margin-top:28px;">
             <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
             <p class="cta-fine">No credit card. Your first capture takes about five seconds.</p>
-            <div class="store-badges" aria-label="Native apps coming soon">
-              <span class="store-badge" title="iOS app coming soon">
-                <svg viewBox="0 0 24 24" fill="#F4EFE6" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.76-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93 1.74 0 2.23.93 3.76.9 1.55-.03 2.53-1.41 3.48-2.8 1.09-1.61 1.54-3.17 1.57-3.25-.03-.02-3.01-1.16-3.03-4.6zM14.16 4.06c.8-.96 1.33-2.3 1.18-3.64-1.14.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.38-1.6z"/></svg>
-                <span class="store-badge-text"><span class="store-badge-soon">Coming soon</span><span class="store-badge-name">App Store</span></span>
-              </span>
-              <span class="store-badge" title="Android app coming soon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4EFE6" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1z"/><path fill="#CFC6B8" d="M16.8 15.7l-3.3-3.3v-.2l3.3-3.3.1 0 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1z"/><path fill="#E8E1D4" d="M16.9 15.6L13.5 12.2 3.6 22.2c.4.4 1 .4 1.7 0l11.6-6.6z"/><path fill="#FFFFFF" d="M16.9 8.8L5.3 2.2c-.7-.4-1.3-.3-1.7 0l9.9 10 3.4-3.4z" opacity=".9"/></svg>
-                <span class="store-badge-text"><span class="store-badge-soon">Coming soon</span><span class="store-badge-name">Google Play</span></span>
-              </span>
+            <div class="store-badges">
+              <span data-store="ios"><span class="store-soon">iPhone app — soon</span><a class="store-live" href="/get/ios"><img class="store-badge-img" loading="lazy" src="/assets/badges/app-store-badge.svg" height="40" alt="Download on the App Store"></a></span>
+              <span data-store="android"><span class="store-soon">Android app — soon</span><a class="store-live" href="/get/android"><img class="store-badge-img" loading="lazy" src="/assets/badges/google-play-badge.png" height="40" alt="Get it on Google Play"></a></span>
             </div>
+            <p class="store-fine"><span data-store="ios"><span class="store-live">iPhone app in the US App Store. On an iPad or a computer, use app.eaveproperty.com. </span></span><span data-store="android"><span class="store-live">Android app for phones on Google Play, in the US.</span></span></p>
           </div>
         </div>
 
@@ -1688,7 +1675,7 @@
         <a class="eng-card" href="/features/upkeep-score" data-step="upkeep">
           <div class="eng-num">04 &middot; Upkeep plan</div>
           <h3>A plan, not another list.</h3>
-          <p>A 12-month schedule tuned to your building&rsquo;s age, systems, and climate. Seasonal prep lands before the season turns, reminders arrive with one-tap actions, and a live Upkeep Score tells you at a glance whether the place is actually being kept up.</p>
+          <p>A 12-month schedule tuned to your building&rsquo;s age, systems, and climate. Seasonal prep lands before the season turns, reminders land on Tasks with a one-tap Mark done, and a live Upkeep Score tells you at a glance whether the place is actually being kept up.</p>
           <div class="eng-shot"><img src="/images/opt/upkeep-plan.webp" alt="Eave upkeep plan — annual estimate, high-priority count, and a month-by-month schedule of tasks with costs" loading="lazy" decoding="async"></div>
           <span class="eng-link">Learn more about the Upkeep Score &rarr;</span>
         </a>
@@ -1708,16 +1695,16 @@
         <div class="peek-copy fade-in">
           <p class="label">How the record fills</p>
           <div class="section-head"><h2>The paperwork you kept.<br>Now in a useful place.</h2></div>
-          <p class="peek-intro">Receipts, warranties, model and serial numbers, service dates &mdash; pulled from mail you already have, sorted onto the thing they belong to. You review before it saves.</p>
+          <p class="peek-intro">Receipts, warranties, model and serial numbers, service dates &mdash; pulled from the receipts and files you already have, sorted onto the thing they belong to. You review before it saves.</p>
           <ul class="peek-list">
-            <li><strong>Email receipts &amp; warranties.</strong> Connect Gmail and Eave surfaces home purchases, warranties, and contractor threads &mdash; read-only, never a store password.</li>
+            <li><strong>Receipts &amp; warranties.</strong> Snap a receipt or import your Amazon order history and Eave files each item on the thing it belongs to &mdash; never a store password.</li>
             <li><strong>Inspection reports &amp; manuals.</strong> Upload the PDF; Eave pulls out the systems, ages, and findings and turns them into projects.</li>
             <li><strong>Nothing saves until you say so.</strong> Eave shows you everything it found and you choose what to keep. Your records, your call.</li>
           </ul>
           <a class="deep-link" href="/features/connected-sources">SEE HOW CONNECTED SOURCES WORK &rarr;</a>
         </div>
         <div class="peek-media fade-in" style="transition-delay:.1s;">
-          <img src="/images/opt/sources-desktop.webp" alt="Eave connected sources — receipts and documents found for review" loading="lazy" decoding="async">
+          <img src="/images/opt/documents-desktop.webp" alt="The Eave Documents page: closing papers and the homeowner policy, read into the home’s record" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -1802,8 +1789,8 @@
             <span class="cta-phone-cap">Maintenance</span>
           </div>
           <div class="cta-phone">
-            <div class="cta-phone-frame"><img src="/images/opt/connected-mobile.webp" width="538" height="1164" alt="Eave — connected sources" loading="lazy" decoding="async"></div>
-            <span class="cta-phone-cap">Connected</span>
+            <div class="cta-phone-frame"><img src="/images/opt/services-mobile.webp" width="536" height="1172" alt="Eave — the services behind your home" loading="lazy" decoding="async"></div>
+            <span class="cta-phone-cap">Services</span>
           </div>
           <div class="cta-phone">
             <div class="cta-phone-frame"><img src="/images/opt/upkeep-plan-mobile.webp" width="538" height="1158" alt="Eave — 12-month upkeep plan" loading="lazy" decoding="async"></div>
@@ -1813,21 +1800,16 @@
 
         <div style="margin:32px auto 0;">
           <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
-          <div class="store-badges store-badges-dark" style="justify-content:center;" aria-label="Native apps coming soon">
-            <span class="store-badge" title="iOS app coming soon">
-              <svg viewBox="0 0 24 24" fill="#F4EFE6" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.76-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93 1.74 0 2.23.93 3.76.9 1.55-.03 2.53-1.41 3.48-2.8 1.09-1.61 1.54-3.17 1.57-3.25-.03-.02-3.01-1.16-3.03-4.6zM14.16 4.06c.8-.96 1.33-2.3 1.18-3.64-1.14.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.38-1.6z"/></svg>
-              <span class="store-badge-text"><span class="store-badge-soon">Coming soon</span><span class="store-badge-name">App Store</span></span>
-            </span>
-            <span class="store-badge" title="Android app coming soon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4EFE6" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1z"/><path fill="#CFC6B8" d="M16.8 15.7l-3.3-3.3v-.2l3.3-3.3.1 0 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1z"/><path fill="#E8E1D4" d="M16.9 15.6L13.5 12.2 3.6 22.2c.4.4 1 .4 1.7 0l11.6-6.6z"/><path fill="#FFFFFF" d="M16.9 8.8L5.3 2.2c-.7-.4-1.3-.3-1.7 0l9.9 10 3.4-3.4z" opacity=".9"/></svg>
-              <span class="store-badge-text"><span class="store-badge-soon">Coming soon</span><span class="store-badge-name">Google Play</span></span>
-            </span>
+          <div class="store-badges store-badges-dark" style="justify-content:center;">
+            <span data-store="ios"><span class="store-soon">iPhone app — soon</span><a class="store-live" href="/get/ios"><img class="store-badge-img" loading="lazy" src="/assets/badges/app-store-badge.svg" height="40" alt="Download on the App Store"></a></span>
+            <span data-store="android"><span class="store-soon">Android app — soon</span><a class="store-live" href="/get/android"><img class="store-badge-img" loading="lazy" src="/assets/badges/google-play-badge.png" height="40" alt="Get it on Google Play"></a></span>
           </div>
+          <p class="store-fine"><span data-store="ios"><span class="store-live">iPhone app in the US App Store. On an iPad or a computer, use app.eaveproperty.com. </span></span><span data-store="android"><span class="store-live">Android app for phones on Google Play, in the US.</span></span></p>
         </div>
 
         <div class="waitlist fade-in">
           <p class="waitlist-kicker">Prefer the native app? <strong>Be first when it lands on the App Store &amp; Google Play.</strong></p>
-          <form class="wl-form" data-capture data-source="ios-waitlist" data-success="You're on the list — we'll email you the day the app launches. 🎉" novalidate>
+          <form class="wl-form" data-capture data-source="ios-waitlist" data-success="You're on the list. We'll email you the day the app is in the stores." novalidate>
             <div class="wl-row">
               <input class="wl-input" type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email address">
               <button type="submit" class="btn btn-jade wl-btn" style="font-size:13px;padding:13px 22px;">Notify me →</button>
@@ -1837,7 +1819,7 @@
           </form>
         </div>
 
-        <p class="download-fine">Free forever: projects, tasks, appliances, spaces, budget tracking, contractor contacts, and your Upkeep Score.<br>Eave Intelligence unlocks AI-powered features at $2.99/month. Eave Guardian ($24.99/mo or $199/yr) adds active protection when it ships.</p>
+        <p class="download-fine">Free forever: projects, tasks, appliances, spaces, budget tracking, contractor contacts, and your Upkeep Score.<br>Eave Intelligence unlocks AI-powered features at $2.99/month. Eave Guardian, coming soon, adds active protection.</p>
       </div>
     </div>
   </section>
@@ -1858,8 +1840,8 @@
           <li><a href="/guides">Guides</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--muted);">App Store — soon</span></li>
-          <li><span style="color:var(--muted);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--muted);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--muted);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -1879,7 +1861,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

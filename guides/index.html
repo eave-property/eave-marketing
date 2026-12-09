@@ -12,13 +12,15 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eave Guides — Step-by-Step Walkthroughs</title>
-  <meta name="description" content="Short, practical walkthroughs for Eave: first-time setup, room scanning, voice capture, Gmail receipts, and seasonal maintenance.">
+  <meta name="description" content="Short, practical walkthroughs for Eave: first-time setup, room scanning, voice capture, and seasonal maintenance.">
   <link rel="canonical" href="https://eaveproperty.com/guides">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -28,7 +30,7 @@
   <meta property="og:url" content="https://eaveproperty.com/guides">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Eave Guides — Step-by-Step Walkthroughs">
-  <meta property="og:description" content="Short, practical walkthroughs for Eave: first-time setup, room scanning, voice capture, Gmail receipts, and seasonal maintenance.">
+  <meta property="og:description" content="Short, practical walkthroughs for Eave: first-time setup, room scanning, voice capture, and seasonal maintenance.">
   <meta property="og:image" content="https://eaveproperty.com/og/guides.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,7 +38,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eave Guides — Step-by-Step Walkthroughs">
-  <meta name="twitter:description" content="Short, practical walkthroughs for Eave: first-time setup, room scanning, voice capture, Gmail receipts, and seasonal maintenance.">
+  <meta name="twitter:description" content="Short, practical walkthroughs for Eave: first-time setup, room scanning, voice capture, and seasonal maintenance.">
   <meta name="twitter:image" content="https://eaveproperty.com/og/guides.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,12 +73,6 @@
       {
         "@type": "ListItem",
         "position": 4,
-        "name": "Connecting Gmail to auto-find receipts",
-        "url": "https://eaveproperty.com/guides/connecting-gmail-for-receipts"
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
         "name": "Setting up seasonal maintenance",
         "url": "https://eaveproperty.com/guides/seasonal-maintenance-setup"
       }
@@ -104,6 +100,7 @@
   }
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -208,7 +205,6 @@
       <a href="/guides/first-10-minutes-in-eave">First 10 Minutes</a>
       <a href="/guides/scanning-a-room-with-photos">Room Scanning</a>
       <a href="/guides/capturing-a-project-by-voice-or-text">Voice Capture</a>
-      <a href="/guides/connecting-gmail-for-receipts">Gmail Receipts</a>
       <a href="/guides/seasonal-maintenance-setup">Seasonal Setup</a>
       <a href="/support">Support</a>
     </div>
@@ -256,13 +252,8 @@
           <p class="topic-card-desc">Describe a home project in plain language — spoken or typed — and Eave structures it into a scoped, prioritized project.</p>
           <span class="topic-card-more">Read the guide →</span>
         </a>
-        <a class="topic-card" href="/guides/connecting-gmail-for-receipts">
-          <div class="topic-card-title">04&ensp;·&ensp;Connecting Gmail to auto-find receipts</div>
-          <p class="topic-card-desc">Give Eave read-only access to Gmail and it surfaces home-related receipts, warranties, and contractor emails for your review.</p>
-          <span class="topic-card-more">Read the guide →</span>
-        </a>
         <a class="topic-card" href="/guides/seasonal-maintenance-setup">
-          <div class="topic-card-title">05&ensp;·&ensp;Setting up seasonal maintenance</div>
+          <div class="topic-card-title">04&ensp;·&ensp;Setting up seasonal maintenance</div>
           <p class="topic-card-desc">Let Eave generate a seasonal checklist for your property type and region, then log completions with one tap.</p>
           <span class="topic-card-more">Read the guide →</span>
         </a>
@@ -360,8 +351,8 @@
           <li><a href="/guides">Guides</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -381,7 +372,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
