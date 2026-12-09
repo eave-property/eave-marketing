@@ -56,7 +56,7 @@
           "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
         }
       ],
-      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src-:camp",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src-:camp",
       "permanent": false
     },
     {
@@ -68,7 +68,7 @@
           "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
         }
       ],
-      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src",
       "permanent": false
     },
     {
@@ -119,7 +119,7 @@
           "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
         }
       ],
-      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src-:camp",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src-:camp",
       "permanent": false
     },
     {
@@ -131,7 +131,7 @@
           "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
         }
       ],
-      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src",
       "permanent": false
     },
     {
@@ -170,12 +170,12 @@
     },
     {
       "source": "/get/ios",
-      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=website",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=website",
       "permanent": false
     },
     {
       "source": "/get/ios/",
-      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=website",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=website",
       "permanent": false
     },
     {
