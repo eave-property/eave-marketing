@@ -11,21 +11,21 @@
  */
 [data-store] .store-live { display: none; }
 
-/* iOS (App Store) flip: uncomment after Apple's approval email.
+/* iOS (App Store): LIVE since Apple approval. */
 [data-store="ios"] .store-soon { display: none; }
 [data-store="ios"] .store-live { display: revert; }
-*/
 
-/* Android (Google Play) flip: uncomment after Google's approval email.
+/* Android (Google Play): LIVE since Google approval. */
 [data-store="android"] .store-soon { display: none; }
 [data-store="android"] .store-live { display: revert; }
-*/
 
 /* Badge blocks (home and /residential) */
 .store-badges { align-items: center; gap: 12px 16px; }
 .store-badges .store-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: var(--slate, #5B6B7A); }
 .store-badges-dark .store-soon { color: rgba(244,239,230,.6); }
 .store-badge-img { display: block; height: 40px; width: auto; }
+/* Google's official PNG carries its own clear space (~16% each side); size it so the visible badge matches Apple's 40px (Google: same size or larger). */
+.store-badge-img[src$="google-play-badge.png"] { height: 60px; margin: -10px 0; }
 .store-fine { font-size: 12px; line-height: 1.6; color: var(--slate, #5B6B7A); margin-top: 8px; }
 .store-badges-dark + .store-fine { color: rgba(244,239,230,.45); }
 .store-tm { font-size: 11px; }
