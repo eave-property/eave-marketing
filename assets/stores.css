@@ -1,0 +1,31 @@
+/* Store switch: one place decides whether each phone-app store shows as live.
+ *
+ * Every store spot on the site is a pair inside a [data-store="ios"|"android"] slot:
+ *   .store-soon  plain "soon" text, no store marks
+ *   .store-live  the link to /get/<store> (official badge, footer link, trademark line)
+ *
+ * Flip a store ONLY after that store's approval email, in one commit:
+ *   1. vercel.json: point /get/<store> at the store listing.
+ *   2. Below: uncomment that store's two rules.
+ * Then run scripts/check-store-links.sh and open eaveproperty.com/get/<store> on a phone.
+ */
+[data-store] .store-live { display: none; }
+
+/* iOS (App Store) flip: uncomment after Apple's approval email.
+[data-store="ios"] .store-soon { display: none; }
+[data-store="ios"] .store-live { display: revert; }
+*/
+
+/* Android (Google Play) flip: uncomment after Google's approval email.
+[data-store="android"] .store-soon { display: none; }
+[data-store="android"] .store-live { display: revert; }
+*/
+
+/* Badge blocks (home and /residential) */
+.store-badges { align-items: center; gap: 12px 16px; }
+.store-badges .store-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate, #5B6B7A); }
+.store-badges-dark .store-soon { color: rgba(244,239,230,.6); }
+.store-badge-img { display: block; height: 40px; width: auto; }
+.store-fine { font-size: 12px; line-height: 1.6; color: var(--slate, #5B6B7A); margin-top: 8px; }
+.store-badges-dark + .store-fine { color: rgba(244,239,230,.45); }
+.store-tm { font-size: 11px; }

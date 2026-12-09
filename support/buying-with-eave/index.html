@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -54,6 +56,7 @@
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eave’s cost estimate an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave’s estimates come from walk-through photos, the documents you or your agent share, and a curated table of typical repair costs by category, size, and region. Not from a licensed inspector standing in the house. Rough ranges from photos and documents. Not an inspection. Not an appraisal. Always get a licensed inspection before you rely on a number to make an offer."}}, {"@type": "Question", "name": "How does Eave come up with a cost range?", "acceptedAnswer": {"@type": "Answer", "text": "Eave never invents a dollar figure. A photo or a note is matched to a category (roof, HVAC, plumbing) and a size, and the range comes from a curated table of real repair costs for that category, size, and region, reviewed on a schedule. The model decides which band a finding falls into. It never picks the number itself. Every range comes with the evidence behind it: the photo, or the document it was read from."}}, {"@type": "Question", "name": "What happens to the disclosure package once we upload it?", "acceptedAnswer": {"@type": "Answer", "text": "Eave reads it to pull out facts (dates, conditions, ages, disclosures) and files the document itself so you have it later. Originals are always kept; nothing is deleted or altered. If a later version of the same document arrives, Eave keeps both, current on top; turn on escrow for the home and it shows you what changed. Documents on a search belong to the buyer. When a search closes, they carry straight into that buyer’s Eave home."}}, {"@type": "Question", "name": "Does Eave rate schools or neighbourhoods?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave shows the school district your candidate home is zoned into, by name, with a link to the district’s own site, and nothing more. Eave never rates, scores, or characterises a school, a neighbourhood, or the people in it, and never will. This is a fair-housing commitment, not a feature we have not gotten to yet. Our fair-housing statement →"}}, {"@type": "Question", "name": "Does Eave pull listings from the MLS?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave reads what you give it: a listing link you paste, or the PDF your agent sends you, and nothing else. There is no live MLS feed and no scraping. The location facts (flood zone, school district, tax rate, and so on) come from public government sources, independent of any listing service."}}, {"@type": "Question", "name": "Who can see my notes?", "acceptedAnswer": {"@type": "Answer", "text": "Your notes on a candidate are private by default. You can share a single note with your agent. Your agent’s fee never buys your notes, and the search is your data at close."}}]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -259,8 +262,8 @@
           <li><a href="/about">About</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--footer-text);">App Store — soon</span></li>
-          <li><span style="color:var(--footer-text);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -271,7 +274,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
           <a href="/accessibility">Accessibility</a>
           <a href="/delete-account">Delete account</a></div>

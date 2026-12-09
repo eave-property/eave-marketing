@@ -12,6 +12,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
     });
   </script>
 
@@ -280,19 +282,6 @@
     }    /* ── Waitlist email capture form ── */
     .waitlist-form { width: 100%; max-width: 480px; }
     .waitlist-row { display: flex; gap: 8px; }
-    /* App-store "coming soon" badges + browser-first CTA */
-    .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .store-badge {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 8px 16px 8px 12px;
-      background: var(--ink); border-radius: 10px;
-      opacity: .82; cursor: default; user-select: none;
-    }
-    .store-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
-    .store-badge-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-    .store-badge-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: rgba(244,239,230,.55); text-transform: uppercase; }
-    .store-badge-name { font-size: 13px; font-weight: 600; color: var(--bg); }
-    .store-badges-dark .store-badge { background: rgba(255,255,255,.1); border: 1px solid rgba(244,239,230,.18); }
     .cta-fine { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--slate); margin-top: 10px; }
     .waitlist-input {
       flex: 1;
@@ -865,18 +854,6 @@
     #download p { color: rgba(244,239,230,.6); }
     .download-inner { text-align: center; max-width: 640px; margin: 0 auto; }
     .download-fine { font-size: 12px; color: rgba(244,239,230,.35); margin-top: 28px; line-height: 1.7; }
-    /* iOS launch waitlist */
-    .waitlist { max-width: 470px; margin: 30px auto 0; }
-    .waitlist-kicker { font-size: 13px; color: rgba(244,239,230,.78); margin-bottom: 12px; }
-    .wl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: var(--chamfer); border: 1px solid rgba(244,239,230,.28); background: rgba(244,239,230,.96); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
-    .wl-input::placeholder { color: var(--dim); }
-    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
-    .wl-btn { flex: 0 0 auto; white-space: nowrap; }
-    .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .wl-status { font-size: 12px; color: rgba(244,239,230,.9); margin-top: 11px; min-height: 1em; }
-    .wl-form[data-submitted="true"] .wl-row { display: none; }
-    .wl-form[data-submitted="true"] .waitlist-kicker { display: none; }
     .web-app-link {
       color: rgba(244,239,230,.5);
       text-decoration: none;
@@ -1385,6 +1362,7 @@
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1628,8 +1606,8 @@
           <li><a href="/guides">Guides</a></li>
         </ul>
         <ul class="footer-links">
-          <li><span style="color:var(--muted);">App Store — soon</span></li>
-          <li><span style="color:var(--muted);">Google Play — soon</span></li>
+          <li data-store="ios"><span class="store-soon" style="color:var(--muted);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--muted);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
           <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
         </ul>
         <div class="footer-social">
@@ -1649,7 +1627,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a></p>
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--muted);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
         <div class="footer-legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
