@@ -29,6 +29,11 @@ PATTERNS=(
   'Lifetime \$49'
   'lifetime license'
   'intelligence_lifetime'
+  '\$7\.99'
+  'roughly 3x'
+  '14 days ahead'
+  '\$499'
+  'Audit + Guardian'
 )
 # NOTE: $2.99/mo and $24/yr are CURRENT Intelligence prices (Garrett 2026-07-12)
 # and stay on the site — only the "from $2.99" hero framing and the sold

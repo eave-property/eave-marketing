@@ -45,6 +45,15 @@ PATTERNS=(
   'connecting-gmail-for-receipts'
   'Gmail receipt scan'
   'Eave Guardian — Monthly'
+  'Eave Leads'
+  'Tenant issue link'
+  'tenant issue link'
+  'Editions launching soon'
+  'launching soon · Join the waitlist'
+  'Book a Home Audit'
+  'eal humans read every message'
+  'person reads every message'
+  'Limbic Ventures'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
