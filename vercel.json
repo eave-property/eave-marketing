@@ -54,12 +54,12 @@
     },
     {
       "source": "/get/android",
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3Deaveproperty.com%26utm_medium%3Dwebsite",
       "permanent": false
     },
     {
       "source": "/get/android/",
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3Deaveproperty.com%26utm_medium%3Dwebsite",
       "permanent": false
     },
     {
