@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave — your home&rsquo;s memory, and the thinking on top of it</title>
-  <meta name="description" content="The memory and intelligence layer for the property you own — home, business, HOA, or congregation. Capture anything; Eave remembers. Free for one home.">
+  <meta name="description" content="The memory and intelligence layer for the property you own — home, business, HOA, or congregation. Capture anything; Eave remembers. On the web and on iPhone and Android. Free for one home.">
   <link rel="canonical" href="https://eaveproperty.com/">
   <meta name="theme-color" content="#F4EFE6">
 
@@ -1288,7 +1288,12 @@
     .phone-list strong{color:var(--ink);font-weight:700}
     .phone-fine{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.7}
     .phone-fine a{color:var(--jade-text)}
-    @media(max-width:760px){.phone-list{grid-template-columns:1fr}}
+    .phone-wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px;align-items:start}
+    .phone-wrap .phone-list{margin-top:36px}
+    .phone-shot-col{margin:24px 0 0;text-align:center}
+    .phone-shot-frame{width:220px;height:467px;margin:0 auto;border-color:rgba(31,58,82,.18)}
+    .phone-shot-col figcaption{margin-top:12px}
+    @media(max-width:760px){.phone-list{grid-template-columns:1fr}.phone-wrap{grid-template-columns:1fr}.phone-shot-col{display:none}}
   </style>
 
   <style>
@@ -1493,7 +1498,7 @@
         <div class="fade-in">
           <p class="hero-eyebrow">UPKEEP WITHOUT THE OVERWHELM</p>
           <h1 class="hero-headline">Everything your<br>property needs<br>you to remember.</h1>
-          <p class="hero-sub">Eave captures what matters about the place you own, remembers it, and tells you what to do next — for your home, your business, or your community. Start free.</p>
+          <p class="hero-sub">Eave captures what matters about the place you own, remembers it, and tells you what to do next — for your home, your business, or your community. In any browser, and in the Eave Property app for iPhone and Android phones. Start free.</p>
           <div style="margin-top:28px;">
             <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
             <p class="cta-fine">No credit card. Your first capture takes about five seconds.</p>
@@ -1515,8 +1520,8 @@
           <!-- Phone with the real app home screen (front) -->
           <div class="phone phone-fg" style="position:absolute;left:0;bottom:0;z-index:3;">
             <div class="phone-screen">
-              <img src="/images/opt/hero-phone.webp" width="536" height="1230"
-                   alt="Eave on a phone — the home page" decoding="async">
+              <img src="/images/opt/app-home.webp" width="540" height="1147"
+                   alt="The Eave Property app on a phone: the Upkeep Score, the one thing to do first, and this week" decoding="async">
 
               <!-- VIDEO/GIF SLOT — Garrett is supplying a screen recording of the real product.
                    Drop it here inside .phone-screen, e.g.
@@ -1628,6 +1633,31 @@
   </section>
 
 
+  <!-- ═══ EAVE ON YOUR PHONE (the Eave Property app) ═══ -->
+  <section id="phone">
+    <div class="container">
+      <div class="fade-in">
+        <p class="label">Phone app</p>
+        <div class="section-head">
+          <h2>Eave on your phone.</h2>
+          <p>The same home, signed in to the same account, with what a phone does best.</p>
+        </div>
+      </div>
+      <div class="phone-wrap">
+      <ul class="phone-list fade-in" style="transition-delay:.1s;">
+        <li><strong>Say it.</strong> Tap the mic and talk. Your phone transcribes it, on the device when it can, and Eave drafts the project. With Eave Intelligence.</li>
+        <li><strong>Ask Siri.</strong> &ldquo;Add a project to Eave Property&rdquo; opens Quick Capture. On iPhone.</li>
+        <li><strong>Scan it.</strong> A data plate, a service sticker, a receipt, a business card, a document, or a room.</li>
+        <li><strong>Get reminded.</strong> A notification a week before a task is due, two weeks before a warranty ends, and when you&rsquo;re low on the part a task needs.</li>
+        <li><strong>Keep your calendar.</strong> Connect Google Calendar from the app. Your tasks go to a calendar of their own, named Eave.</li>
+        <li><strong>Sign in your way.</strong> An emailed link, email and password, Google, or Sign in with Apple on iPhone.</li>
+      </ul>
+      <figure class="phone-shot-col fade-in" style="transition-delay:.15s;"><div class="cta-phone-frame phone-shot-frame"><img src="/images/opt/app-add-task.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Add a task in the Eave Property app: type it, Talk, or Snap, and Eave fills in the form"></div><figcaption class="phone-fine">Talk or Snap, and Eave fills in the form.</figcaption></figure>
+      </div>
+      <p class="phone-fine fade-in">For iPhone and Android phones. On an iPad or a computer, use app.eaveproperty.com. <a href="/support/the-eave-app">What the app does &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ═══ HOW EAVE WORKS — 4-step engine, hover-swapped backdrops ═══ -->
   <section id="how-it-works" class="engine-section">
     <div class="engine-bg-layer active" data-step="capture"></div>
@@ -1684,27 +1714,6 @@
   </section>
 
 
-  <!-- ═══ EAVE ON YOUR PHONE (the Eave Property app) ═══ -->
-  <section id="phone">
-    <div class="container">
-      <div class="fade-in">
-        <p class="label">Phone app</p>
-        <div class="section-head">
-          <h2>Eave on your phone.</h2>
-          <p>The same home, signed in to the same account, with what a phone does best.</p>
-        </div>
-      </div>
-      <ul class="phone-list fade-in" style="transition-delay:.1s;">
-        <li><strong>Say it.</strong> Tap the mic and talk. Your phone transcribes it, on the device when it can, and Eave drafts the project. With Eave Intelligence.</li>
-        <li><strong>Ask Siri.</strong> &ldquo;Add a project to Eave Property&rdquo; opens Quick Capture. On iPhone.</li>
-        <li><strong>Scan it.</strong> A data plate, a service sticker, a receipt, a business card, a document, or a room.</li>
-        <li><strong>Get reminded.</strong> A notification a week before a task is due, two weeks before a warranty ends, and when you&rsquo;re low on the part a task needs.</li>
-        <li><strong>Keep your calendar.</strong> Connect Google Calendar from the app. Your tasks go to a calendar of their own, named Eave.</li>
-        <li><strong>Sign in your way.</strong> An emailed link, email and password, Google, or Sign in with Apple on iPhone.</li>
-      </ul>
-      <p class="phone-fine fade-in">For iPhone and Android phones. On an iPad or a computer, use app.eaveproperty.com. <a href="/support/the-eave-app">What the app does &rarr;</a></p>
-    </div>
-  </section>
 
   <!-- ═══ SNEAK PEEK — Sources: the memory fills itself ═══ -->
   <section id="peek" class="peek-band">
