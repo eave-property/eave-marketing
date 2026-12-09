@@ -310,6 +310,18 @@
       left: 2px;
       color: var(--jade-text);
     }
+    /* ── EAVE ON YOUR PHONE ── */
+    .phone-note {
+      background: var(--surface);
+      border: 1px solid var(--stone);
+      border-radius: var(--chamfer);
+      padding: 26px 28px;
+      max-width: 760px;
+    }
+    .phone-note p { font-size: 13px; color: var(--ink); line-height: 1.7; margin-bottom: 14px; }
+    .phone-note .topic-card-links { margin-bottom: 0; gap: 8px; }
+    .phone-note .topic-card-links li { font-size: 13px; line-height: 1.6; }
+    .phone-note a { color: var(--jade-text); text-decoration: underline; }
     .topic-card-more {
       margin-top: auto;
       font-family: 'Space Grotesk', sans-serif;
@@ -801,6 +813,24 @@
     </div>
   </div>
 
+  <!-- ── EAVE ON YOUR PHONE (store Support URL) ── -->
+  <section id="phone" class="support-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Phone app</p>
+        <h2>Eave on your phone</h2>
+      </div>
+      <div class="phone-note">
+        <p>The Eave Property app for iPhone and Android phones (coming to the US App Store and Google Play) uses the same account as app.eaveproperty.com. Sign in the way you do on the web and your home is already there.</p>
+        <ul class="topic-card-links">
+          <li><strong>Subscribed in the app?</strong> Apple or Google bills you. Manage or cancel it in your phone&rsquo;s subscription settings. <a href="/support/billing">Billing help &rarr;</a></li>
+          <li><strong>Delete your account:</strong> in the app, Settings, then Delete account. Or use <a href="/delete-account">eaveproperty.com/delete-account</a> without signing in.</li>
+          <li><strong>Write to us:</strong> <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════════════════════════════════════ -->
   <!-- SECTION 1: Help Topics (5 groups)         -->
   <!-- ══════════════════════════════════════════ -->
@@ -925,7 +955,7 @@
 
         <a class="topic-card" href="/support/connected-sources">
           <div class="topic-card-title">Connected sources</div>
-          <p class="topic-card-desc">Connect Gmail for receipts — no store password required.</p>
+          <p class="topic-card-desc">Snap receipts and import your Amazon order history — no store password, ever.</p>
           <span class="topic-card-more">Read →</span>
         </a>
       </div>
@@ -946,7 +976,7 @@
 
         <a class="topic-card" href="/support/billing">
           <div class="topic-card-title">Billing & refunds</div>
-          <p class="topic-card-desc">Subscribe through Stripe, manage or cancel, request a refund.</p>
+          <p class="topic-card-desc">Where to manage or cancel your plan, one-time search charges, and refunds.</p>
           <span class="topic-card-more">Read →</span>
         </a>
       </div>
@@ -1009,9 +1039,9 @@
           <p class="topic-card-desc">Describe it in plain language; Eave structures and prioritizes it.</p>
           <span class="topic-card-more">Read the guide →</span>
         </a>
-        <a class="topic-card" href="/guides/connecting-gmail-for-receipts">
-          <div class="topic-card-title">04&ensp;·&ensp;Connecting Gmail to auto-find receipts</div>
-          <p class="topic-card-desc">Read-only access surfaces receipts and warranties for your review.</p>
+        <a class="topic-card" href="/guides/home-inspection-to-upkeep-plan">
+          <div class="topic-card-title">04&ensp;·&ensp;Turning a home inspection into an upkeep plan</div>
+          <p class="topic-card-desc">Sort the report into urgent, soon, and someday, with rough costs attached.</p>
           <span class="topic-card-more">Read the guide →</span>
         </a>
         <a class="topic-card" href="/guides/seasonal-maintenance-setup">

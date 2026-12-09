@@ -145,6 +145,16 @@
       "source": "/for/home-sellers/",
       "destination": "/sellers",
       "permanent": true
+    },
+    {
+      "source": "/guides/connecting-gmail-for-receipts",
+      "destination": "/support/connected-sources",
+      "permanent": true
+    },
+    {
+      "source": "/guides/connecting-gmail-for-receipts/",
+      "destination": "/support/connected-sources",
+      "permanent": true
     }
   ]
 }

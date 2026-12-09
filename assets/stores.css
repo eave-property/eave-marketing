@@ -29,3 +29,6 @@
 .store-fine { font-size: 12px; line-height: 1.6; color: var(--slate, #5B6B7A); margin-top: 8px; }
 .store-badges-dark + .store-fine { color: rgba(244,239,230,.45); }
 .store-tm { font-size: 11px; }
+
+/* Inline slots in help text (support/getting-started#apps) */
+.store-slots { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .04em; }

@@ -41,6 +41,10 @@ PATTERNS=(
   'sharpened by your home'
   'two-way sync'
   'Two-way sync'
+  'Connect Gmail'
+  'connecting-gmail-for-receipts'
+  'Gmail receipt scan'
+  'Eave Guardian — Monthly'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
