@@ -8,7 +8,7 @@ Every channel uses one link: **eaveproperty.com/get**, with `utm_*` tags. This f
    - An iPhone or Android phone logs `store_click` (`store` = ios/android, `link_source` = get_page).
    - It then forwards the tags to `/get/ios` or `/get/android`. It only redirects to a store that is live in `stores.css`.
    - `vercel.json` turns them into:
-     - **App Store:** `ct=<source>-<campaign>`, the campaign token. It shows in App Store Connect → App Analytics → Sources → Campaigns once a provider token (`pt=`) is added; see "To finish".
+     - **App Store:** `ct=<source>-<campaign>`, the campaign token. It shows in App Store Connect → App Analytics → Acquisition → Campaigns (provider token `pt=129645926` is included).
      - **Google Play:** `referrer=utm_source%3D…%26utm_medium%3D…%26utm_campaign%3D…`. It shows in the Play Console's acquisition reports by UTM campaign.
 3. **On an iPad or a computer, it shows the page.** Both badges plus "Use Eave in your browser".
 
@@ -40,10 +40,10 @@ To add a new channel, change `utm_source` (and `utm_content` for the placement).
   1. Session start.
   2. A page with store badges: `/`, `/residential`, `/get`, `/support/getting-started`, `/support/the-eave-app`, or a `/support/phone-*` page.
   3. `store_click`.
-  - Break it down by session source / medium.
+  - Broken down by first user medium (GA4 funnels can't use session-scoped source). For per-session channels use the Traffic acquisition report below.
 - **Channel view:** Reports → Acquisition → Traffic acquisition. Filter session campaign = launch and add the `store_click` key event as a column.
 
 ## To finish
-- **App Store provider token (`pt`):** copy it from App Store Connect (App Analytics → campaign link generator), then add `&pt=<token>` to every iOS rule in `vercel.json`. Without it the store still opens, but Apple won't report by campaign.
+- **App Store provider token:** `pt=129645926` (Eave Property LLC, read from App Store Connect on 9 Dec) is on every iOS rule in `vercel.json`. After the app is released, generate one campaign link in App Store Connect (App Analytics → Acquisition → Campaigns) and confirm it shows the same pt.
 - **QR codes:** generate them from the Print / QR link above. Use one per placement by changing `utm_content` (for example `flyer`, `yard-sign`).
 - **Loops launch email:** use the Loops launch link for both badges (or two links: `/get/ios?…` and `/get/android?…` with the same tags).
