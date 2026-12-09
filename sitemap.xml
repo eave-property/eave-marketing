@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eaveproperty.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>APPROVAL-DATE</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -128,7 +128,7 @@
   </url>
   <url>
     <loc>https://eaveproperty.com/support/getting-started</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>APPROVAL-DATE</lastmod>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://eaveproperty.com/guides/first-10-minutes-in-eave</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>APPROVAL-DATE</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://eaveproperty.com/residential</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>APPROVAL-DATE</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -320,7 +320,7 @@
   </url>
   <url>
     <loc>https://eaveproperty.com/delete-account</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>APPROVAL-DATE</lastmod>
     <priority>0.3</priority>
     <changefreq>yearly</changefreq>
   </url>

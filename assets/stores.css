@@ -11,10 +11,9 @@
  */
 [data-store] .store-live { display: none; }
 
-/* iOS (App Store) flip: uncomment after Apple's approval email.
+/* iOS (App Store): LIVE since Apple approval. */
 [data-store="ios"] .store-soon { display: none; }
 [data-store="ios"] .store-live { display: revert; }
-*/
 
 /* Android (Google Play) flip: uncomment after Google's approval email.
 [data-store="android"] .store-soon { display: none; }
