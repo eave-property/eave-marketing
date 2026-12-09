@@ -48,12 +48,34 @@
       "permanent": false
     },
     {
+      "source": "/get/ios/",
+      "destination": "/support/getting-started#apps",
+      "permanent": false
+    },
+    {
       "source": "/get/android",
       "destination": "/support/getting-started#apps",
       "permanent": false
     },
     {
+      "source": "/get/android/",
+      "destination": "/support/getting-started#apps",
+      "permanent": false
+    },
+    {
       "source": "/get",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod).*"
+        }
+      ],
+      "destination": "/get/ios",
+      "permanent": false
+    },
+    {
+      "source": "/get/",
       "has": [
         {
           "type": "header",
@@ -77,7 +99,24 @@
       "permanent": false
     },
     {
+      "source": "/get/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*Mobile.*"
+        }
+      ],
+      "destination": "/get/android",
+      "permanent": false
+    },
+    {
       "source": "/get",
+      "destination": "https://app.eaveproperty.com/login?mode=signup",
+      "permanent": false
+    },
+    {
+      "source": "/get/",
       "destination": "https://app.eaveproperty.com/login?mode=signup",
       "permanent": false
     },
@@ -87,7 +126,17 @@
       "permanent": false
     },
     {
+      "source": "/download/",
+      "destination": "/get",
+      "permanent": false
+    },
+    {
       "source": "/ios",
+      "destination": "/get/ios",
+      "permanent": false
+    },
+    {
+      "source": "/ios/",
       "destination": "/get/ios",
       "permanent": false
     },
@@ -97,7 +146,17 @@
       "permanent": false
     },
     {
+      "source": "/android/",
+      "destination": "/get/android",
+      "permanent": false
+    },
+    {
       "source": "/login",
+      "destination": "https://app.eaveproperty.com/login",
+      "permanent": false
+    },
+    {
+      "source": "/login/",
       "destination": "https://app.eaveproperty.com/login",
       "permanent": false
     },
@@ -107,12 +166,27 @@
       "permanent": false
     },
     {
+      "source": "/signin/",
+      "destination": "https://app.eaveproperty.com/login",
+      "permanent": false
+    },
+    {
       "source": "/signup",
       "destination": "https://app.eaveproperty.com/login?mode=signup",
       "permanent": false
     },
     {
+      "source": "/signup/",
+      "destination": "https://app.eaveproperty.com/login?mode=signup",
+      "permanent": false
+    },
+    {
       "source": "/app",
+      "destination": "https://app.eaveproperty.com",
+      "permanent": false
+    },
+    {
+      "source": "/app/",
       "destination": "https://app.eaveproperty.com",
       "permanent": false
     },

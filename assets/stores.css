@@ -23,7 +23,7 @@
 
 /* Badge blocks (home and /residential) */
 .store-badges { align-items: center; gap: 12px 16px; }
-.store-badges .store-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate, #5B6B7A); }
+.store-badges .store-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: var(--slate, #5B6B7A); }
 .store-badges-dark .store-soon { color: rgba(244,239,230,.6); }
 .store-badge-img { display: block; height: 40px; width: auto; }
 .store-fine { font-size: 12px; line-height: 1.6; color: var(--slate, #5B6B7A); margin-top: 8px; }
