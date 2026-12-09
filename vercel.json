@@ -44,12 +44,12 @@
     },
     {
       "source": "/get/ios",
-      "destination": "/support/getting-started#apps",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=website",
       "permanent": false
     },
     {
       "source": "/get/ios/",
-      "destination": "/support/getting-started#apps",
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=website",
       "permanent": false
     },
     {
