@@ -26,8 +26,12 @@ for store, host, badge in (('ios', 'apps.apple.com', 'assets/badges/app-store-ba
     dest = [r['destination'] for r in v.get('redirects', []) if r.get('source') in (f'/get/{store}', f'/get/{store}/') and not r.get('has')]
     if len(dest) != 2:
         print(f'vercel.json: expected /get/{store} and /get/{store}/ redirects, found {len(dest)}'); bad = True; continue
-    if (host in dest[0]) != (host in dest[1]):
-        print(f'vercel.json: /get/{store} and /get/{store}/ point at different places; flip both'); bad = True; continue
+    every = [r['destination'] for r in v.get('redirects', []) if r.get('source') in (f'/get/{store}', f'/get/{store}/')]
+    if len({host in d for d in every}) != 1:
+        print(f'vercel.json: the /get/{store} rules (plain and per-channel) disagree; flip them all together'); bad = True; continue
+    if to_store_all := all(host in d for d in every):
+        if len({d.split('?')[0].split('&')[0] for d in every}) != 1:
+            print(f'vercel.json: the /get/{store} rules point at different listings'); bad = True
     to_store = host in dest[0]
     css_on = f'[data-store="{store}"] .store-live' in css_live
     if to_store != css_on:

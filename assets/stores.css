@@ -5,7 +5,7 @@
  *   .store-live  the link to /get/<store> (official badge, footer link, trademark line)
  *
  * Flip a store ONLY after that store's approval email, in one commit:
- *   1. vercel.json: point /get/<store> at the store listing.
+ *   1. vercel.json: point every /get/<store> and /get/<store>/ rule (plain and per-channel) at the store listing.
  *   2. Below: uncomment that store's two rules.
  * Then run scripts/check-store-links.sh and open eaveproperty.com/get/<store> on a phone.
  */

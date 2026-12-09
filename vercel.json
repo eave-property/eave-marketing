@@ -44,6 +44,132 @@
     },
     {
       "source": "/get/ios",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        },
+        {
+          "type": "query",
+          "key": "utm_campaign",
+          "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
+        }
+      ],
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src-:camp",
+      "permanent": false
+    },
+    {
+      "source": "/get/ios",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        }
+      ],
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src",
+      "permanent": false
+    },
+    {
+      "source": "/get/android",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        },
+        {
+          "type": "query",
+          "key": "utm_medium",
+          "value": "(?<med>[A-Za-z0-9_.-]{1,20})"
+        },
+        {
+          "type": "query",
+          "key": "utm_campaign",
+          "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src%26utm_medium%3D:med%26utm_campaign%3D:camp",
+      "permanent": false
+    },
+    {
+      "source": "/get/android",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src",
+      "permanent": false
+    },
+    {
+      "source": "/get/ios/",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        },
+        {
+          "type": "query",
+          "key": "utm_campaign",
+          "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
+        }
+      ],
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src-:camp",
+      "permanent": false
+    },
+    {
+      "source": "/get/ios/",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        }
+      ],
+      "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=:src",
+      "permanent": false
+    },
+    {
+      "source": "/get/android/",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        },
+        {
+          "type": "query",
+          "key": "utm_medium",
+          "value": "(?<med>[A-Za-z0-9_.-]{1,20})"
+        },
+        {
+          "type": "query",
+          "key": "utm_campaign",
+          "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src%26utm_medium%3D:med%26utm_campaign%3D:camp",
+      "permanent": false
+    },
+    {
+      "source": "/get/android/",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source",
+          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src",
+      "permanent": false
+    },
+    {
+      "source": "/get/ios",
       "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?ct=website",
       "permanent": false
     },
@@ -60,64 +186,6 @@
     {
       "source": "/get/android/",
       "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3Deaveproperty.com%26utm_medium%3Dwebsite",
-      "permanent": false
-    },
-    {
-      "source": "/get",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(iPhone|iPod).*"
-        }
-      ],
-      "destination": "/get/ios",
-      "permanent": false
-    },
-    {
-      "source": "/get/",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(iPhone|iPod).*"
-        }
-      ],
-      "destination": "/get/ios",
-      "permanent": false
-    },
-    {
-      "source": "/get",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*Android.*Mobile.*"
-        }
-      ],
-      "destination": "/get/android",
-      "permanent": false
-    },
-    {
-      "source": "/get/",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*Android.*Mobile.*"
-        }
-      ],
-      "destination": "/get/android",
-      "permanent": false
-    },
-    {
-      "source": "/get",
-      "destination": "https://app.eaveproperty.com/login?mode=signup",
-      "permanent": false
-    },
-    {
-      "source": "/get/",
-      "destination": "https://app.eaveproperty.com/login?mode=signup",
       "permanent": false
     },
     {

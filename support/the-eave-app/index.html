@@ -13,7 +13,7 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
@@ -61,7 +61,7 @@
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type": "Question", "name": "Do I need a new account for the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The app uses the same account as app.eaveproperty.com. Sign in the way you do on the web and your home is already there."}},
       {"@type": "Question", "name": "What about an iPad or a computer?", "acceptedAnswer": {"@type": "Answer", "text": "Use app.eaveproperty.com in a browser. It's the same account and the same home."}},
-      {"@type": "Question", "name": "Why am I not getting notifications?", "acceptedAnswer": {"@type": "Answer", "text": "Check that notifications are turned on for Eave Property in your phone's Settings. Reminders go out once a day, and every one is also on the Reminders list in the app and on the web."}},
+      {"@type": "Question", "name": "Why am I not getting notifications?", "acceptedAnswer": {"@type": "Answer", "text": "Check that notifications are turned on for Eave Property in your phone's Settings. Reminders go out once a day, and the ones still coming due are on the Reminders list in the app and on the web."}},
       {"@type": "Question", "name": "The mic button doesn't work in the app.", "acceptedAnswer": {"@type": "Answer", "text": "Check that Eave has microphone access (and, on iPhone, speech recognition) in your phone's Settings. Voice is part of Eave Intelligence."}},
       {"@type": "Question", "name": "Where do I manage a subscription I bought in the app?", "acceptedAnswer": {"@type": "Answer", "text": "In your App Store or Google Play subscription settings. Apple or Google bills it and handles cancelling and refunds."}}
   ]}
@@ -116,7 +116,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
-            <li><a href="/support/getting-started#apps">Get the app</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -157,7 +157,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
-    <a href="/support/getting-started#apps" onclick="closeMobile()">Get the app</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -192,6 +192,15 @@
       <p>Eave Property is the Eave app for iPhone and Android phones, on the US App Store and Google Play. It uses the same account as app.eaveproperty.com: sign in the way you do on the web and your home is already there. A plan works on every device, wherever you bought it.</p>
       <p class="store-slots"><span data-store="ios"><span class="store-soon">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></span> · <span data-store="android"><span class="store-soon">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></span></p>
       <p>The app is for iPhone and Android phones. On an iPad or a computer, use app.eaveproperty.com in a browser.</p>
+      <h2>Step by step</h2>
+      <ul>
+        <li><a href="/support/phone-install-and-sign-in">Install the app and sign in</a></li>
+        <li><a href="/support/phone-capture-and-scans">Talk, Snap and scan on your phone</a></li>
+        <li><a href="/support/phone-notifications">Reminders and notifications on your phone</a></li>
+        <li><a href="/support/phone-calendar-and-receipts">Google Calendar and receipts from your phone</a></li>
+        <li><a href="/support/phone-subscriptions">Subscribing in the app</a></li>
+        <li><a href="/support/phone-partners">Eave Partners on your phone</a></li>
+      </ul>
       <h2>Signing in</h2>
       <p>Sign in with an emailed link, your email and password, or Google. On iPhone you can also use Sign in with Apple. New to Eave? Choose <strong>Sign up</strong> in the app, or start at app.eaveproperty.com.</p>
       <h2>What the app adds</h2>
@@ -199,7 +208,7 @@
       <figure class="device"><div class="device-phone"><div class="screen"><img src="/images/opt/app-add-task.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Add a task in the Eave Property app: type it, Talk, or Snap, and Eave fills in the form"></div></div><figcaption class="shot-caption">Talk or Snap, and Eave fills in the form.</figcaption></figure>
       <h2 id="reminders">Reminders on your phone</h2>
       <ul><li><strong>Task due</strong>: a week before the task is due</li><li><strong>Reorder</strong>: two weeks before a task that needs a part you&#x27;re running low on</li><li><strong>Warranty expiry</strong>: two weeks before the warranty ends</li></ul>
-      <p>They go out once a day. Tap a task reminder and the app opens <strong>Tasks</strong>, where <strong>Mark Done</strong> records it. Every reminder is also on the <strong>Reminders</strong> list, in the app and on the web. <a href="/support/reminders-and-buy-links">How reminders work &rarr;</a></p>
+      <p>They go out once a day. Tap a task reminder and the app opens <strong>Tasks</strong>, where <strong>Mark Done</strong> records it. Reminders still coming due are also on the <strong>Reminders</strong> list, in the app and on the web. <a href="/support/reminders-and-buy-links">How reminders work &rarr;</a></p>
       <figure class="device"><div class="device-phone"><div class="screen"><img src="/images/opt/app-tasks.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Tasks in the Eave Property app: the season ahead and the seasons still to come"></div></div><figcaption class="shot-caption">Tasks: the season ahead, then the rest of the year.</figcaption></figure>
       <h2>Buying in the app</h2>
       <p>In the app, Eave Intelligence ($2.99 a month or $24 a year) and a home search ($3.99 a month) are bought through your App Store or Google Play account. Apple or Google bills you, sends the receipt, and handles cancelling and refunds. The $39.99 paid-once search is bought on the web. <a href="/support/billing">Billing help &rarr;</a></p>
@@ -227,7 +236,7 @@
       </div>
       <div class="qa-item">
         <h3>Why am I not getting notifications?</h3>
-        <p>Check that notifications are turned on for Eave Property in your phone's Settings. Reminders go out once a day, and every one is also on the Reminders list in the app and on the web.</p>
+        <p>Check that notifications are turned on for Eave Property in your phone's Settings. Reminders go out once a day, and the ones still coming due are on the Reminders list in the app and on the web.</p>
       </div>
       <div class="qa-item">
         <h3>The mic button doesn&#x27;t work in the app.</h3>

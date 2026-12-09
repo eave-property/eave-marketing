@@ -130,9 +130,15 @@ Decide what's next:
 - https://eaveproperty.com/for/landlords — multi-property owners and landlords
 - https://eaveproperty.com/for/diy-homeowners — hands-on DIY homeowners
 - https://eaveproperty.com/why-eave — why a home knowledge base is worth it
-- https://eaveproperty.com/support — help center hub (23 articles, 5 groups)
+- https://eaveproperty.com/support — help center hub (29 articles, including six "Eave on your phone" step-by-step guides)
 - https://eaveproperty.com/support/getting-started
 - https://eaveproperty.com/support/the-eave-app — the Eave Property app for iPhone and Android phones: same account as the web; voice, Siri Quick Capture on iPhone, scans, push reminders, Google Calendar, Sign in with Apple on iPhone, buying in the app, Partners on the phone
+- https://eaveproperty.com/support/phone-install-and-sign-in — Install the app and sign in: Get Eave Property on your phone, sign in, switch homes and sign out.
+- https://eaveproperty.com/support/phone-capture-and-scans — Talk, Snap and scan on your phone: Add projects and tasks by voice or photo, the six scans, and Siri.
+- https://eaveproperty.com/support/phone-notifications — Reminders and notifications on your phone: Turn notifications on or off, what you get and when, and the Reminders list.
+- https://eaveproperty.com/support/phone-calendar-and-receipts — Google Calendar and receipts from your phone: Connect Google Calendar, scan receipts, import Amazon orders and add pros by link.
+- https://eaveproperty.com/support/phone-subscriptions — Subscribing in the app: Buy, restore, change or cancel Eave Intelligence or a home search in the app.
+- https://eaveproperty.com/support/phone-partners — Eave Partners on your phone: What Partners can do in the Eave Property app, and what stays on the web.
 - https://eaveproperty.com/support/buying-with-eave — estimates are not inspections; how cost ranges are made; what happens to the seller’s documents; fair housing; we read what you give us (no MLS feed)
 - https://eaveproperty.com/support/capturing-your-home
 - https://eaveproperty.com/support/spaces-and-properties
