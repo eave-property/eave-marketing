@@ -311,38 +311,10 @@
       line-height: 1.7;
       margin-bottom: 36px;
       max-width: 440px;
-    }    /* ── Waitlist email capture form ── */
-    .waitlist-form { width: 100%; max-width: 480px; }
-    .waitlist-row { display: flex; gap: 8px; }
+    }
     /* Store slots (see /assets/stores.css) + browser-first CTA */
     .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
     .cta-fine { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--slate); margin-top: 10px; }
-    .waitlist-input {
-      flex: 1;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1.5px solid var(--stone);
-      border-radius: 10px;
-      color: var(--ink);
-      transition: border-color .2s;
-      min-width: 0;
-    }
-    .waitlist-input:focus { border-color: var(--jade); }
-    .waitlist-input::placeholder { color: var(--dim); }
-    .waitlist-input-dark {
-      background: rgba(255,255,255,.07);
-      border-color: rgba(244,239,230,.15);
-      color: var(--bg);
-    }
-    .waitlist-input-dark:focus { border-color: rgba(244,239,230,.4); }
-    .waitlist-input-dark::placeholder { color: rgba(244,239,230,.35); }
-    .waitlist-success { font-size: 13px; color: var(--jade-text); margin-top: 12px; display: none; }
-    .waitlist-success-dark { color: #A9D2E8; }
-    @media (max-width: 560px) {
-      .waitlist-row { flex-direction: column; }
-    }
 
     .hero-web-link {
       font-family: 'IBM Plex Mono', monospace;
@@ -888,18 +860,6 @@
     #download p { color: rgba(244,239,230,.6); }
     .download-inner { text-align: center; max-width: 640px; margin: 0 auto; }
     .download-fine { font-size: 12px; color: rgba(244,239,230,.35); margin-top: 28px; line-height: 1.7; }
-    /* iOS launch waitlist */
-    .waitlist { max-width: 470px; margin: 30px auto 0; }
-    .waitlist-kicker { font-size: 13px; color: rgba(244,239,230,.78); margin-bottom: 12px; }
-    .wl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: var(--chamfer); border: 1px solid rgba(244,239,230,.28); background: rgba(244,239,230,.96); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
-    .wl-input::placeholder { color: var(--dim); }
-    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
-    .wl-btn { flex: 0 0 auto; white-space: nowrap; }
-    .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .wl-status { font-size: 12px; color: rgba(244,239,230,.9); margin-top: 11px; min-height: 1em; }
-    .wl-form[data-submitted="true"] .wl-row { display: none; }
-    .wl-form[data-submitted="true"] .waitlist-kicker { display: none; }
     .web-app-link {
       color: rgba(244,239,230,.5);
       text-decoration: none;
@@ -1235,7 +1195,7 @@
 
   </style>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eave really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free for one home, forever, with no credit card. Eave Intelligence is an optional upgrade at $2.99/mo, and Eave Guardian — active protection, coming soon — will be an optional add-on on top. See full pricing →"}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave runs in any browser at app.eaveproperty.com — phone, tablet, or desktop. Native iOS and Android apps are coming soon. Getting started →"}}, {"@type": "Question", "name": "How does Eave capture what my home needs?", "acceptedAnswer": {"@type": "Answer", "text": "Speak it, snap a photo, or type a few words. Eave turns it into a scoped project — the room, the category, the priority, and an estimated cost. More on Capture →"}}, {"@type": "Question", "name": "Is my home data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your data is yours. Nothing saves until you review it, it's stored with row-level security, and you can export or delete everything at any time. Data & privacy →"}}, {"@type": "Question", "name": "What does Eave Intelligence add?", "acceptedAnswer": {"@type": "Answer", "text": "A 12-month upkeep plan built for your home and a ranked “why-now” queue — the planning layer on top of your free records. Season ahead, the prep list for the season coming up, is free. More on Intelligence →"}}, {"@type": "Question", "name": "Can I manage more than one home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave Multi-Property is an add-on to Eave Intelligence for 2–5 properties: $4.99/mo or $39/yr, so $7.98 a month or $63 a year in all with Intelligence, and Portfolio (6+ properties) is coming — join the waitlist on the landlords page. Spaces & properties →"}}, {"@type": "Question", "name": "Can my partner use it too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invite them as a co-owner from Account & Access, under People with access, and you both see and edit the same home. A helper can add and tick things off, and a house sitter gets access that ends on the date you set. There's no per-person charge on any plan. How sharing works →"}}, {"@type": "Question", "name": "Can I pass my home’s record to the buyer when I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — your home’s memory can transfer with the sale, so the new owner starts with the full history instead of a blank slate. Getting ready to sell →"}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Eave really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free for one home, forever, with no credit card. Eave Intelligence is an optional upgrade at $2.99/mo, and Eave Guardian — active protection, coming soon — will be an optional add-on on top. See full pricing →"}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave runs in any browser at app.eaveproperty.com, on a phone, tablet or computer. If you’d rather have an app, Eave Property is on the App Store for iPhone and on Google Play for Android phones, in the US. It’s the same account and the same home either way. Getting started →"}}, {"@type": "Question", "name": "How does Eave capture what my home needs?", "acceptedAnswer": {"@type": "Answer", "text": "Speak it, snap a photo, or type a few words. Eave turns it into a scoped project — the room, the category, the priority, and an estimated cost. More on Capture →"}}, {"@type": "Question", "name": "Is my home data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your data is yours. Nothing saves until you review it, it's stored with row-level security, and you can export or delete everything at any time. Data & privacy →"}}, {"@type": "Question", "name": "What does Eave Intelligence add?", "acceptedAnswer": {"@type": "Answer", "text": "A 12-month upkeep plan built for your home and a ranked “why-now” queue — the planning layer on top of your free records. Season ahead, the prep list for the season coming up, is free. More on Intelligence →"}}, {"@type": "Question", "name": "Can I manage more than one home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave Multi-Property is an add-on to Eave Intelligence for 2–5 properties: $4.99/mo or $39/yr, so $7.98 a month or $63 a year in all with Intelligence, and Portfolio (6+ properties) is coming — join the waitlist on the landlords page. Spaces & properties →"}}, {"@type": "Question", "name": "Can my partner use it too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invite them as a co-owner from Account & Access, under People with access, and you both see and edit the same home. A helper can add and tick things off, and a house sitter gets access that ends on the date you set. There's no per-person charge on any plan. How sharing works →"}}, {"@type": "Question", "name": "Can I pass my home’s record to the buyer when I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — your home’s memory can transfer with the sale, so the new owner starts with the full history instead of a blank slate. Getting ready to sell →"}}]}
   </script>
 
   <style>
@@ -1266,6 +1226,14 @@
     .agent-nudge h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;
       color:var(--ink);margin:0 0 8px}
     .agent-nudge p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+    /* Eave on your phone (the phone app) */
+    .phone-list{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;max-width:960px}
+    .phone-list li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+    .phone-list li::before{content:'\2713';position:absolute;left:0;top:0;color:var(--jade-text);font-weight:700}
+    .phone-list strong{color:var(--ink);font-weight:700}
+    .phone-fine{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.7}
+    .phone-fine a{color:var(--jade-text)}
+    @media(max-width:760px){.phone-list{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
@@ -1891,6 +1859,28 @@
   </section>
 
 
+  <!-- ═══ EAVE ON YOUR PHONE (the Eave Property app) ═══ -->
+  <section id="phone" class="alt">
+    <div class="container">
+      <div class="fade-in">
+        <p class="label">Phone app</p>
+        <div class="section-head">
+          <h2>Eave on your phone.</h2>
+          <p>The same home, signed in to the same account, with what a phone does best.</p>
+        </div>
+      </div>
+      <ul class="phone-list fade-in" style="transition-delay:.1s;">
+        <li><strong>Say it.</strong> Tap the mic and talk. Your phone transcribes it, on the device when it can, and Eave drafts the project. With Eave Intelligence.</li>
+        <li><strong>Ask Siri.</strong> &ldquo;Add a project to Eave Property&rdquo; opens Quick Capture. On iPhone.</li>
+        <li><strong>Scan it.</strong> A data plate, a service sticker, a receipt, a business card, a document, or a room.</li>
+        <li><strong>Get reminded.</strong> A notification a week before a task is due, two weeks before a warranty ends, and when the part a task needs isn&rsquo;t on your shelf.</li>
+        <li><strong>Keep your calendar.</strong> Connect Google Calendar from the app. Your tasks go to a calendar of their own, named Eave.</li>
+        <li><strong>Sign in your way.</strong> An emailed link, email and password, Google, or Sign in with Apple on iPhone.</li>
+      </ul>
+      <p class="phone-fine fade-in">For iPhone and Android phones. On an iPad or a computer, use app.eaveproperty.com. <a href="/support/the-eave-app">What the app does &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ═══ PRICING ═══ -->
   <section id="pricing">
     <div class="container">
@@ -1899,7 +1889,7 @@
         <p class="label">Pricing</p>
         <div class="section-head">
           <h2>Start free.<br>Upgrade to Intelligence when you want more.</h2>
-          <p>Eave is free for one property — mobile, desktop, and web. Want the AI upkeep plan? Eave Intelligence is $2.99/mo. Want active protection on top of that? Eave Guardian is coming soon.</p>
+          <p>Eave is free for one property, in any browser and in the iPhone and Android app. Want the AI upkeep plan? Eave Intelligence is $2.99/mo. Want active protection on top of that? Eave Guardian is coming soon.</p>
         </div>
       </div>
 
@@ -2060,7 +2050,7 @@
       </div>
       <div class="home-faq-list fade-in" style="transition-delay:.1s;">
         <div class="home-faq-item"><h3 class="home-faq-q">Is Eave really free?</h3><div class="home-faq-a">Yes &mdash; free for one home, forever, with no credit card. Eave Intelligence is an optional upgrade at $2.99/mo, and Eave Guardian — active protection, coming soon — will be an optional add-on on top. <a href="/pricing">See full pricing &rarr;</a></div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">Do I need to download an app?</h3><div class="home-faq-a">No. Eave runs in any browser at app.eaveproperty.com &mdash; phone, tablet, or desktop. Native iOS and Android apps are coming soon. <a href="/support/getting-started">Getting started &rarr;</a></div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">Do I need to download an app?</h3><div class="home-faq-a">No. Eave runs in any browser at app.eaveproperty.com, on a phone, tablet or computer. If you&rsquo;d rather have an app, Eave Property is on the App Store for iPhone and on Google Play for Android phones, in the US. It&rsquo;s the same account and the same home either way. <a href="/support/getting-started">Getting started &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">How does Eave capture what my home needs?</h3><div class="home-faq-a">Speak it, snap a photo, or type a few words. Eave turns it into a scoped project &mdash; the room, the category, the priority, and an estimated cost. <a href="/features/capture">More on Capture &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Is my home data private?</h3><div class="home-faq-a">Your data is yours. Nothing saves until you review it, it's stored with row-level security, and you can export or delete everything at any time. <a href="/support/data-privacy">Data &amp; privacy &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What does Eave Intelligence add?</h3><div class="home-faq-a">A 12-month upkeep plan built for your home and a ranked &ldquo;why-now&rdquo; queue &mdash; the planning layer on top of your free records. Season ahead, the prep list for the season coming up, is free. <a href="/features/intelligence">More on Intelligence &rarr;</a></div></div>
@@ -2083,7 +2073,7 @@
       <div class="download-inner fade-in">
         <p class="label">Get Eave</p>
         <h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--bg);">Start with the one thing<br>that's been nagging you.</h2>
-        <p style="margin-top:16px;">Works in any browser today — native iOS and Android apps are coming soon. Free to start; capture your first project in under a minute, and let Eave do the remembering from there.</p>
+        <p style="margin-top:16px;">Works in any browser, and in the Eave Property app for iPhone and Android phones. Free to start; capture your first project in under a minute.</p>
 
         <!-- Real app screens -->
         <div class="cta-phones">
@@ -2108,18 +2098,6 @@
             <span data-store="android"><span class="store-soon">Android app — soon</span><a class="store-live" href="/get/android"><img class="store-badge-img" loading="lazy" src="/assets/badges/google-play-badge.png" height="40" alt="Get it on Google Play"></a></span>
           </div>
           <p class="store-fine"><span data-store="ios"><span class="store-live">iPhone app in the US App Store. On an iPad or a computer, use app.eaveproperty.com. </span></span><span data-store="android"><span class="store-live">Android app for phones on Google Play, in the US.</span></span></p>
-        </div>
-
-        <div class="waitlist fade-in">
-          <p class="waitlist-kicker">Prefer the native app? <strong>Be first when it lands on the App Store &amp; Google Play.</strong></p>
-          <form class="wl-form" data-capture data-source="ios-waitlist" data-success="You're on the list. We'll email you the day the app is in the stores." novalidate>
-            <div class="wl-row">
-              <input class="wl-input" type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email address">
-              <button type="submit" class="btn btn-jade wl-btn" style="font-size:13px;padding:13px 22px;">Notify me →</button>
-            </div>
-            <input class="wl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="wl-status" data-capture-status role="status" aria-live="polite"></p>
-          </form>
         </div>
 
         <p class="download-fine">Free forever: projects, tasks, appliances, spaces, budget tracking, contractor contacts, and your Upkeep Score.<br>Eave Intelligence unlocks AI-powered features at $2.99/month. Eave Guardian, coming soon, adds active protection.</p>
@@ -2237,41 +2215,6 @@
       seg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
     });
 
-    // Waitlist form handler
-    function initWaitlist(formId, successId, source) {
-      const form = document.getElementById(formId);
-      if (!form) return;
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const honeypot = form.querySelector('input[name="website"]');
-        if (honeypot && honeypot.value) return;
-        const email = form.querySelector('input[type="email"]').value.trim();
-        const btn = form.querySelector('button[type="submit"]');
-        const success = document.getElementById(successId);
-        const originalText = btn.textContent;
-        btn.textContent = 'Sending…';
-        btn.disabled = true;
-        try {
-          const res = await fetch('https://app.eaveproperty.com/api/waitlist', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, source })
-          });
-          if (res.ok) {
-            form.querySelector('.waitlist-row').style.display = 'none';
-            success.style.display = 'block';
-          } else {
-            btn.textContent = 'Try again →';
-            btn.disabled = false;
-          }
-        } catch {
-          btn.textContent = 'Try again →';
-          btn.disabled = false;
-        }
-      });
-    }
-    // Waitlist forms replaced by direct app CTAs (store badges are coming-soon placeholders);
-    // initWaitlist stays for any future gated launches.
 
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -2282,7 +2225,6 @@
     });
   </script>
 
-  <script src="/assets/capture.js" defer></script>
 
 </body>
 </html>

@@ -41,8 +41,16 @@
   insurance. A home manager can run the place for the owner. Move-in/out
   condition reports are on the roadmap.
 - Reporting an AI answer: anything Eave writes with AI carries an
-  "AI-generated" label and a Report link on the web; reports go to the Eave
-  team with the text and where it was seen.
+  "AI-generated" label and a Report link, on the web and in the app; reports
+  go to the Eave team with the text and where it was seen.
+- Phone app "Eave Property" (iPhone and Android phones, US; same account as
+  the web): voice capture with the phone's own speech recognition
+  (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
+  on iPhone; scans of a data plate, maintenance sticker, receipt, business
+  card, document or room; push reminders (a week before a task is due, two
+  weeks before a warranty ends or a task needs a part that's out); Google
+  Calendar connect; Sign in with Apple on iPhone; Intelligence and the
+  $3.99/month search bought in the app through Apple or Google. On an iPad or a computer, use app.eaveproperty.com.
 - Connected sources: receipt photos, Amazon order-history file, Google
   Calendar and .ics, SmartThings device import, pro profiles from Thumbtack,
   Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Everything
@@ -76,8 +84,10 @@
 
 ## Facts
 
-- Platform: web app at https://app.eaveproperty.com; iPhone and Android apps
-  in store review.
+- Platform: web app at https://app.eaveproperty.com, in any browser. Phone app
+  "Eave Property" for iPhone on the US App Store and for Android phones on
+  Google Play in the US: https://eaveproperty.com/get. One account across web
+  and phone.
 - Data policy: connected-source imports are reviewed by the owner before
   anything saves. Documents and photos are private. Export at every plan.
 - Company: Eave Property LLC. Support: support@eaveproperty.com.
@@ -120,8 +130,9 @@ Decide what's next:
 - https://eaveproperty.com/for/landlords — multi-property owners and landlords
 - https://eaveproperty.com/for/diy-homeowners — hands-on DIY homeowners
 - https://eaveproperty.com/why-eave — why a home knowledge base is worth it
-- https://eaveproperty.com/support — help center hub (22 articles, 5 groups)
+- https://eaveproperty.com/support — help center hub (23 articles, 5 groups)
 - https://eaveproperty.com/support/getting-started
+- https://eaveproperty.com/support/the-eave-app — the Eave Property app for iPhone and Android phones: same account as the web; voice, Siri Quick Capture on iPhone, scans, push reminders, Google Calendar, Sign in with Apple on iPhone, buying in the app, Partners on the phone
 - https://eaveproperty.com/support/buying-with-eave — estimates are not inspections; how cost ranges are made; what happens to the seller’s documents; fair housing; we read what you give us (no MLS feed)
 - https://eaveproperty.com/support/capturing-your-home
 - https://eaveproperty.com/support/spaces-and-properties
@@ -135,7 +146,7 @@ Decide what's next:
 - https://eaveproperty.com/support/manuals-and-insurance-import
 - https://eaveproperty.com/support/connected-sources
 - https://eaveproperty.com/support/intelligence-vs-free
-- https://eaveproperty.com/support/billing — web purchases (Stripe), purchases in the coming phone app (App Store / Google Play), one-time search charges, refunds
+- https://eaveproperty.com/support/billing — web purchases (Stripe), purchases in the Eave Property app (App Store / Google Play), one-time search charges, refunds
 - https://eaveproperty.com/support/data-privacy — data ownership, export and deletion, reporting an AI answer
 - https://eaveproperty.com/support/troubleshooting-uploads
 - https://eaveproperty.com/support/intelligent-home-setup
