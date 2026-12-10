@@ -14,7 +14,9 @@ Every channel uses one link: **eaveproperty.com/get**, with `utm_*` tags. This f
 
 Tag rules:
 - Letters, numbers and `_ . -` only.
-- `utm_source` is 20 characters or fewer and `utm_campaign` is 19 or fewer, so the App Store token fits its 40-character limit. Anything else is dropped, and the store gets the default token.
+- Apple's campaign token (`ct`) is capped at 30 characters. The site builds it as `<source>-<campaign>` when `utm_source` is 15 characters or fewer and `utm_campaign` 14 or fewer; otherwise it uses the source alone (up to 30). Longer or odd values fall back to `ct=website`.
+- **One campaign code for the launch: `launch`.** Use it in every launch link, the Loops announcement and the social posts (not `app-launch` or `launch_day`).
+- Tags carry through the site: if someone lands on any page with `utm_*` tags, every store badge and sign-up link they click afterwards in that tab carries the same tags (`/assets/utm.js`).
 
 ## Links
 

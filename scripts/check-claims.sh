@@ -75,6 +75,13 @@ PATTERNS=(
   'Native iOS'
   'native iOS'
   'in a phone browser'
+  # 10 Dec claims decisions (CLAIMS.md rows dated 2026-12-10)
+  'xport everything'
+  'othing shows as overdue'
+  'never contingent on a closing'
+  'never sold or shared'
+  'fee never buys'
+  'Maintenance tab'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
