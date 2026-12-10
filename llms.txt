@@ -10,8 +10,8 @@
 - Intelligent Home Setup: drop in the closing folder, utility bills, manuals,
   or an inspection report; Eave reads them and files what it finds. Confident
   finds are filed with an undo on each; uncertain ones wait for review.
-  Eight resumable steps, reachable later from Property settings. Nothing
-  shows as overdue in a home's first 90 days.
+  Eight resumable steps, reachable later from Property settings. New tasks
+  don't show as overdue for their first 90 days.
 - Capture: type a note and Eave builds the record (free on every plan). With
   Eave Intelligence, speak it or snap a photo and Eave drafts the record from
   what it hears or sees.
@@ -33,7 +33,8 @@
 - Upkeep Score: a free 0–100 score. Maintenance done on time counts most,
   then backlog health, then readiness. Adding tasks can never lower it.
 - Household sharing: invite a co-owner, a helper, or a time-boxed house
-  sitter. No per-person charge.
+  sitter. Every sharing role works on every plan, Free included; no
+  per-person charge.
 - Tenant and home manager access: a landlord can invite a tenant, who sees the
   house manual, the tasks made theirs, and a Report button that drops repairs
   into the owner's projects; a tenant sees only the documents the owner
@@ -44,9 +45,10 @@
   "AI-generated" label and a Report link, on the web and in the app; reports
   go to the Eave team with the text and where it was seen.
 - Phone app "Eave Property" (iPhone and Android phones, US; same account as
-  the web): voice capture with the phone's own speech recognition
+  the web): Quick Capture voice with the phone's own speech recognition
   (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
-  on iPhone; scans of a data plate, maintenance sticker, receipt, business
+  on iPhone on every plan (typing is free, speaking and photo reading need
+  Intelligence); scans of a data plate, maintenance sticker, receipt, business
   card, document or room; push reminders (a week before a task is due, two
   weeks before a warranty ends or a task needs a part that's out); Google
   Calendar connect; Sign in with Apple on iPhone; Intelligence and the
@@ -65,9 +67,11 @@
 - Eave Free: $0 forever, one property, works in any browser at
   https://app.eaveproperty.com — capture by typing, projects, tasks, spaces,
   structure, systems and appliances, budget tracking, contractors,
-  documents (1 GB), Upkeep Score, household sharing, full export.
-- Eave Intelligence: $2.99/month ($24/year) — voice capture and photo
-  reading, AI project queue, 12-month upkeep plan, guided project plans,
+  documents (1 GB), Upkeep Score, household sharing (every role, including tenant and home manager),
+  Talk and Snap in the add forms, and an export of the home's records as one
+  JSON file (photos and document files not included).
+- Eave Intelligence: $2.99/month ($24/year) — Quick Capture voice and
+  photo reading, AI project queue, 12-month upkeep plan, guided project plans,
   Equipment Watch and manufacturer lookups, materials estimates and vendor
   research, reading any document, 10 GB document storage.
 - Eave Guardian: coming soon (planned at $24.99/month or $199/year; not yet
@@ -89,7 +93,8 @@
   Google Play in the US: https://eaveproperty.com/get. One account across web
   and phone.
 - Data policy: connected-source imports are reviewed by the owner before
-  anything saves. Documents and photos are private. Export at every plan.
+  anything saves. Documents and photos are private. Export of the home's records
+  (one JSON file) on every plan.
 - Company: Eave Property LLC. Support: support@eaveproperty.com.
 
 ## Key pages

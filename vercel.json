@@ -48,12 +48,12 @@
         {
           "type": "query",
           "key": "utm_source",
-          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+          "value": "(?<src>[A-Za-z0-9_.-]{1,15})"
         },
         {
           "type": "query",
           "key": "utm_campaign",
-          "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
+          "value": "(?<camp>[A-Za-z0-9_.-]{1,14})"
         }
       ],
       "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src-:camp",
@@ -65,7 +65,7 @@
         {
           "type": "query",
           "key": "utm_source",
-          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+          "value": "(?<src>[A-Za-z0-9_.-]{1,30})"
         }
       ],
       "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src",
@@ -111,12 +111,12 @@
         {
           "type": "query",
           "key": "utm_source",
-          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+          "value": "(?<src>[A-Za-z0-9_.-]{1,15})"
         },
         {
           "type": "query",
           "key": "utm_campaign",
-          "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
+          "value": "(?<camp>[A-Za-z0-9_.-]{1,14})"
         }
       ],
       "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src-:camp",
@@ -128,7 +128,7 @@
         {
           "type": "query",
           "key": "utm_source",
-          "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
+          "value": "(?<src>[A-Za-z0-9_.-]{1,30})"
         }
       ],
       "destination": "https://apps.apple.com/us/app/eave-property/id6824785848?pt=129645926&ct=:src",
