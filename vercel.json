@@ -90,7 +90,7 @@
           "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
         }
       ],
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src%26utm_medium%3D:med%26utm_campaign%3D:camp",
       "permanent": false
     },
     {
@@ -102,7 +102,7 @@
           "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
         }
       ],
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src",
       "permanent": false
     },
     {
@@ -153,7 +153,7 @@
           "value": "(?<camp>[A-Za-z0-9_.-]{1,19})"
         }
       ],
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src%26utm_medium%3D:med%26utm_campaign%3D:camp",
       "permanent": false
     },
     {
@@ -165,7 +165,7 @@
           "value": "(?<src>[A-Za-z0-9_.-]{1,20})"
         }
       ],
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3D:src",
       "permanent": false
     },
     {
@@ -180,12 +180,12 @@
     },
     {
       "source": "/get/android",
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3Deaveproperty.com%26utm_medium%3Dwebsite",
       "permanent": false
     },
     {
       "source": "/get/android/",
-      "destination": "/support/getting-started#apps",
+      "destination": "https://play.google.com/store/apps/details?id=com.eaveproperty.eave&referrer=utm_source%3Deaveproperty.com%26utm_medium%3Dwebsite",
       "permanent": false
     },
     {

@@ -44,8 +44,8 @@
 - Reporting an AI answer: anything Eave writes with AI carries an
   "AI-generated" label and a Report link, on the web and in the app; reports
   go to the Eave team with the text and where it was seen.
-- Phone app "Eave Property" (iPhone, US; Android coming soon to Google Play;
-  same account as the web): Quick Capture voice with the phone's own speech recognition
+- Phone app "Eave Property" (iPhone and Android phones, US; same account as
+  the web): Quick Capture voice with the phone's own speech recognition
   (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
   on iPhone on every plan (typing is free, speaking and photo reading need
   Intelligence); scans of a data plate, maintenance sticker, receipt, business
@@ -89,9 +89,8 @@
 ## Facts
 
 - Platform: web app at https://app.eaveproperty.com, in any browser. Phone app
-  "Eave Property" for iPhone on the US App Store:
-  https://eaveproperty.com/get. Android is coming soon to Google Play; until
-  then, Android phones use app.eaveproperty.com. One account across web
+  "Eave Property" for iPhone on the US App Store and for Android phones on
+  Google Play in the US: https://eaveproperty.com/get. One account across web
   and phone.
 - Data policy: connected-source imports are reviewed by the owner before
   anything saves. Documents and photos are private. Export of the home's records
@@ -138,7 +137,7 @@ Decide what's next:
 - https://eaveproperty.com/why-eave — why a home knowledge base is worth it
 - https://eaveproperty.com/support — help center hub (29 articles, including six "Eave on your phone" step-by-step guides)
 - https://eaveproperty.com/support/getting-started
-- https://eaveproperty.com/support/the-eave-app — the Eave Property app for iPhone (Android coming soon): same account as the web; voice, Siri Quick Capture on iPhone, scans, push reminders, Google Calendar, Sign in with Apple on iPhone, buying in the app, Partners on the phone
+- https://eaveproperty.com/support/the-eave-app — the Eave Property app for iPhone and Android phones: same account as the web; voice, Siri Quick Capture on iPhone, scans, push reminders, Google Calendar, Sign in with Apple on iPhone, buying in the app, Partners on the phone
 - https://eaveproperty.com/support/phone-install-and-sign-in — Install the app and sign in: Get Eave Property on your phone, sign in, switch homes and sign out.
 - https://eaveproperty.com/support/phone-capture-and-scans — Talk, Snap and scan on your phone: Add projects and tasks by voice or photo, the six scans, and Siri.
 - https://eaveproperty.com/support/phone-notifications — Reminders and notifications on your phone: Turn notifications on or off, what you get and when, and the Reminders list.
