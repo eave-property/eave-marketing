@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Pricing — Eave</title>
   <meta name="description" content="Free for one home, forever. Eave Intelligence $2.99/mo, Multi-Property +$4.99/mo for 2–5 homes, plus the Eave Pro waitlist and Eave Guardian, coming soon.">
   <link rel="canonical" href="https://eaveproperty.com/pricing">
@@ -81,7 +82,7 @@
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the escrow activation price change on me?", "acceptedAnswer": {"@type": "Answer", "text": "Not on a home you’ve already turned on. An activation is priced when you make it, and a price change never touches one you’ve already made. It’s charged when escrow is turned on, never at close, and never depends on how the deal turns out."}}, {"@type": "Question", "name": "Is Eave really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave is free for one home, forever — no credit card and no trial expiry. Your records export at every tier, including Free."}}, {"@type": "Question", "name": "What does Guardian add over Intelligence?", "acceptedAnswer": {"@type": "Answer", "text": "Guardian, coming soon, adds the evidence vault with one-tap insurance and warranty claim packets, a 10-year capex forecast, the carrier-discount checklist, an annual virtual audit review, telemetry fusion for leak, electrical, solar, and thermostat sensors (rolling out), and priority support."}}, {"@type": "Question", "name": "How much does Eave cost?", "acceptedAnswer": {"@type": "Answer", "text": "Eave Intelligence is $2.99/month or $24/year. Eave Guardian (coming soon) will be $24.99/month or $199/year. Multi-Property is an add-on to Intelligence for 2–5 properties at $4.99/month or $39/year (with Intelligence, $7.98 a month or $63 a year in all), and Portfolio (6+ properties) is coming — join the waitlist on the landlords page. Annual billing is the default across every tier."}}, {"@type": "Question", "name": "I bought the $49 lifetime — what happens?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing changes. Early Members keep Intelligence forever. New pricing applies to new signups only."}}, {"@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Where you subscribed decides where you manage it. On the web, Eave bills through Stripe: open Membership, then Manage under Billing & subscription, to change plans or cancel. The Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. When it arrives, Intelligence bought in the app goes through your App Store or Google Play account, and Apple or Google handles cancellations and refunds for those purchases. Promo codes work on the web only. Canceling never deletes your data: your home's records stay in the free tier. See Billing for details."}}, {"@type": "Question", "name": "I'm an agent — how does pricing work?", "acceptedAnswer": {"@type": "Answer", "text": "Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. Escrow activation, which turns on Escrow Desk for a home under contract, is $10.99 once per home, per side. You turn it on for your client; clients can’t turn it on themselves yet. A client seat covers a homeowner's Intelligence subscription at $2.99 per client per month, for as long as you like; when your funding ends they take it over or stay on the free plan. A buyer's search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. It's never a cut of your commission and never a referral fee. Partners pricing ↑ or see Eave for real estate agents →"}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the escrow activation price change on me?", "acceptedAnswer": {"@type": "Answer", "text": "Not on a home you’ve already turned on. An activation is priced when you make it, and a price change never touches one you’ve already made. It’s billed on your firm’s next monthly invoice after you turn escrow on, and never depends on how the deal turns out."}}, {"@type": "Question", "name": "Is Eave really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave is free for one home, forever — no credit card and no trial expiry. Your records export at every tier, including Free."}}, {"@type": "Question", "name": "What does Guardian add over Intelligence?", "acceptedAnswer": {"@type": "Answer", "text": "Guardian, coming soon, adds the evidence vault with one-tap insurance and warranty claim packets, a 10-year capex forecast, the carrier-discount checklist, an annual virtual audit review, telemetry fusion for leak, electrical, solar, and thermostat sensors (rolling out), and priority support."}}, {"@type": "Question", "name": "How much does Eave cost?", "acceptedAnswer": {"@type": "Answer", "text": "Eave Intelligence is $2.99/month or $24/year. Eave Guardian (coming soon) will be $24.99/month or $199/year. Multi-Property is an add-on to Intelligence for 2–5 properties at $4.99/month or $39/year (with Intelligence, $7.98 a month or $63 a year in all), and Portfolio (6+ properties) is coming — join the waitlist on the landlords page. Annual billing is the default across every tier."}}, {"@type": "Question", "name": "I bought the $49 lifetime — what happens?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing changes. Early Members keep Intelligence forever. New pricing applies to new signups only."}}, {"@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Where you subscribed decides where you manage it. On the web, Eave bills through Stripe: open Membership, then Manage under Billing & subscription, to change plans or cancel. In the Eave Property app, Intelligence is bought through your App Store or Google Play account, and Apple or Google handles cancellations and refunds for those purchases. Promo codes work on the web only. Canceling never deletes your data: your home's records stay in the free tier. See Billing for details."}}, {"@type": "Question", "name": "I'm an agent — how does pricing work?", "acceptedAnswer": {"@type": "Answer", "text": "Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. Escrow activation, which turns on Escrow Desk for a home under contract, is $10.99 once per home, per side, and your firm’s first one is free. You turn it on for your client; clients can’t turn it on themselves yet. A client seat covers a homeowner's Intelligence subscription at $2.99 per client per month, for as long as you like; when your funding ends they take it over or stay on the free plan. A buyer's search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. It's never a cut of your commission and never a referral fee. Partners pricing ↑ or see Eave for real estate agents →"}}]}
   </script>
 
   <style>
@@ -220,6 +221,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -268,6 +270,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -310,6 +313,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -358,13 +362,13 @@
           <p class="pr-tagline">Start your home's memory.</p>
           <ul class="pr-list">
             <!-- D1: capture gating. Variant (a) live. Variant (b) in Eave_Marketing_Site_Update_Brief.md §5.1 -->
-            <li><span>Capture by typing — Eave builds the record; photos save and you file them yourself</span></li>
+            <li><span>Capture by typing — Eave builds the record. Talk and Snap in the add forms, and the phone app&rsquo;s scans, work too</span></li>
             <li><span>Projects, tasks, spaces, and budget tracking</span></li>
             <li><span>Systems & appliances — specs auto-researched, warranty alerts, service history</span></li>
             <li><span>Contractors, saved once and reused</span></li>
             <li><span>Upkeep Score — your live 0–100 home health score</span></li>
             <li><span>Connected sources: receipt photos, Amazon order history, Google Calendar, SmartThings.</span></li>
-            <li><span>Full export, always</span></li>
+            <li><span>Export your records as one JSON file, always</span></li>
             <li><span>1 GB of document storage</span></li>
           </ul>
           <div class="pr-cta">
@@ -385,13 +389,13 @@
             <li><span>Ranked why-now queue — every task sorted by what matters this week</span></li>
             <li><span>Equipment Watch and manufacturer lookups — what the maker says about your exact models</span></li>
             <li><span>Materials estimates & vendor research for each project</span></li>
-            <li><span>Voice capture and photo reading — say it or snap it and Eave drafts the record</span></li>
+            <li><span>Quick Capture by voice and photo — say it or snap it and Eave drafts the record</span></li>
             <li><span>10 GB of document storage</span></li>
           </ul>
           <div class="pr-cta">
-            <a href="https://app.eaveproperty.com/?plan=intelligence_annual" class="btn btn-jade">Start Intelligence</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;plan=intelligence_annual" class="btn btn-jade">Start Intelligence</a>
             <div class="pr-plan-alts">
-              <a href="https://app.eaveproperty.com/?plan=intelligence_monthly">Monthly $2.99/mo</a>
+              <a href="https://app.eaveproperty.com/login?mode=signup&amp;plan=intelligence_monthly">Monthly $2.99/mo</a>
             </div>
           </div>
         </div>
@@ -400,9 +404,10 @@
 
       <div class="pr-footnotes">
         <p>Annual billing is the default: $24 a year works out to $2 a month, a third less than paying monthly.</p>
+        <p>You can also buy Intelligence in the Eave Property app on iPhone (Android is coming soon). The store bills it, and you manage it in your store&rsquo;s subscription settings.</p>
         <p>Your records export at every tier, including Free. Your home's memory is
         never held hostage.</p>
-        <p>Prices are in US dollars. Taxes may be added depending on where you live and how you pay.</p>
+        <p>Prices are in US dollars. Taxes may be added depending on where you live and how you pay. In the app, the store shows the final price before you confirm.</p>
       </div>
     </div>
   </section>
@@ -427,7 +432,7 @@
           <ul class="pr-list">
             <li><span>Adds 2&ndash;5 homes to your Eave Intelligence account: capture, memory, and the upkeep plan for each</span></li>
             <li><span>Move-in/out condition reports, signed and stored as PDF <span class="pr-soon">Coming</span></span></li>
-            <li><span>Tenant access: your tenant gets the house manual, the tasks that are theirs, and a Report button that drops repairs into your projects.</span></li>
+            <li><span>Tenant access, on every plan: your tenant gets the house manual, the tasks that are theirs, and a Report button that drops repairs into your projects.</span></li>
             <li><span>Seats stay free — add co-owners or a property manager at no extra cost</span></li>
           </ul>
           <div class="pr-cta">
@@ -499,7 +504,7 @@
       <div class="section-header">
         <p class="label">Property transactions &middot; Eave for Buyers</p>
         <h2>One price for a search, whoever pays for it.</h2>
-        <p style="font-size:14px;color:var(--muted);margin-top:12px;max-width:640px;">A search costs the same whether you pay for it yourself or your agent runs it for you. Buying on your own, it is yours. Buying with an agent who works in Eave, they cover it and can pick the upfront option. <a href="/buyers">How Eave for Buyers works &rarr;</a></p>
+        <p style="font-size:14px;color:var(--muted);margin-top:12px;max-width:640px;">A search costs the same whether you pay for it yourself or your agent runs it for you. Buying on your own, it is yours. Buying with an agent who works in Eave, they cover it and can pick the upfront option. Start a monthly search in the Eave Property app, or on the web. <a href="/buyers">How Eave for Buyers works &rarr;</a></p>
       </div>
       <div class="pr-grid2">
 
@@ -516,11 +521,11 @@
             <li><span>2 document reads per home you add while you look, 10 once you are under contract, 5 more for $0.99</span></li>
             <li><span>Cost ranges from walk-through photos and documents; the all-in number; PDF export</span></li>
             <li><span>Under contract: the same search at the same price, with the escrow checklist by stage, contingency dates as reminders, and a daily digest</span></li>
-            <li><span><strong>Under contract with a Partner who works in Eave?</strong> They can turn on Escrow Desk for the home: $10.99 once, launch price. Turning it on yourself is coming soon.</span></li>
+            <li><span><strong>Under contract, and your agent works in Eave?</strong> They can turn on Escrow Desk for the home: $10.99 once, launch price, on their account. Turning it on yourself is coming soon.</span></li>
             <li><span>At close: $19.99 converts the search into your home in Residential Upkeep, already set up. Free, or Intelligence at $2.99/mo</span></li>
           </ul>
           <div class="pr-cta">
-            <a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade">Start your search</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade">Start your search</a>
           </div>
         </div>
 
@@ -532,13 +537,13 @@
           <p class="pr-tagline">One price for as long as it takes.</p>
           <ul class="pr-list">
             <li><span>Everything in the monthly search, for the whole hunt and the whole escrow, however long they run</span></li>
-            <li><span><strong>Escrow activation included if your Partner opens escrow</strong></span></li>
+            <li><span><strong>Escrow activation included if your agent opens escrow</strong></span></li>
             <li><span>Costs the same as ten months of the monthly search; most searches are shorter, some are not</span></li>
             <li><span>The same $19.99 conversion at close carries the search into your home in Residential Upkeep</span></li>
             <li><span>Buying with an agent? This is the option they can pick for you</span></li>
           </ul>
           <div class="pr-cta">
-            <a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-outline">Start your search</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-outline">Start your search</a>
           </div>
         </div>
 
@@ -551,7 +556,7 @@
           <li><span><strong>Compare:</strong> every home on your shortlist side by side, or flip to just the top three. List price, cost to bring it up, the all-in range, the bones, the ground and county, your notes.</span></li>
           <li><span><strong>Reads while you look:</strong> two for every home you add, so a 30-home search earns 60. A read is one document Eave extracts facts from.</span></li>
           <li><span><strong>Under contract:</strong> the same search at the same $3.99. It becomes the escrow folder: a checklist by stage, contingency dates as reminders, a daily digest, and a flat 10 reads for the purchase paperwork.</span></li>
-          <li><span><strong>Escrow activation:</strong> $10.99 once per home, per side, at launch price. A Partner who works in Eave turns on Escrow Desk for the home: a shared timeline that moves with every extension, every version of every document with what changed, and read receipts, for you and your Partner. Included if your Partner opens escrow on the $39.99 paid-once search. Turning the same home back on within 90 days is free. Turning it on yourself is coming soon.</span></li>
+          <li><span><strong>Escrow activation:</strong> $10.99 once per home, per side, at launch price, on your agent&rsquo;s account. Your agent, if they work in Eave as a Partner, turns on Escrow Desk for the home: a shared timeline that moves with every extension, every version of every document with what changed, and read receipts, for you and your agent. Included if your agent opens escrow on the $39.99 paid-once search. Turning it on yourself is coming soon.</span></li>
           <li><span><strong>At close:</strong> $19.99 on either plan converts the search into your home in Residential Upkeep, with the documents, findings, and providers already in place. If the deal falls through, nothing is lost.</span></li>
           <li><span><strong>Free try:</strong> three homes and their facts, no reads, no card.</span></li>
         </ul>
@@ -570,7 +575,7 @@
       <div class="section-header">
         <p class="label">Property transactions &middot; Eave for Sellers</p>
         <h2>Selling a home costs what keeping one does.</h2>
-        <p style="max-width:640px;">Sellers use Residential Upkeep: free for one home, or Eave Intelligence at $2.99 a month for the prep list ranked by value and effort and the 12-month plan. Selling with a Partner who works in Eave? They can cover Intelligence with a $2.99 seat. Your home&rsquo;s record can go with the house when you sell. Under contract, your Partner can turn on the listing side of Escrow Desk: $10.99 once per home, when an offer is accepted. <a href="/sellers">How Eave for Sellers works &rarr;</a></p>
+        <p style="max-width:640px;">Sellers use Residential Upkeep: free for one home, or Eave Intelligence at $2.99 a month for the prep list ranked by value and effort and the 12-month plan. Selling with an agent who works in Eave? They can cover Intelligence with a $2.99 seat. Your home&rsquo;s record can go with the house when you sell. When you accept an offer, your agent can turn on the listing side of Escrow Desk: $10.99 once per home, on their account. <a href="/sellers">How Eave for Sellers works &rarr;</a></p>
       </div>
       <div style="margin-top:16px;"><a class="btn btn-jade" href="#plans">See the home plans &uarr;</a></div>
     </div>
@@ -581,7 +586,7 @@
     <div class="container">
       <div class="section-header">
         <p class="label">Property transactions &middot; Eave Partners</p>
-        <h2>The agent&rsquo;s console is free. You pay for what you bring clients.</h2>
+        <h2>The Partner console is free. You pay for what you bring clients.</h2>
         <p style="max-width:640px;">Eave Partners is part of your own Eave account. Set up your firm, add your team, and run every client through selling and buying in one book, from first showing to forever client. Setting it up costs nothing. You pay only for the seats and searches you bring your clients, at the same prices they would pay themselves. Flat pricing, never a referral fee, never a cut of your commission.</p>
       </div>
       <div class="pr-grid2">
@@ -593,7 +598,7 @@
           <div class="pr-div"></div>
           <p class="pr-tagline">Every client, every stage, one book.</p>
           <ul class="pr-list">
-            <li><span>Your client book: leads, selling, looking, in escrow, just bought, forever client</span></li>
+            <li><span>Your client book: leads, selling, looking, just bought, forever client</span></li>
             <li><span>Needs you: the asks, invites, seat alerts, and handovers waiting on you today</span></li>
             <li><span>Searches: every buyer you are working with, with hunt facts on each row</span></li>
             <li><span>Calendar across every open transaction</span></li>
@@ -602,7 +607,7 @@
             <li><span>Team and billing in one place, on your firm&rsquo;s account</span></li>
           </ul>
           <div class="pr-cta">
-            <a href="https://app.eaveproperty.com/welcome?entry=self&amp;actor=agent" class="btn btn-jade">Set up your firm</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade">Set up your firm</a>
           </div>
         </div>
 
@@ -619,7 +624,7 @@
             <li><span>At close, the $19.99 conversion carries the buyer into Residential Upkeep; gift their first year of Intelligence, or they choose free or $2.99/mo</span></li>
             <li><span>Reads: 2 per home in the hunt, 10 in escrow, 5 more for $0.99</span></li>
             <li><span>A client can disconnect any time; a seat returns to your pool</span></li>
-            <li><span><strong>Escrow activation</strong>: $10.99 once per home under contract; your client doesn’t pay for escrow you turn on. Turns on Escrow Desk for that home: the timeline that moves with every extension, shared with your client; every version with what changed; read receipts. Launch price; the first one is free for every new firm. <a href="/partners#escrow-desk">What it does &rarr;</a></span></li>
+            <li><span><strong>Escrow activation</strong>: $10.99 once per home, per side, under contract; your client doesn’t pay for escrow you turn on. Turns on Escrow Desk for that home’s open transaction: the timeline that moves with every extension, shared with your client; every version with what changed; read receipts. Launch price. Your firm’s first one is free. After that, it’s added to your firm’s next monthly invoice, so your firm needs a live monthly subscription, such as client seats, to turn escrow on. Re-opening a transaction within 90 days of cancelling it is free, once per cancel, unless that activation was refunded. <a href="/partners#escrow-desk">What it does &rarr;</a></span></li>
           </ul>
           <div class="pr-cta">
             <a href="/partners" class="btn btn-outline">Eave for real estate agents &rarr;</a>
@@ -629,7 +634,7 @@
       </div>
 
       <div class="pr-footnotes">
-        <p>Seats and searches bill to your firm&rsquo;s account. There is no per-deal fee and nothing tied to a closing beyond the $19.99 conversion on a search you run.</p>
+        <p>Seats, searches and escrow activations bill to your firm&rsquo;s account. There is no per-deal fee and nothing tied to a closing beyond the $19.99 conversion on a search you run.</p>
         <p>Rough ranges from photos and documents. Not an inspection. Not an appraisal.</p>
       </div>
     </div>
@@ -731,7 +736,7 @@
       </div>
       <div class="qa-item">
         <h3>Can the escrow activation price change on me?</h3>
-        <p>Not on a home you&rsquo;ve already turned on. An activation is priced when you make it, and a price change never touches one you&rsquo;ve already made. It&rsquo;s charged when escrow is turned on, never at close, and never depends on how the deal turns out.</p>
+        <p>Not on a home you&rsquo;ve already turned on. An activation is priced when you make it, and a price change never touches one you&rsquo;ve already made. It&rsquo;s billed on your firm&rsquo;s next monthly invoice after you turn escrow on, and never depends on how the deal turns out.</p>
       </div>
       <div class="qa-item">
         <h3>Is Eave really free?</h3>
@@ -751,11 +756,11 @@
       </div>
       <div class="qa-item">
         <h3>Can I cancel anytime?</h3>
-        <p>Yes. Where you subscribed decides where you manage it. On the web, Eave bills through Stripe: open Membership, then Manage under Billing &amp; subscription, to change plans or cancel. The Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. When it arrives, Intelligence bought in the app goes through your App Store or Google Play account, and Apple or Google handles cancellations and refunds for those purchases. Promo codes work on the web only. Canceling never deletes your data: your home's records stay in the free tier. See <a href="/support/billing">Billing</a> for details.</p>
+        <p>Yes. Where you subscribed decides where you manage it. On the web, Eave bills through Stripe: open Membership, then Manage under Billing &amp; subscription, to change plans or cancel. In the Eave Property app, Intelligence is bought through your App Store or Google Play account, and Apple or Google handles cancellations and refunds for those purchases. Promo codes work on the web only. Canceling never deletes your data: your home's records stay in the free tier. See <a href="/support/billing">Billing</a> for details.</p>
       </div>
       <div class="qa-item">
         <h3>I'm an agent — how does pricing work?</h3>
-        <p>Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. Escrow activation, which turns on Escrow Desk for a home under contract, is $10.99 once per home, per side. You turn it on for your client; clients can’t turn it on themselves yet. A client seat covers a homeowner's Intelligence subscription at $2.99 per client per month, for as long as you like; when your funding ends they take it over or stay on the free plan. A buyer's search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. It's never a cut of your commission and never a referral fee. <a href="#partners">Partners pricing &uarr;</a> or <a href="/partners">see Eave for real estate agents &rarr;</a></p>
+        <p>Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. Escrow activation, which turns on Escrow Desk for a home under contract, is $10.99 once per home, per side, and your firm’s first one is free. You turn it on for your client; clients can’t turn it on themselves yet. A client seat covers a homeowner's Intelligence subscription at $2.99 per client per month, for as long as you like; when your funding ends they take it over or stay on the free plan. A buyer's search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. It's never a cut of your commission and never a referral fee. <a href="#partners">Partners pricing &uarr;</a> or <a href="/partners">see Eave for real estate agents &rarr;</a></p>
       </div>
     </div>
   </section>

@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Product knowledge graph — what the maker knows about your model — Eave</title>
   <meta name="description" content="One shared profile per appliance brand and model: the maker&#x27;s maintenance schedule with sources, known issues by age, common parts, and documents. Free to read; looking up a new model is part of Eave Intelligence.">
   <link rel="canonical" href="https://eaveproperty.com/features/product-knowledge">
@@ -907,7 +908,7 @@
       gap: 8px;
     }
     .footer-copy { font-size: 12px; color: var(--muted); }
-    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .footer-legal a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .footer-legal a:hover { color: var(--muted); }
 
@@ -1363,6 +1364,7 @@
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1410,6 +1412,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -1452,6 +1455,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>

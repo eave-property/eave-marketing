@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Why Eave — How much would you pay to actually know? — Eave</title>
   <meta name="description" content="Most people can't answer basic questions about the home they live in. See what not knowing actually costs — and how a home records system closes the gap.">
   <link rel="canonical" href="https://eaveproperty.com/why-eave">
@@ -115,6 +116,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -163,6 +165,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -205,6 +208,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -265,24 +269,24 @@
       <div class="stat-row">
         <div class="stat-card">
           <div class="stat-figure">92%</div>
-          <div class="stat-label">of homeowners have outstanding repairs on their list</div>
+          <div class="stat-label">of homeowners surveyed had outstanding repairs on their to-do list</div>
         </div>
         <div class="stat-card">
-          <div class="stat-figure">$5,600</div>
-          <div class="stat-label">average cost of a deferred repair once it turns urgent</div>
+          <div class="stat-figure">$5,650</div>
+          <div class="stat-label">what homeowners expect the repairs and upkeep they're putting off to cost, on average</div>
         </div>
         <div class="stat-card">
           <div class="stat-figure">68%</div>
-          <div class="stat-label">feel overwhelmed or stressed about home maintenance</div>
+          <div class="stat-label">feel overwhelmed, confused or stressed about maintaining their home</div>
         </div>
         <div class="stat-card">
           <div class="stat-figure">$8,808</div>
-          <div class="stat-label">average spent on home maintenance every year</div>
+          <div class="stat-label">a year: the typical home's maintenance budget, estimated at 2% of its value</div>
         </div>
       </div>
-      <p class="stat-source">Sources: industry surveys, 2025–2026.</p>
+      <p class="stat-source">Sources: <a href="https://www.consumeraffairs.com/homeowners/holding-off-on-home-repairs.html" rel="noopener">ConsumerAffairs, survey of 1,078 homeowners (2022)</a> · <a href="https://financebuzz.com/homeowner-maintenance-repairs-survey" rel="noopener">FinanceBuzz, survey of 1,000 homeowners (2024)</a> · <a href="https://www.thumbtack.com/guide/content/survey-home-maintenance-stress-454171293741948943" rel="noopener">Thumbtack, survey of 1,720 U.S. adults (2022)</a> · <a href="https://www.bankrate.com/press-releases/hidden-costs-of-homeownership-average-21400-annually-nationwide-nearly-twice-the-cost-of-the-lowest-cost-state/" rel="noopener">Bankrate, Hidden Costs of Homeownership (2025)</a>.</p>
       <div class="article-block" style="margin-top:24px;">
-        <p>That is the real math of not-knowing: a $150 flapper you meant to deal with becomes a $5,600 repair once the damage spreads. Nearly all of the money — the $8,808 a year — is already being spent. The problem was never the budget. It was that no one kept the record that would have made the money land in the right place, at the right time.</p>
+        <p>That is the real math of not-knowing: a $150 flapper you meant to deal with becomes a water-damage repair once the leak spreads. The money is mostly there: Bankrate puts a typical home's maintenance budget at about $8,808 a year. The problem was never the budget. It was that no one kept the record that would have made the money land in the right place, at the right time.</p>
       </div>
     </div>
   </section>

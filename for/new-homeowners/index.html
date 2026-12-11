@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave for New Homeowners — the manual it didn't come with</title>
   <meta name="description" content="An app for new homeowners: build a first-time homeowner maintenance plan and a new house checklist from your address. Capture the backlog, know what's next.">
   <link rel="canonical" href="https://eaveproperty.com/for/new-homeowners">
@@ -67,7 +68,7 @@
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I just bought a home — where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "With the closing folder. Drop it in and Eave reads it: the systems and their ages, the warranty dates, who your lender and insurer are. Confident finds file themselves with an undo, and the rest wait for you. Then capture the first thing that's bugging you."}}, {"@type": "Question", "name": "Do I need to know anything technical?", "acceptedAnswer": {"@type": "Answer", "text": "No. That's the point. You describe things in plain language — speak, snap a photo, or type — and Eave figures out the room, category, likely cause, priority, and a rough cost. You don't need to know the difference between a flapper and a fill valve; you just need to notice the toilet keeps running."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I just bought a home — where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "With the closing folder. Drop it in and Eave reads it: the systems and their ages, the warranty dates, who your lender and insurer are. Confident finds file themselves with an undo, and the rest wait for you. Then capture the first thing that's bugging you."}}, {"@type": "Question", "name": "Do I need to know anything technical?", "acceptedAnswer": {"@type": "Answer", "text": "No. That's the point. You describe things in plain language — speak, snap a photo, or type — and Eave figures out the room, category, likely cause, priority, and a rough cost. You don't need to know the difference between a flapper and a fill valve; you just need to notice the toilet keeps running."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. There's also an Eave Property app for iPhone; Android is coming soon to Google Play."}}]}
   </script>
 
   <style>
@@ -91,6 +92,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -139,6 +141,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -181,6 +184,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -218,22 +222,22 @@
         <p>"I don't even know what I don't know."</p>
       </div>
       <p>New homeowners tend to arrive at the same feeling within a few weeks: the excitement wears off and a quiet backlog takes its place. A vent that whistles. A water heater with no known age. A furnace filter of unknown size. There is no previous owner on speed dial and no clear picture of what the house actually needs.</p>
-      <p>You are not behind, and you are not doing it wrong. Most people simply never get a starting point. In fact, <strong>79% of new homeowners say they'd be better prepared if they had a personalized home manual</strong> — the exact thing a closing folder never includes.</p>
+      <p>You are not behind, and you are not doing it wrong. Most people simply never get a starting point. In fact, <strong>79% of new homeowners say they'd be better prepared with a personalized owner's manual for their home</strong> — the exact thing a closing folder never includes.</p>
       <div class="stat-row">
         <div class="stat-chip">
           <div class="stat-num">79%</div>
-          <div class="stat-label">of new homeowners want a personalized home manual</div>
+          <div class="stat-label">of new homeowners say a personalized home manual would leave them better prepared</div>
         </div>
         <div class="stat-chip">
           <div class="stat-num">92%</div>
-          <div class="stat-label">of homeowners have outstanding repairs on their list</div>
+          <div class="stat-label">of homeowners surveyed had outstanding repairs on their to-do list</div>
         </div>
         <div class="stat-chip">
-          <div class="stat-num">$5,600</div>
-          <div class="stat-label">average cost of a deferred repair once it turns urgent</div>
+          <div class="stat-num">$5,650</div>
+          <div class="stat-label">what homeowners expect the repairs and upkeep they're putting off to cost, on average</div>
         </div>
       </div>
-      <p class="shot-caption" style="margin-top:14px;">Sources: industry surveys, 2025–2026.</p>
+      <p class="shot-caption" style="margin-top:14px;">Sources: <a href="https://www.thumbtack.com/guide/content/survey-home-maintenance-stress-454171293741948943" rel="noopener">Thumbtack, survey of 1,720 U.S. adults (2022; new homeowners bought in the past two years)</a> · <a href="https://www.consumeraffairs.com/homeowners/holding-off-on-home-repairs.html" rel="noopener">ConsumerAffairs, survey of 1,078 homeowners (2022)</a> · <a href="https://financebuzz.com/homeowner-maintenance-repairs-survey" rel="noopener">FinanceBuzz, survey of 1,000 homeowners (2024)</a>.</p>
     </div>
   </section>
 
@@ -267,7 +271,7 @@
       </div>
 
       <div class="quote-band" style="margin-top:32px;">
-        <p>Nothing is overdue in your first ninety days. You bought a house, and you don't need a page of red on day one.</p>
+        <p>New tasks don't show as overdue for their first 90 days. You bought a house, and you don't need a page of red on day one.</p>
       </div>
     </div>
   </section>
@@ -290,7 +294,7 @@
       </div>
       <div class="qa-item">
         <h3>Is it free?</h3>
-        <p>Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon.</p>
+        <p>Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the 12-month upkeep plan, the ranked project queue, and guided project plans — is an optional upgrade at $2.99 a month. There's also an Eave Property app for iPhone; Android is coming soon to Google Play.</p>
       </div>
     </div>
   </section>
@@ -305,7 +309,7 @@
       <div class="xlink-grid">
         <a class="xlink-card" href="/features/setup">
           <div class="xlink-title">Set up from your closing folder</div>
-          <div class="xlink-desc">Drop in the paperwork and Eave builds the record. Nothing is overdue for ninety days.</div>
+          <div class="xlink-desc">Drop in the paperwork and Eave builds the record. New tasks don't show as overdue for 90 days.</div>
         </a>
         <a class="xlink-card" href="/features/home-knowledge-base">
           <div class="xlink-title">The home knowledge base</div>
@@ -313,7 +317,7 @@
         </a>
         <a class="xlink-card" href="/why-eave">
           <div class="xlink-title">Why Eave</div>
-          <div class="xlink-desc">The case for keeping a memory of your home — and why not-knowing is what turns a $150 fix into a $5,600 emergency.</div>
+          <div class="xlink-desc">The case for keeping a memory of your home — and why not-knowing is what turns a $150 fix into an emergency.</div>
         </a>
         <a class="xlink-card" href="/guides/first-10-minutes-in-eave">
           <div class="xlink-title">Your first 10 minutes in Eave</div>

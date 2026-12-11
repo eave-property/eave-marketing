@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Plans and priorities — the score, the plan, and this week — Eave</title>
   <meta name="description" content="The Upkeep Score, a ranked list of what needs you this week with the reason for each, the season ahead, and a 12-month Upkeep Plan with Eave Intelligence.">
   <link rel="canonical" href="https://eaveproperty.com/features/intelligence">
@@ -52,7 +53,7 @@
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://eaveproperty.com/features"}, {"@type": "ListItem", "position": 3, "name": "Plans and priorities", "item": "https://eaveproperty.com/features/intelligence"}]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What’s free, and what comes with Eave Intelligence?", "acceptedAnswer": {"@type": "Answer", "text": "The Upkeep Score, the This week list with its one thing, Season ahead on Tasks, reminders, and your home’s risk profile are free for one home. Eave Intelligence, at $2.99 a month or $24 a year, adds the 12-month Upkeep Plan, the AI Project Queue, and Equipment Watch. Free vs Intelligence →"}}, {"@type": "Question", "name": "How is the Upkeep Score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It’s a 0 to 100 score from three parts: Maintenance at 45% (seasonal tasks done on time, counting only finished seasons), Backlog health at 30% (projects resolved against projects left to age), and Preventive care at 25% (work done ahead of time against emergencies, which count double). Your Upkeep Score, explained →"}}, {"@type": "Question", "name": "How does Eave decide what goes on This week?", "acceptedAnswer": {"@type": "Answer", "text": "By fixed rules. Overdue safety tasks first, then other overdue tasks, warranties ending within 30 days, this season’s tasks and warranties ending within 90 days, projects waiting or on hold, and high-priority projects not started. It ranks up to five and shows the top three, each with its reason."}}, {"@type": "Question", "name": "What’s in the 12-month Upkeep Plan?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve month cards, each with a focus line and two to five tasks. Every task has a priority, cost, hours, a DIY or Hire out tag, and a “why now” line, using the maker’s schedule for your model where Eave knows it. The totals show the annual estimate, the high-priority count, and the total tasks. Your 12-month care plan →"}}, {"@type": "Question", "name": "What happens when I’m about to sell or renovate?", "acceptedAnswer": {"@type": "Answer", "text": "Add it as a life event. Items related to an upcoming listing or renovation move up the This week list and are marked “Timed with” that event. Selling? Eave for Sellers →"}}, {"@type": "Question", "name": "How do reminders work?", "acceptedAnswer": {"@type": "Answer", "text": "Send your upkeep tasks to Google Calendar as recurring all-day events, or download an .ics file for Apple Calendar or any other calendar. Reminders on individual tasks will arrive through the Eave mobile apps, which are coming soon."}}, {"@type": "Question", "name": "Does this work for a business or nonprofit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Commercial Upkeep uses the same score, ranked list, and plan for an organization’s properties, and members of a paying organization get the Intelligence features. Commercial Upkeep →"}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What’s free, and what comes with Eave Intelligence?", "acceptedAnswer": {"@type": "Answer", "text": "The Upkeep Score, the This week list with its one thing, Season ahead on Tasks, reminders, and your home’s risk profile are free for one home. Eave Intelligence, at $2.99 a month or $24 a year, adds the 12-month Upkeep Plan, the AI Project Queue, and Equipment Watch. Free vs Intelligence →"}}, {"@type": "Question", "name": "How is the Upkeep Score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It’s a 0 to 100 score from three parts: Maintenance at 45% (seasonal tasks done on time, counting only finished seasons), Backlog health at 30% (projects resolved against projects left to age), and Preventive care at 25% (work done ahead of time against emergencies, which count double). Your Upkeep Score, explained →"}}, {"@type": "Question", "name": "How does Eave decide what goes on This week?", "acceptedAnswer": {"@type": "Answer", "text": "By fixed rules. Overdue safety tasks first, then other overdue tasks, warranties ending within 30 days, this season’s tasks and warranties ending within 90 days, projects waiting or on hold, and high-priority projects not started. It ranks up to five and shows the top three, each with its reason."}}, {"@type": "Question", "name": "What’s in the 12-month Upkeep Plan?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve month cards, each with a focus line and two to five tasks. Every task has a priority, cost, hours, a DIY or Hire out tag, and a “why now” line, using the maker’s schedule for your model where Eave knows it. The totals show the annual estimate, the high-priority count, and the total tasks. Your 12-month care plan →"}}, {"@type": "Question", "name": "What happens when I’m about to sell or renovate?", "acceptedAnswer": {"@type": "Answer", "text": "Add it as a life event. Items related to an upcoming listing or renovation move up the This week list and are marked “Timed with” that event. Selling? Eave for Sellers →"}}, {"@type": "Question", "name": "How do reminders work?", "acceptedAnswer": {"@type": "Answer", "text": "In the Eave Property app you get a notification a week before a task is due and two weeks before a warranty ends. Reminders still coming due are also on the Reminders list, on the web and in the app, and you can send your upkeep tasks to Google Calendar as recurring all-day events or download an .ics file for Apple Calendar or any other calendar."}}, {"@type": "Question", "name": "Does this work for a business or nonprofit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Commercial Upkeep uses the same score, ranked list, and plan for an organization’s properties, and members of a paying organization get the Intelligence features. Commercial Upkeep →"}}]}
   </script>
 
   <style>
@@ -907,7 +908,7 @@
       gap: 8px;
     }
     .footer-copy { font-size: 12px; color: var(--muted); }
-    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .footer-legal a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .footer-legal a:hover { color: var(--muted); }
 
@@ -1363,6 +1364,7 @@
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1410,6 +1412,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -1452,6 +1455,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -1545,7 +1549,7 @@
         <div class="home-faq-item"><h3 class="home-faq-q">How does Eave decide what goes on This week?</h3><div class="home-faq-a">By fixed rules. Overdue safety tasks first, then other overdue tasks, warranties ending within 30 days, this season&rsquo;s tasks and warranties ending within 90 days, projects waiting or on hold, and high-priority projects not started. It ranks up to five and shows the top three, each with its reason.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What&rsquo;s in the 12-month Upkeep Plan?</h3><div class="home-faq-a">Twelve month cards, each with a focus line and two to five tasks. Every task has a priority, cost, hours, a DIY or Hire out tag, and a &ldquo;why now&rdquo; line, using the maker&rsquo;s schedule for your model where Eave knows it. The totals show the annual estimate, the high-priority count, and the total tasks. <a href="/support/care-plan">Your 12-month care plan &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What happens when I&rsquo;m about to sell or renovate?</h3><div class="home-faq-a">Add it as a life event. Items related to an upcoming listing or renovation move up the This week list and are marked &ldquo;Timed with&rdquo; that event. Selling? <a href="/sellers">Eave for Sellers &rarr;</a></div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">How do reminders work?</h3><div class="home-faq-a">Send your upkeep tasks to Google Calendar as recurring all-day events, or download an .ics file for Apple Calendar or any other calendar. Reminders on individual tasks will arrive through the Eave mobile apps, which are coming soon.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">How do reminders work?</h3><div class="home-faq-a">In the Eave Property app you get a notification a week before a task is due and two weeks before a warranty ends. Reminders still coming due are also on the Reminders list, on the web and in the app, and you can send your upkeep tasks to Google Calendar as recurring all-day events or download an .ics file for Apple Calendar or any other calendar.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Does this work for a business or nonprofit?</h3><div class="home-faq-a">Yes. Commercial Upkeep uses the same score, ranked list, and plan for an organization&rsquo;s properties, and members of a paying organization get the Intelligence features. <a href="/commercial">Commercial Upkeep &rarr;</a></div></div>
       </div>
     </div>

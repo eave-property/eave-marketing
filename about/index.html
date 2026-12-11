@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>About Eave — the story behind it</title>
   <meta name="description" content="Eave is an independent, solo-built home upkeep app. The story behind it, what it believes about your home's data, and where it's headed.">
   <link rel="canonical" href="https://eaveproperty.com/about">
@@ -57,7 +58,7 @@
   ]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Eave","legalName":"Eave Property LLC","url":"https://eaveproperty.com/","logo":"https://eaveproperty.com/favicon.svg","email":"support@eaveproperty.com","founder":{"@type":"Person","name":"Garrett Nelson","jobTitle":"Founder"}}
+  {"@context":"https://schema.org","@type":"Organization","name":"Eave","legalName":"Eave Property LLC","url":"https://eaveproperty.com/","logo":"https://eaveproperty.com/favicon.svg","email":"support@eaveproperty.com","sameAs":["https://www.instagram.com/eavehomeupkeep/","https://www.facebook.com/eavehomeupkeep","https://www.linkedin.com/company/eave-home-upkeep/"],"founder":{"@type":"Person","name":"Garrett Nelson","jobTitle":"Founder"}}
   </script>
 
   <style>
@@ -72,6 +73,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -120,6 +122,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -160,6 +163,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -210,7 +214,7 @@
         </div>
         <div class="value">
           <h3>Nothing without your say</h3>
-          <p>Eave shows you what it finds and waits for you to confirm. Your data is never sold or shared, and you can export or delete all of it anytime.</p>
+          <p>Eave shows you what it finds and waits for you to confirm. We don't sell your personal information. The services that run Eave are listed in our <a href="/privacy">privacy policy</a>. You can export your records or delete them anytime.</p>
         </div>
         <div class="value">
           <h3>Memory that acts</h3>
@@ -244,7 +248,7 @@
     <div class="container">
       <div class="section-header"><p class="label">Where it's headed</p><h2>What's next</h2></div>
       <div class="doc">
-        <p>Eave is free for one home today, with an optional <a href="/pricing">Intelligence</a> plan for the AI upkeep plan and ranked priorities. Coming next: richer capture (a narrated video walkthrough that builds your inventory for you), seasonal recapture that flags what's changed, and native iPhone and Android apps.</p>
+        <p>Eave is free for one home today, in any browser and in the Eave Property app for iPhone (Android is coming soon), with an optional <a href="/pricing">Intelligence</a> plan for the AI upkeep plan and ranked priorities. Coming next: richer capture (a narrated video walkthrough that builds your inventory for you) and seasonal recapture that flags what's changed.</p>
         <p>The direction won't change, though: your home's memory stays yours, and Eave keeps doing the remembering so you don't have to.</p>
       </div>
     </div>

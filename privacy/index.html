@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Privacy Policy — Eave</title>
   <meta name="description" content="How Eave collects, uses, and protects your home data — and the controls you have over it.">
   <link rel="canonical" href="https://eaveproperty.com/privacy">
@@ -60,6 +61,7 @@
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -108,6 +110,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -148,6 +151,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -170,7 +174,7 @@
     <div class="container">
       <p class="label">Legal</p>
       <h1>Privacy Policy</h1>
-      <p>Effective Date: July 16, 2026 · Last updated: December 8, 2026</p>
+      <p>Effective Date: July 16, 2026 · Last updated: December 10, 2026</p>
     </div>
   </div>
 
@@ -314,7 +318,7 @@
         <li>Disconnection: Remove any connected account at any time from the Sources page, which stops all further access to it</li>
         <li>Opt out of sale or sharing: We do not sell or share your personal information for cross-context behavioral advertising, so this right is automatically honored</li>
       </ul>
-      <p>How to exercise these rights: you can delete your account and its associated data—including your properties, records, documents, and connected-source tokens—from within the app at any time. You can also request deletion without signing in at <a href="/delete-account">eaveproperty.com/delete-account</a>, which has step-by-step instructions for the app and our retention periods. To request an export of your data, email <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a> and we will provide it in a structured, machine-readable format; a self-serve in-app export is on our roadmap. We do not charge for these requests and will respond within the timeframe required by applicable law.</p>
+      <p>How to exercise these rights: you can delete your account and its associated data—including your properties, records, documents, and connected-source tokens—from within the app at any time. You can also request deletion without signing in at <a href="/delete-account">eaveproperty.com/delete-account</a>, which has step-by-step instructions for the app and our retention periods. You can export your home's records yourself, on any plan, as one machine-readable (JSON) file: on the web, open Account &amp; Access, then Your Data; in the Eave Property app, open Settings, then Your Data. Photos and document files are not inside that file; to request a copy of everything we hold about you, including your files, email <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a> and we will provide it in a structured, machine-readable format. We do not charge for these requests and will respond within the timeframe required by applicable law.</p>
 
       <h3>7.2 California Residents (CCPA/CPRA)</h3>
       <p>California residents have additional rights under the California Consumer Privacy Act, as amended by the California Privacy Rights Act (effective January 1, 2023):</p>

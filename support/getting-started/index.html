@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Getting started with Eave — Eave Support</title>
   <meta name="description" content="Set up your address, learn the three ways to capture, and make Eave useful in your first ten minutes.">
   <link rel="canonical" href="https://eaveproperty.com/support/getting-started">
@@ -62,11 +63,12 @@
       {"@type": "Question", "name": "Can I connect my Home Depot or Lowe's account?", "acceptedAnswer": {"@type": "Answer", "text": "No store login is needed or collected. Snap a receipt and Eave reads the store, the date and each item, or import your Amazon order history from the file Amazon gives you."}},
       {"@type": "Question", "name": "My PDF won't upload.", "acceptedAnswer": {"@type": "Answer", "text": "Files up to 100 MB upload in one go. If a larger scan fails, split it into two files."}},
       {"@type": "Question", "name": "Where do I get help?", "acceptedAnswer": {"@type": "Answer", "text": "The profile menu has Help & Feedback, or email support@eaveproperty.com."}},
-      {"@type": "Question", "name": "How do I report an AI answer?", "acceptedAnswer": {"@type": "Answer", "text": "Anything Eave writes with AI carries an “AI-generated” label and a Report link. Select Report, pick what's wrong (offensive or hateful, sexual or inappropriate, dangerous or unsafe advice, wrong or misleading, or something else), and add a note if you like. The report goes to the Eave team with the text you reported and where you saw it. If the answer isn't on screen any more, open Help & Feedback from the profile menu, choose Report AI content, and paste or describe what it said."}}
+      {"@type": "Question", "name": "How do I report an AI answer?", "acceptedAnswer": {"@type": "Answer", "text": "Anything Eave writes with AI carries an “AI-generated” label and a Report link, on the web and in the app. Select Report, pick what's wrong (offensive or hateful, sexual or inappropriate, dangerous or unsafe advice, wrong or misleading, or something else), and add a note if you like. The report goes to the Eave team with the text you reported and where you saw it. If the answer isn't on screen any more, open Help & Feedback from the profile menu, choose Report AI content, and paste or describe what it said. In the app, open Settings and choose Report AI content."}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -115,6 +117,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -155,6 +158,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -190,7 +194,7 @@
       <h2>What Eave does</h2>
       <p>Eave remembers the things a home needs so you don't have to. It tracks your projects and to-dos, keeps a registry of your appliances and their warranties, schedules seasonal upkeep, and gives your home a single <strong>Upkeep Score</strong> (0–100) that reflects how well you're keeping up. Nothing nags you — items simply appear when they're due, and you decide what to do next.</p>
       <h2 id="apps">Where Eave works</h2>
-      <p>Eave works in a browser at app.eaveproperty.com, on a phone, tablet or computer. An Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. It uses the same account, so your home will be there when you sign in. On an iPad, use Safari at app.eaveproperty.com.</p>
+      <p>Eave works in a browser at app.eaveproperty.com, on a phone, tablet or computer. There&rsquo;s an Eave Property app for iPhone on the US App Store. Android is coming soon to Google Play; until then, use app.eaveproperty.com on an Android phone. It uses the same account, so your home is already there when you sign in. On an iPad, use Safari at app.eaveproperty.com.</p>
       <p class="store-slots"><span data-store="ios"><span class="store-soon">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></span> · <span data-store="android"><span class="store-soon">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></span></p>
       <h2>Set up your home and address</h2>
       <p>When you first sign in, Eave asks for your home's address. Adding it lets Eave pull in public property data for your location — flood, fire, and seismic risk, local climate and freeze dates, and permit and assessor info — refreshed each season so your plan reflects where you actually live.</p>
@@ -198,7 +202,7 @@
       <p>You can update your address or home details anytime from the menu under your initials: open <strong>Property Settings</strong>, then <strong>Update my home</strong>. Every account covers one property on the free plan. Support for multiple properties is Eave Multi-Property, an add-on to Eave Intelligence covering 2–5 properties for $4.99/mo or $39/yr on top of Intelligence ($7.98 a month or $63 a year in all). For 6+ properties, Eave Portfolio is on the way — join the waitlist.</p>
       <h2>The three ways to capture</h2>
       <p>Anything you want Eave to remember, you can add three ways. Each one produces a draft you review and edit before saving.</p>
-      <ol><li><strong>Describe it</strong> — Type a plain-language note like "repaint the back deck this spring." Press ⌘↵ (or Ctrl+↵) to parse it. Works on every plan.</li><li><strong>Snap a photo</strong> — Take or upload a photo. With Intelligence, Eave reads it into a project draft: great for a leaky faucet, a cracked tile, or a spec-plate label on an appliance. On the free plan the photo is saved and you fill in the details.</li><li><strong>Speak it</strong> — Tap the mic and describe a project out loud. Speech-to-text happens right in your browser. (If you don't see a mic button, your browser doesn't support voice — try Chrome, Edge, or Safari.) Voice is part of Eave Intelligence.</li></ol>
+      <ol><li><strong>Describe it</strong> — Type a plain-language note like "repaint the back deck this spring." Press ⌘↵ (or Ctrl+↵) to parse it. Works on every plan.</li><li><strong>Snap a photo</strong> — Take or upload a photo. With Intelligence, Eave reads it into a project draft: great for a leaky faucet, a cracked tile, or a spec-plate label on an appliance. On the free plan the photo is saved and you fill in the details.</li><li><strong>Speak it</strong> — Tap the mic and describe a project out loud. Speech-to-text happens right in your browser. (If you don't see a mic button, your browser doesn't support voice — try Chrome, Edge, or Safari.) In the Eave Property app, voice uses your phone's own speech recognition. On Quick Capture, voice is part of Eave Intelligence.</li></ol>
       <p>Review the draft, adjust anything, then <strong>Save to Projects</strong>. Eave quietly enriches it in the background.</p>
       <h2>Your first 10 minutes</h2>
       <p>Eave opens into a short setup built around your paperwork. Stop at any step and it picks up where you left off. You can also reach it later from <strong>Property settings</strong>.</p>
@@ -211,7 +215,7 @@
         <li><strong>Pick your utilities.</strong> Eave finds who serves your address, or reads it off a bill you snap.</li>
         <li><strong>You're set up.</strong> Your Home page shows what needs you this week, and your plan builds from what's there.</li>
       </ol>
-      <p>Moved in recently? Nothing shows as overdue in your first ninety days. That's enough to make Eave useful, and it gets more useful as you add to it.</p>
+      <p>Moved in recently? New tasks don't show as overdue for their first 90 days. That's enough to make Eave useful, and it gets more useful as you add to it.</p>
       </div>
     </div>
   </section>
@@ -238,7 +242,7 @@
       </div>
       <div class="qa-item">
         <h3>How do I report an AI answer?</h3>
-        <p>Anything Eave writes with AI carries an “AI-generated” label and a <strong>Report</strong> link. Select <strong>Report</strong>, pick what&#x27;s wrong (offensive or hateful, sexual or inappropriate, dangerous or unsafe advice, wrong or misleading, or something else), and add a note if you like. The report goes to the Eave team with the text you reported and where you saw it. If the answer isn&#x27;t on screen any more, open <strong>Help &amp; Feedback</strong> from the profile menu, choose <strong>Report AI content</strong>, and paste or describe what it said.</p>
+        <p>Anything Eave writes with AI carries an “AI-generated” label and a <strong>Report</strong> link, on the web and in the app. Select <strong>Report</strong>, pick what&#x27;s wrong (offensive or hateful, sexual or inappropriate, dangerous or unsafe advice, wrong or misleading, or something else), and add a note if you like. The report goes to the Eave team with the text you reported and where you saw it. If the answer isn&#x27;t on screen any more, open <strong>Help &amp; Feedback</strong> from the profile menu, choose <strong>Report AI content</strong>, and paste or describe what it said. In the app, open <strong>Settings</strong> and choose <strong>Report AI content</strong>.</p>
       </div>
     </div>
   </section>

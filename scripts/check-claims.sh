@@ -54,6 +54,36 @@ PATTERNS=(
   'eal humans read every message'
   'person reads every message'
   'Limbic Ventures'
+  # Commit D (after both store approvals): the "app is coming" wording is retired.
+  # The footer slot text "iPhone app — soon" stays: stores.css hides it once each store flips.
+  'apps are coming soon'
+  'Mobile apps are coming soon'
+  'which are coming soon'
+  'nothing to install'
+  'App Store — soon'
+  'Google Play — soon'
+  'ios-waitlist'
+  'Be first when it lands'
+  'is coming to Google Play'
+  'is coming to the App Store'
+  'is coming to the US App Store'
+  'The Eave Property app for iPhone and Android phones is coming'
+  '(coming to the US App Store'
+  'When it arrives, Intelligence'
+  'coming phone app'
+  'in store review'
+  'Native iOS'
+  'native iOS'
+  'in a phone browser'
+  # 10 Dec claims decisions (CLAIMS.md rows dated 2026-12-10)
+  'xport everything'
+  'othing shows as overdue'
+  'never contingent on a closing'
+  'never sold or shared'
+  'fee never buys'
+  'Maintenance tab'
+  'othing saves until you review it'
+  'Nothing saves until you say so.</strong>'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do

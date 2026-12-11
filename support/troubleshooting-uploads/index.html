@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Troubleshooting: photo &amp; PDF uploads — Eave Support</title>
   <meta name="description" content="Fix uploads that won&#x27;t go through — almost always a file-size issue with a quick fix.">
   <link rel="canonical" href="https://eaveproperty.com/support/troubleshooting-uploads">
@@ -61,11 +62,12 @@
       {"@type": "Question", "name": "What's the exact PDF limit?", "acceptedAnswer": {"@type": "Answer", "text": "100 MB per file. Anything larger is stopped before it uploads, so split a very large scan into two files."}},
       {"@type": "Question", "name": "Is there a limit on photos?", "acceptedAnswer": {"@type": "Answer", "text": "Not one you need to think about — Eave shrinks photos automatically before uploading."}},
       {"@type": "Question", "name": "My report is 40 pages. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Print-to-PDF only the summary pages, or photograph the pages you want to keep."}},
-      {"@type": "Question", "name": "Still stuck?", "acceptedAnswer": {"@type": "Answer", "text": "Email us at support@eaveproperty.com and we'll help you get it in."}}
+      {"@type": "Question", "name": "Still stuck?", "acceptedAnswer": {"@type": "Answer", "text": "Write to support@eaveproperty.com and we'll reply."}}
   ]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -114,6 +116,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -154,6 +157,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -194,7 +198,7 @@
       <ol><li><strong>Print-to-PDF just the pages that matter.</strong> Most home inspection reports and manuals are long. Open the file, use your device's "Save as PDF" or "Print to PDF" option, and select only the summary or key pages. A shorter PDF is a smaller PDF.</li><li><strong>Photograph the key pages instead.</strong> Snap clear photos of the pages you care about and upload those. Eave reads photos of documents just as well as a PDF, and photos are resized for you automatically — so there's no size worry.</li></ol>
       <p>Both approaches work anywhere Eave accepts documents, including the <strong>Inspection Report</strong> and <strong>Manuals, Warranties & Insurance</strong> importers under <strong>Sources</strong>.</p>
       <h2>Other common capture hiccups</h2>
-      <ul><li><strong>"That photo is too large. Try a smaller image."</strong> Take a new photo (rather than uploading a very large edited image), or use one page at a time. If you're photographing a big report, one page per photo works best.</li><li><strong>A photo won't upload in Safari.</strong> Older versions of the app struggled with very large photos here. The current app resizes photos before uploading, so simply retrying usually does the trick.</li><li><strong>The mic ("Speak it") button isn't showing.</strong> Voice capture uses your browser's built-in speech feature, which only some browsers support. If you don't see the button, your browser doesn't offer it — try Chrome, Edge, or Safari. (Voice works in English only.)</li><li><strong>"Daily AI limit reached."</strong> Eave sets a generous daily cap on AI-powered features, which resets at midnight UTC. Normal use won't reach it. If you do, email us and we'll raise it.</li></ul>
+      <ul><li><strong>"That photo is too large. Try a smaller image."</strong> Take a new photo (rather than uploading a very large edited image), or use one page at a time. If you're photographing a big report, one page per photo works best.</li><li><strong>A photo won't upload in Safari.</strong> Older versions of the app struggled with very large photos here. The current app resizes photos before uploading, so simply retrying usually does the trick.</li><li><strong>The mic ("Speak it") button isn't showing.</strong> Voice capture uses your browser's built-in speech feature, which only some browsers support. If you don't see the button, your browser doesn't offer it — try Chrome, Edge, or Safari. (Voice works in English only.) In the app, check that Eave has microphone access (and, on iPhone, speech recognition) in your phone's Settings.</li><li><strong>"Daily AI limit reached."</strong> Eave sets a generous daily cap on AI-powered features, which resets at midnight UTC. Normal use won't reach it. If you do, try again after it resets, or write to support@eaveproperty.com.</li></ul>
       </div>
     </div>
   </section>
@@ -217,7 +221,7 @@
       </div>
       <div class="qa-item">
         <h3>Still stuck?</h3>
-        <p>Email us at support@eaveproperty.com and we'll help you get it in.</p>
+        <p>Write to support@eaveproperty.com and we'll reply.</p>
       </div>
     </div>
   </section>
@@ -229,7 +233,7 @@
       <div class="xlink-grid">
         <a class="xlink-card" href="/support/data-privacy">
           <div class="xlink-title">Your data and privacy</div>
-          <div class="xlink-desc">What Eave reads, how AI processing works, and how to export or delete everything you own.</div>
+          <div class="xlink-desc">What Eave reads, how AI processing works, and how to export your records or delete your account.</div>
         </a>
         <a class="xlink-card" href="/support">
           <div class="xlink-title">All help topics</div>

@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave for DIY Homeowners — track repairs and budget</title>
   <meta name="description" content="A home maintenance tracker and DIY home project app. Track home repairs and budget, log materials, and keep a running record of the work you do yourself.">
   <link rel="canonical" href="https://eaveproperty.com/for/diy-homeowners">
@@ -92,7 +93,7 @@
         "name": "Is it free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the ranked weekly queue, 12-month upkeep plan, and materials estimates — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon."
+          "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the ranked weekly queue, 12-month upkeep plan, and materials estimates — is an optional upgrade at $2.99 a month. There's also an Eave Property app for iPhone; Android is coming soon to Google Play."
         }
       }
     ]
@@ -115,6 +116,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -163,6 +165,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -205,6 +208,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -241,7 +245,7 @@
       <div class="quote-band">
         <p>"I remember doing it. I just can't remember when, or what it cost."</p>
       </div>
-      <p>You don't need a pro for most of it. You need a system that keeps up with you — one that captures the project as fast as you think of it, tracks what you actually spent against what you planned, and remembers the caulk brand and the filter size so next time isn't a fresh investigation. The average homeowner spends around <strong>$8,808 a year</strong> on maintenance; when you do the work yourself, knowing where that money went is the whole game.</p>
+      <p>You don't need a pro for most of it. You need a system that keeps up with you — one that captures the project as fast as you think of it, tracks what you actually spent against what you planned, and remembers the caulk brand and the filter size so next time isn't a fresh investigation. Bankrate puts a typical home's maintenance budget at about <a href="https://www.bankrate.com/press-releases/hidden-costs-of-homeownership-average-21400-annually-nationwide-nearly-twice-the-cost-of-the-lowest-cost-state/" rel="noopener"><strong>$8,808 a year</strong></a> (2% of its value, 2025 estimate); when you do the work yourself, knowing where that money went is the whole game.</p>
     </div>
   </section>
 
@@ -294,7 +298,7 @@
       </div>
       <div class="qa-item">
         <h3>Is it free?</h3>
-        <p>Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the ranked weekly queue, 12-month upkeep plan, and materials estimates — is an optional upgrade at $2.99 a month. Native iOS and Android apps are coming soon.</p>
+        <p>Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Eave Intelligence — the ranked weekly queue, 12-month upkeep plan, and materials estimates — is an optional upgrade at $2.99 a month. There's also an Eave Property app for iPhone; Android is coming soon to Google Play.</p>
       </div>
     </div>
   </section>

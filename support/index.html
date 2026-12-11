@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Support — Eave</title>
   <meta name="description" content="FAQs, guides, tutorials, and a direct line to the Eave team. Write to support@eaveproperty.com and we'll reply.">
   <link rel="canonical" href="https://eaveproperty.com/support">
@@ -624,9 +625,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
     }
     .footer-copy { font-size: 12px; color: var(--footer-text); }
-    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .footer-legal a { font-size: 12px; color: var(--footer-text); text-decoration: none; transition: color .2s; }
     .footer-legal a:hover { color: var(--footer-text); }
 
@@ -694,6 +697,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -742,6 +746,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -784,6 +789,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -821,12 +827,45 @@
         <h2>Eave on your phone</h2>
       </div>
       <div class="phone-note">
-        <p>The Eave Property app for iPhone and Android phones (coming to the US App Store and Google Play) uses the same account as app.eaveproperty.com. Sign in the way you do on the web and your home is already there.</p>
+        <p>The Eave Property app for iPhone, on the US App Store, uses the same account as app.eaveproperty.com. Android is coming soon to Google Play. Sign in the way you do on the web and your home is already there.</p>
         <ul class="topic-card-links">
+          <li><strong>What it does:</strong> voice, Siri on iPhone, scans, reminders and signing in. <a href="/support/the-eave-app">The Eave Property app &rarr;</a></li>
           <li><strong>Subscribed in the app?</strong> Apple or Google bills you. Manage or cancel it in your phone&rsquo;s subscription settings. <a href="/support/billing">Billing help &rarr;</a></li>
           <li><strong>Delete your account:</strong> in the app, Settings, then Delete account. Or use <a href="/delete-account">eaveproperty.com/delete-account</a> without signing in.</li>
           <li><strong>Write to us:</strong> <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a></li>
         </ul>
+      </div>
+      <div class="topic-grid" style="margin-top:24px;">
+        <a class="topic-card" href="/support/phone-install-and-sign-in">
+          <div class="topic-card-title">Install the app and sign in</div>
+          <p class="topic-card-desc">Get Eave Property on your phone, sign in, switch homes and sign out.</p>
+          <span class="topic-card-more">Read &rarr;</span>
+        </a>
+        <a class="topic-card" href="/support/phone-capture-and-scans">
+          <div class="topic-card-title">Talk, Snap and scan on your phone</div>
+          <p class="topic-card-desc">Add projects and tasks by voice or photo, the six scans, and Siri.</p>
+          <span class="topic-card-more">Read &rarr;</span>
+        </a>
+        <a class="topic-card" href="/support/phone-notifications">
+          <div class="topic-card-title">Reminders and notifications on your phone</div>
+          <p class="topic-card-desc">Turn notifications on or off, what you get and when, and the Reminders list.</p>
+          <span class="topic-card-more">Read &rarr;</span>
+        </a>
+        <a class="topic-card" href="/support/phone-calendar-and-receipts">
+          <div class="topic-card-title">Google Calendar and receipts from your phone</div>
+          <p class="topic-card-desc">Connect Google Calendar, scan receipts, import Amazon orders and add pros by link.</p>
+          <span class="topic-card-more">Read &rarr;</span>
+        </a>
+        <a class="topic-card" href="/support/phone-subscriptions">
+          <div class="topic-card-title">Subscribing in the app</div>
+          <p class="topic-card-desc">Buy, restore, change or cancel Eave Intelligence or a home search in the app.</p>
+          <span class="topic-card-more">Read &rarr;</span>
+        </a>
+        <a class="topic-card" href="/support/phone-partners">
+          <div class="topic-card-title">Eave Partners on your phone</div>
+          <p class="topic-card-desc">What Partners can do in the Eave Property app, and what stays on the web.</p>
+          <span class="topic-card-more">Read &rarr;</span>
+        </a>
       </div>
     </div>
   </section>
@@ -843,6 +882,12 @@
         <a class="topic-card" href="/support/getting-started">
           <div class="topic-card-title">Getting started with Eave</div>
           <p class="topic-card-desc">Setup, the three ways to capture, and your first ten minutes.</p>
+          <span class="topic-card-more">Read →</span>
+        </a>
+
+        <a class="topic-card" href="/support/the-eave-app">
+          <div class="topic-card-title">The Eave Property app</div>
+          <p class="topic-card-desc">Eave on your iPhone (Android coming soon): voice, Siri, scans, reminders, and signing in.</p>
           <span class="topic-card-more">Read →</span>
         </a>
 

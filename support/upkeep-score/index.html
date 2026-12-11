@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Your Upkeep Score, explained — Eave Support</title>
   <meta name="description" content="What the free 0–100 Upkeep Score measures, what moves it up and down, how often it updates, and the fastest ways to improve it.">
   <link rel="canonical" href="https://eaveproperty.com/support/upkeep-score">
@@ -61,6 +62,7 @@
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -109,6 +111,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -149,6 +152,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -191,7 +195,7 @@
       <ul><li>Completing maintenance tasks within their season</li><li>Finishing or updating projects instead of letting them stall</li><li>Handling appliance reminders (like a filter swap) when they come due</li><li>Keeping warranties and coverage current</li></ul>
       <h2>What moves it down</h2>
       <ul><li>Maintenance tasks going overdue</li><li>High-priority projects left unfinished</li><li>Appliance reminders you've passed</li><li>Missing an entire season of upkeep</li><li>Warranties expiring soon without action</li></ul>
-      <p>The score runs from 0 to 100 and recomputes about once a day. Miss a window and the task rolls forward to the next one, so one busy month doesn't follow you around. If you bought the house in the last ninety days, nothing shows as overdue yet, and your score starts fresh.</p>
+      <p>The score runs from 0 to 100 and recomputes about once a day. Miss a window and the task rolls forward to the next one, so one busy month doesn't follow you around. New tasks don't show as overdue for their first 90 days, and adding tasks never lowers your score.</p>
       <h2>How to improve it</h2>
       <ol><li><strong>Open your Home page</strong> and glance at what's flagged as overdue.</li><li><strong>Clear the quick wins first</strong> — check off maintenance tasks you've already done, and knock out any short appliance reminders.</li><li><strong>Pick one High-priority project</strong> and either move it forward or mark it complete.</li><li><strong>Stay in the current season.</strong> Doing this season's tasks before it ends is the single biggest thing that keeps the score steady.</li><li><strong>Check back over time.</strong> As you keep up, the number climbs on its own — no need to chase it daily.</li></ol>
       </div>

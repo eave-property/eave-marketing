@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave Free vs Eave Intelligence — Eave Support</title>
   <meta name="description" content="Exactly what&#x27;s included in each plan today, and what Intelligence adds.">
   <link rel="canonical" href="https://eaveproperty.com/support/intelligence-vs-free">
@@ -67,6 +68,7 @@
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -115,6 +117,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -155,6 +158,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -190,7 +194,7 @@
       <h2>What Free includes</h2>
       <p>Everything you need to keep your home's records in one place, with no time limit:</p>
       <ul><li><strong>Projects</strong> — track and manage all your home work</li><li><strong>Tasks</strong> — a recurring maintenance scheduler</li><li><strong>Systems & Appliances</strong> — a registry with warranty tracking and reminders</li><li><strong>Spaces & Areas</strong> — your home layout and room inventory</li><li><strong>Budgets</strong> — cost tracking and actuals</li><li><strong>Contractors</strong> — your contact book</li><li><strong>Upkeep Score</strong> — a simple 0–100 read on how well your home is being kept up</li></ul>
-      <p>You also get the everyday AI helpers on Free: Quick Capture by typing, document import (inspection reports, manuals, warranties, and insurance pages), Connected Sources, "Enrich with AI" on appliances, and shopping-list generation. Voice capture and photo reading are Intelligence features. These run AI but aren't gated by plan — they're only subject to generous daily limits.</p>
+      <p>You also get the everyday AI helpers on Free: Quick Capture by typing, Talk and Snap in the add forms (appliances, systems, spaces, and tools), the scans in the Eave Property app, document import (inspection reports, manuals, warranties, and insurance pages), Connected Sources, "Enrich with AI" on appliances, and shopping-list generation. These run AI but aren't gated by plan — they're only subject to generous daily limits. Quick Capture's voice and photo reading are Intelligence features.</p>
       <h2>What Eave Intelligence unlocks</h2>
       <p>Intelligence turns your records into a plan:</p>
       <ul><li><strong>Guided project plans</strong> — a few questions, then a plan researched for the job</li><li><strong>Upkeep Plan</strong> — an AI-generated 12-month maintenance schedule</li><li><strong>AI Project Queue</strong> — your projects prioritized, with plain "why now" reasoning</li><li><strong>Materials Estimates</strong> — a DIY cost breakdown per project</li><li><strong>AI Vendor Research</strong> — find local pros for a specific project</li><li><strong>AI calendar tasks</strong> — intelligent seasonal recommendations added to your schedule</li></ul>
@@ -199,9 +203,9 @@
       <p>Eave Intelligence, self-serve:</p>
       <ul><li><strong>$2.99/month</strong></li><li><strong>$24/year</strong> (about $2/month)</li></ul>
       <p>The $49 lifetime option is no longer sold. If you bought it, nothing changes — Early Members keep Intelligence forever.</p>
-      <p>To subscribe on the web, open the profile menu (your initials, at the bottom of the left sidebar; on a phone, tap ☰ then your name), choose <strong>Membership</strong>, then pick a plan. Checkout runs through Stripe. The Eave Property app for iPhone and Android phones is coming to the US App Store and Google Play. When you subscribe in the app, Apple or Google bills you instead, and you manage it in your store's subscription settings. <a href="/support/billing">More on billing &rarr;</a></p>
+      <p>To subscribe on the web, open the profile menu (your initials, at the bottom of the left sidebar; on a phone, tap ☰ then your name), choose <strong>Membership</strong>, then pick a plan. Checkout runs through Stripe. You can also subscribe in the Eave Property app. Then Apple or Google bills you instead, and you manage it in your store's subscription settings. <a href="/support/billing">More on billing &rarr;</a></p>
       <h2>Your records stay yours</h2>
-      <p>We gate the intelligence, never your memory. If you cancel Intelligence or a subscription lapses, everything you've entered — projects, appliances, documents, contractors, history — stays exactly where it is. You simply return to the Free feature set. A lifetime purchase never expires. And at every tier, including Free, you can download a full JSON export of everything you own from <strong>Account &amp; Access</strong>.</p>
+      <p>We gate the intelligence, never your memory. If you cancel Intelligence or a subscription lapses, everything you've entered — projects, appliances, documents, contractors, history — stays exactly where it is. You simply return to the Free feature set. A lifetime purchase never expires. And on every plan, Free included, you can export your home's records as one JSON file from <strong>Account &amp; Access → Your Data</strong> (in the app, <strong>Settings → Your Data</strong>). Photos and document files aren't inside it.</p>
       </div>
     </div>
   </section>

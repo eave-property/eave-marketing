@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E28P3WD3XB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
+    // Cross-domain + conversion: fire a GA4 event on any click through to the app
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
+      if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
+    });
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
+  <title>Google Calendar and receipts in the Eave Property app — Eave Support</title>
+  <meta name="description" content="Connect Google Calendar, scan a receipt, import your Amazon order history and add a pro from a profile link, all from Sources in the Eave Property app.">
+  <link rel="canonical" href="https://eaveproperty.com/support/phone-calendar-and-receipts">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eaveproperty.com/support/phone-calendar-and-receipts">
+  <meta property="og:site_name" content="Eave">
+  <meta property="og:title" content="Google Calendar and receipts in the Eave Property app — Eave Support">
+  <meta property="og:description" content="Connect Google Calendar, scan a receipt, import your Amazon order history and add a pro from a profile link, all from Sources in the Eave Property app.">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-phone-calendar-and-receipts.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eave">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Calendar and receipts in the Eave Property app — Eave Support">
+  <meta name="twitter:description" content="Connect Google Calendar, scan a receipt, import your Amazon order history and add a pro from a profile link, all from Sources in the Eave Property app.">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-phone-calendar-and-receipts.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/support.css">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Google Calendar and receipts in the Eave Property app — Eave Support", "description": "Connect Google Calendar, scan a receipt, import your Amazon order history and add a pro from a profile link, all from Sources in the Eave Property app.", "url": "https://eaveproperty.com/support/phone-calendar-and-receipts", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://eaveproperty.com/support"}, {"@type": "ListItem", "position": 3, "name": "Calendar and receipts on your phone", "item": "https://eaveproperty.com/support/phone-calendar-and-receipts"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Eave read my other calendar events?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave adds your maintenance tasks to its own calendar, named Eave, and reads nothing else in your calendar."}}, {"@type": "Question", "name": "My tasks aren't in Google Calendar.", "acceptedAnswer": {"@type": "Answer", "text": "In Sources, tap Sync now under Google Calendar. Sync again after your plan changes and Eave brings its events up to date."}}, {"@type": "Question", "name": "Do I need to connect anything to scan a receipt?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scanning a receipt photo needs no other account. Eave reads the items, prices and appliance details for you to review."}}, {"@type": "Question", "name": "My Amazon file won't import.", "acceptedAnswer": {"@type": "Answer", "text": "Choose the .csv or .txt order-history file, up to 2 MB. If Amazon sent a .zip, open it in Files and choose the .csv inside."}}, {"@type": "Question", "name": "Does disconnecting remove what Eave already added?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave forgets the connection and stops using it. Anything it already added to your home, such as purchases, appliances or contractors, stays."}}]}
+  </script>
+  <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="wordmark">eave</a>
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Products <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-dropdown-menu nav-worlds">
+            <li class="nav-group">Property upkeep</li>
+            <li class="nav-item"><a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a></li>
+            <li class="nav-item"><a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a></li>
+            <li class="nav-group">Property transactions</li>
+            <li class="nav-item"><a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a></li>
+            <li class="nav-item"><a href="/sellers">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a></li>
+            <li class="nav-item"><a href="/partners">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a></li>
+            <li class="nav-group">Add-ons</li>
+            <li class="nav-addon"><a href="/features/guardian">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a></li>
+            <li class="nav-addon"><a href="/pro">Pro<span class="nav-app"> &middot; home concierge</span></a></li>
+          </ul>
+        </li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Features <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-dropdown-menu nav-worlds">
+            <li class="nav-group">Bring it in</li>
+            <li class="nav-item"><a href="/features/connected-sources">Sources<span class="nav-app"> &middot; accounts you link, things you hand over</span></a></li>
+            <li class="nav-item"><a href="/features/capture">Capture<span class="nav-app"> &middot; say it, snap it, and the project builds itself</span></a></li>
+            <li class="nav-item"><a href="/features/documents">Document intelligence<span class="nav-app"> &middot; any paper, read into facts</span></a></li>
+            <li class="nav-group">Know the home</li>
+            <li class="nav-item"><a href="/features/home-knowledge-base">Home knowledge graph<span class="nav-app"> &middot; the whole property, connected</span></a></li>
+            <li class="nav-item"><a href="/features/product-knowledge">Product knowledge graph<span class="nav-app"> &middot; what the maker knows about your model</span></a></li>
+            <li class="nav-item"><a href="/features/place">Place intelligence<span class="nav-app"> &middot; the ground and the county</span></a></li>
+            <li class="nav-group">Decide what&rsquo;s next</li>
+            <li class="nav-item"><a href="/features/intelligence">Plans and priorities<span class="nav-app"> &middot; the score, the plan, this week</span></a></li>
+            <li class="nav-item"><a href="/features/diy-or-pro">DIY or pro<span class="nav-app"> &middot; every job planned both ways</span></a></li>
+            <li class="nav-item" style="border-top:1px solid var(--stone);margin-top:6px;padding-top:4px;"><a href="/features">All features &rarr;</a></li>
+          </ul>
+        </li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li class="nav-dropdown nav-dropdown-right">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/guides">Guides</a></li>
+            <li><a href="/support">Support</a></li>
+            <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
+            <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-label">Property upkeep</div>
+    <a href="/residential" onclick="closeMobile()">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
+    <a href="/commercial" onclick="closeMobile()">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
+    <div class="mobile-menu-label">Property transactions</div>
+    <a href="/buyers" onclick="closeMobile()">Buyers<span class="nav-app"> &middot; before you own it</span></a>
+    <a href="/sellers" onclick="closeMobile()">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a>
+    <a href="/partners" onclick="closeMobile()">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a>
+    <div class="mobile-menu-label">Add-ons</div>
+    <a href="/features/guardian" class="nav-addon" onclick="closeMobile()">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a>
+    <a href="/pro" class="nav-addon" onclick="closeMobile()">Pro<span class="nav-app"> &middot; home concierge</span></a>
+    <div class="mobile-menu-label">Features</div>
+    <a href="/features/connected-sources" onclick="closeMobile()">Sources</a>
+    <a href="/features/capture" onclick="closeMobile()">Capture</a>
+    <a href="/features/documents" onclick="closeMobile()">Document intelligence</a>
+    <a href="/features/home-knowledge-base" onclick="closeMobile()">Home knowledge graph</a>
+    <a href="/features/product-knowledge" onclick="closeMobile()">Product knowledge graph</a>
+    <a href="/features/place" onclick="closeMobile()">Place intelligence</a>
+    <a href="/features/intelligence" onclick="closeMobile()">Plans and priorities</a>
+    <a href="/features/diy-or-pro" onclick="closeMobile()">DIY or pro</a>
+    <a href="/features" onclick="closeMobile()">All features &rarr;</a>
+    <div class="mobile-menu-label">Explore</div>
+    <a href="/pricing" onclick="closeMobile()">Pricing</a>
+    <div class="mobile-menu-label">Resources</div>
+    <a href="/guides" onclick="closeMobile()">Guides</a>
+    <a href="/support" onclick="closeMobile()">Support</a>
+    <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
+    <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
+    <a href="/about" onclick="closeMobile()">About</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+  </div>
+  <div id="content" tabindex="-1"></div>
+
+  <!-- ── BREADCRUMB ── -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/support">Support</a></li>
+        <li><span aria-current="page">Calendar and receipts on your phone</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="label">Support · Eave on your phone</p>
+      <h1>Google Calendar and receipts from your phone</h1>
+      <p>Connect Google Calendar, scan receipts, import Amazon orders and add pros by link, from Sources in the app.</p>
+    </div>
+  </div>
+
+  <!-- ── ARTICLE ── -->
+  <section class="support-section">
+    <div class="container">
+      <div class="doc">
+      <p>Everything here starts at <strong>Sources</strong>: tap <strong>People</strong> in the bar at the bottom, then <strong>Sources</strong>. Eave only reads home-related data, and you can disconnect any source at any time.</p>
+      <figure class="device"><div class="device-phone"><div class="screen"><img src="/images/opt/app-sources.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Sources in the Eave Property app: Scan a receipt photo, Google Calendar with Connect, and Amazon with Choose file"></div></div><figcaption class="shot-caption">Sources: receipts, your calendar, Amazon orders and pros.</figcaption></figure>
+      <h2 id="calendar">Connect Google Calendar</h2>
+      <ol><li>In <strong>Sources</strong>, under <strong>Calendars</strong>, tap <strong>Google Calendar</strong> (<strong>Connect</strong>).</li><li>Sign in to Google in the browser that opens and allow access.</li><li>Back in the app, you&rsquo;ll see <strong>Google Calendar connected.</strong></li><li>Tap <strong>Sync now</strong> to add the tasks for the home you have open.</li></ol>
+      <p>Eave adds your maintenance tasks to a calendar of its own, named Eave, in your Google Calendar. It reads nothing else in your calendar. Sync again after your plan changes and Eave brings its events up to date. A task you delete in Eave stays on the calendar until you delete it there.</p>
+      <p>If the row says <strong>Connect on the web</strong>, tap it and finish at app.eaveproperty.com. If it says <strong>Reconnect</strong>, tap it and sign in to Google again.</p>
+      <h2>Disconnect Google Calendar</h2>
+      <ol><li>In <strong>Sources</strong>, tap <strong>Disconnect</strong> under Google Calendar.</li><li>Tap <strong>Disconnect</strong> again to confirm.</li></ol>
+      <p>Eave forgets the connection and stops using it. This doesn&rsquo;t remove Eave from the apps in your Google account; do that in your Google account&rsquo;s settings.</p>
+      <h2 id="receipts">Scan a receipt</h2>
+      <ol><li>In <strong>Sources</strong>, tap <strong>Scan a receipt photo</strong>.</li><li>Tap <strong>Camera</strong> to take a photo, <strong>Library</strong> for a photo or screenshot, or <strong>PDF</strong> for a PDF receipt.</li><li>Eave reads the retailer, date, total and items. Check them. A low-confidence scan says so.</li><li>Tap <strong>Start a project from this</strong> or <strong>Just save receipt</strong>. To start over without saving, tap <strong>Scan again</strong>.</li></ol>
+      <p>A saved receipt&rsquo;s items go into your home&rsquo;s inventory. Opened from a project, the scan also offers <strong>Attach to this project</strong>.</p>
+      <h2 id="amazon">Import your Amazon order history</h2>
+      <p>This works on iPhone, and on Android phones when the Android app is out. First get your order-history file from Amazon: Account, then Request My Data. If Amazon sends a .zip, open it in Files and choose the .csv inside.</p>
+      <ol><li>In <strong>Sources</strong>, under <strong>Purchases</strong>, tap <strong>Amazon</strong> (<strong>Choose file</strong>).</li><li>Tap <strong>Choose an order file</strong> and pick the .csv or .txt file, up to 2 MB.</li><li>Read the note, then tap <strong>Read and save</strong>.</li><li>Eave says how many orders it imported and how many items it added. Tap <strong>Done</strong>.</li></ol>
+      <p>Eave saves as soon as it has read the file, so you won&rsquo;t see a list first. Sending the same file twice can add the orders twice.</p>
+      <h2 id="pros">Add a pro from a profile link</h2>
+      <ol><li>In <strong>Sources</strong>, under <strong>Pros and marketplaces</strong>, tap <strong>Thumbtack</strong>, <strong>Angi</strong>, <strong>Yelp</strong> or <strong>Houzz</strong>.</li><li>Paste the pro&rsquo;s profile link and tap <strong>Look up</strong>.</li><li>Check the name, specialty, phone, email and notes, and change anything that&rsquo;s wrong.</li><li>Tap <strong>Save to contractors</strong>.</li></ol>
+      <p>Nothing is saved until you confirm. The pro then shows in <strong>Contractors</strong>.</p>
+      <figure class="device"><div class="device-phone"><div class="screen"><img src="/images/opt/app-contractors.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Contractors in the Eave Property app: saved pros grouped by trade, with Scan and Add buttons"></div></div><figcaption class="shot-caption">Pros you save land in Contractors, grouped by trade.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="support-section">
+    <div class="container">
+      <div class="section-header"><p class="label">Common questions</p><h2>Quick answers</h2></div>
+      <div class="qa-item">
+        <h3>Does Eave read my other calendar events?</h3>
+        <p>No. Eave adds your maintenance tasks to its own calendar, named Eave, and reads nothing else in your calendar.</p>
+      </div>
+      <div class="qa-item">
+        <h3>My tasks aren't in Google Calendar.</h3>
+        <p>In Sources, tap Sync now under Google Calendar. Sync again after your plan changes and Eave brings its events up to date.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Do I need to connect anything to scan a receipt?</h3>
+        <p>No. Scanning a receipt photo needs no other account. Eave reads the items, prices and appliance details for you to review.</p>
+      </div>
+      <div class="qa-item">
+        <h3>My Amazon file won't import.</h3>
+        <p>Choose the .csv or .txt order-history file, up to 2 MB. If Amazon sent a .zip, open it in Files and choose the .csv inside.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Does disconnecting remove what Eave already added?</h3>
+        <p>No. Eave forgets the connection and stops using it. Anything it already added to your home, such as purchases, appliances or contractors, stays.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RELATED ── -->
+  <section class="support-section">
+    <div class="container">
+      <div class="section-header"><p class="label">More on Eave on your phone</p><h2>Keep reading</h2></div>
+      <div class="xlink-grid">
+        <a class="xlink-card" href="/support/the-eave-app">
+          <div class="xlink-title">The Eave Property app</div>
+          <div class="xlink-desc">The app at a glance: signing in, what it adds, and reminders.</div>
+        </a>
+        <a class="xlink-card" href="/support/phone-install-and-sign-in">
+          <div class="xlink-title">Install the app and sign in</div>
+          <div class="xlink-desc">Get Eave Property on your phone and sign in.</div>
+        </a>
+        <a class="xlink-card" href="/support/phone-capture-and-scans">
+          <div class="xlink-title">Talk, Snap and scan on your phone</div>
+          <div class="xlink-desc">Add to your home by talking, snapping or scanning.</div>
+        </a>
+        <a class="xlink-card" href="/support/phone-notifications">
+          <div class="xlink-title">Reminders and notifications on your phone</div>
+          <div class="xlink-desc">Reminders on your phone, and what to check when they stop.</div>
+        </a>
+        <a class="xlink-card" href="/support/phone-subscriptions">
+          <div class="xlink-title">Subscribing in the app</div>
+          <div class="xlink-desc">Buy, restore, change or cancel a plan bought in the app.</div>
+        </a>
+        <a class="xlink-card" href="/support/phone-partners">
+          <div class="xlink-title">Eave Partners on your phone</div>
+          <div class="xlink-desc">Needs you, clients, searches and the escrow timeline.</div>
+        </a>
+      </div>
+      <div class="contact-strip" style="margin-top:32px;">
+        <p><strong>Still stuck?</strong> Write to <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a> and we'll reply.</p>
+        <a href="/support#submit" class="btn btn-jade">Contact the team →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="wordmark" style="font-size:24px;color:var(--bg);">eave</a>
+          <p class="footer-tagline">Home Upkeep Without the Overwhelm.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+        <ul class="footer-links">
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
+        </ul>
+        <div class="footer-social">
+          <div class="footer-social-label">FOLLOW</div>
+          <a href="https://www.instagram.com/eavehomeupkeep/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a>
+          <a href="https://www.facebook.com/eavehomeupkeep" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+          <a href="https://www.linkedin.com/company/eave-home-upkeep/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
+        <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+          <a href="/accessibility">Accessibility</a>
+          <a href="/delete-account">Delete account</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    document.addEventListener('click', (e) => { if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) mobileMenu.classList.remove('open'); });
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+  </script>
+
+</body>
+</html>

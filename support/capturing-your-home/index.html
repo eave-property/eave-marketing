@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Capturing your home: voice, photo, or text — Eave Support</title>
   <meta name="description" content="Add anything to Eave by speaking, snapping a photo, or typing — every capture is a draft you review before saving.">
   <link rel="canonical" href="https://eaveproperty.com/support/capturing-your-home">
@@ -57,10 +58,11 @@
   ]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to be online for voice to work?", "acceptedAnswer": {"@type": "Answer", "text": "Voice transcription happens in your browser. Turning your words into a project draft, and text capture, use Eave's AI, so you'll want a connection for those."}}, {"@type": "Question", "name": "Can I edit what the AI got wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every capture is a draft first. Adjust any field before saving, and nothing is stored until you choose Save to Projects."}}, {"@type": "Question", "name": "Is capture a paid feature?", "acceptedAnswer": {"@type": "Answer", "text": "Typing is free on every plan, and so is saving a photo to a project. Voice capture and having Eave read your photos are part of Eave Intelligence ($2.99/mo)."}}, {"@type": "Question", "name": "Why doesn't my mic button show up?", "acceptedAnswer": {"@type": "Answer", "text": "Voice capture needs a browser that supports speech recognition (Chrome, Edge, or Safari). Unsupported browsers hide the button. Everything else still works through photo and text."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to be online for voice to work?", "acceptedAnswer": {"@type": "Answer", "text": "Voice transcription happens in your browser. In the Eave Property app, voice uses your phone's own speech recognition. Turning your words into a project draft, and text capture, use Eave's AI, so you'll want a connection for those."}}, {"@type": "Question", "name": "Can I edit what the AI got wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every capture is a draft first. Adjust any field before saving, and nothing is stored until you choose Save to Projects."}}, {"@type": "Question", "name": "Is capture a paid feature?", "acceptedAnswer": {"@type": "Answer", "text": "Typing is free on every plan, and so is saving a photo to a project. On Quick Capture, voice and having Eave read your photos are part of Eave Intelligence ($2.99/mo). Talk and Snap in the add forms, and the app's scans, work on every plan."}}, {"@type": "Question", "name": "Why doesn't my mic button show up?", "acceptedAnswer": {"@type": "Answer", "text": "Voice capture needs a browser that supports speech recognition (Chrome, Edge, or Safari). Unsupported browsers hide the button. In the app, check that Eave has microphone access (and, on iPhone, speech recognition) in your phone's Settings. Everything else still works through photo and text."}}]}
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -109,6 +111,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -149,6 +152,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -183,7 +187,7 @@
       <p>Eave is your home's memory, and capture is how you add to it. Describe something out loud, snap a photo, or type a few words, and Eave turns it into a project you can review and save.</p>
       <!-- D1: capture gating. Variant (a) live. Variant (b) in Eave_Marketing_Site_Update_Brief.md §5.1 -->
       <h2>What's included on the free plan</h2>
-      <p>Typing works on every plan. Photo capture works too, with one difference on Free: you pick the room and the category yourself instead of having Eave read the picture. Voice capture and photo reading are part of Eave Intelligence.</p>
+      <p>Typing works on every plan. Photo capture works too, with one difference on Free: you pick the room and the category yourself instead of having Eave read the picture. Quick Capture&rsquo;s voice and photo reading are part of Eave Intelligence. Talk and Snap in the add forms for appliances, systems, spaces and tools, and the scans in the Eave Property app, work on every plan.</p>
       <p>Whichever way you capture, the draft is yours to review, and nothing saves until you say so.</p>
       <h2>The three ways to capture</h2>
       <p><strong>Describe it (text)</strong> Type a description of the project and let Eave parse it. On a keyboard you can press Cmd+Return (or Ctrl+Return) to parse without reaching for the mouse.</p>
@@ -191,13 +195,13 @@
       <p>*Best for:* details you already know, or when you're somewhere quiet.</p>
       <p><strong>Snap a photo</strong> Choose "Snap a photo" to open your camera or pick an image. With Intelligence, Eave looks at the picture and drafts a project from what it sees, such as a stained ceiling or a worn deck board. On the free plan the photo is saved to the project and you fill in the details.</p>
       <p>*Best for:* things easier to show than describe, like visible damage or wear.</p>
-      <p><strong>Speak it (voice, Intelligence)</strong> Tap the mic and describe the work in plain language, like "the gutters need cleaning before winter." Your words are transcribed right in your browser and dropped into the text box for you to review. Voice works in Chrome, Edge, and Safari; if your browser doesn't support it, the mic button simply won't appear. Voice is currently English only.</p>
+      <p><strong>Speak it (voice, Intelligence)</strong> Tap the mic and describe the work in plain language, like "the gutters need cleaning before winter." Your words are transcribed right in your browser and dropped into the text box for you to review. Voice works in Chrome, Edge, and Safari; if your browser doesn't support it, the mic button simply won't appear. In the Eave Property app, voice uses your phone's own speech recognition. Voice is currently English only.</p>
       <p>*Best for:* capturing a thought quickly, hands-free, while you're walking the house.</p>
       <h2>What happens after you capture</h2>
       <p>All three methods create the same thing: a <strong>draft you can review</strong>. Eave fills in a title, description, room, category, status, priority, estimated cost, contractor, and notes based on what you gave it.</p>
       <p>Nothing is saved until you say so. Read the draft, fix anything that's off, then choose <strong>Save to Projects</strong>. After you save, Eave quietly enriches the project in the background to add helpful detail, but your project is already safely stored either way.</p>
       <h2>Tips for good photos</h2>
-      <ul><li><strong>Get close, but keep the whole issue in frame.</strong> One clear subject beats a wide, busy shot.</li><li><strong>Use good light.</strong> Natural daylight or a bright room helps Eave see materials and damage accurately.</li><li><strong>Hold steady.</strong> A sharp, in-focus photo reads far better than a blurry one.</li><li><strong>For a spec label or model plate</strong>, photograph it straight-on so the text is legible. (To add an appliance from its label, use the assistant in <strong>Systems & Appliances</strong>.)</li><li><strong>Big documents?</strong> Photograph the key pages rather than uploading a large PDF. Eave automatically shrinks photos before upload, so images are usually the easier path.</li></ul>
+      <ul><li><strong>Get close, but keep the whole issue in frame.</strong> One clear subject beats a wide, busy shot.</li><li><strong>Use good light.</strong> Natural daylight or a bright room helps Eave see materials and damage accurately.</li><li><strong>Hold steady.</strong> A sharp, in-focus photo reads far better than a blurry one.</li><li><strong>For a spec label or model plate</strong>, photograph it straight-on so the text is legible. (To add an appliance from its label, open <strong>Appliances</strong>, add one, and tap <strong>Snap</strong> at the top of the form. That works on every plan.)</li><li><strong>Big documents?</strong> Photograph the key pages rather than uploading a large PDF. Eave automatically shrinks photos before upload, so images are usually the easier path.</li></ul>
       </div>
     </div>
   </section>
@@ -208,7 +212,7 @@
       <div class="section-header"><p class="label">Common questions</p><h2>Quick answers</h2></div>
       <div class="qa-item">
         <h3>Do I need to be online for voice to work?</h3>
-        <p>Voice transcription happens in your browser. Turning your words into a project draft, and text capture, use Eave's AI, so you'll want a connection for those.</p>
+        <p>Voice transcription happens in your browser. In the Eave Property app, voice uses your phone's own speech recognition. Turning your words into a project draft, and text capture, use Eave's AI, so you'll want a connection for those.</p>
       </div>
       <div class="qa-item">
         <h3>Can I edit what the AI got wrong?</h3>
@@ -216,11 +220,11 @@
       </div>
       <div class="qa-item">
         <h3>Is capture a paid feature?</h3>
-        <p>Typing is free on every plan, and so is saving a photo to a project. Voice capture and having Eave read your photos are part of Eave Intelligence ($2.99/mo).</p>
+        <p>Typing is free on every plan, and so is saving a photo to a project. On Quick Capture, voice and having Eave read your photos are part of Eave Intelligence ($2.99/mo). Talk and Snap in the add forms, and the app's scans, work on every plan.</p>
       </div>
       <div class="qa-item">
         <h3>Why doesn&#x27;t my mic button show up?</h3>
-        <p>Voice capture needs a browser that supports speech recognition (Chrome, Edge, or Safari). Unsupported browsers hide the button. Everything else still works through photo and text.</p>
+        <p>Voice capture needs a browser that supports speech recognition (Chrome, Edge, or Safari). Unsupported browsers hide the button. In the app, check that Eave has microphone access (and, on iPhone, speech recognition) in your phone's Settings. Everything else still works through photo and text.</p>
       </div>
     </div>
   </section>

@@ -10,8 +10,8 @@
 - Intelligent Home Setup: drop in the closing folder, utility bills, manuals,
   or an inspection report; Eave reads them and files what it finds. Confident
   finds are filed with an undo on each; uncertain ones wait for review.
-  Eight resumable steps, reachable later from Property settings. Nothing
-  shows as overdue in a home's first 90 days.
+  Eight resumable steps, reachable later from Property settings. New tasks
+  don't show as overdue for their first 90 days.
 - Capture: type a note and Eave builds the record (free on every plan). With
   Eave Intelligence, speak it or snap a photo and Eave drafts the record from
   what it hears or sees.
@@ -33,7 +33,8 @@
 - Upkeep Score: a free 0–100 score. Maintenance done on time counts most,
   then backlog health, then readiness. Adding tasks can never lower it.
 - Household sharing: invite a co-owner, a helper, or a time-boxed house
-  sitter. No per-person charge.
+  sitter. Every sharing role works on every plan, Free included; no
+  per-person charge.
 - Tenant and home manager access: a landlord can invite a tenant, who sees the
   house manual, the tasks made theirs, and a Report button that drops repairs
   into the owner's projects; a tenant sees only the documents the owner
@@ -41,8 +42,17 @@
   insurance. A home manager can run the place for the owner. Move-in/out
   condition reports are on the roadmap.
 - Reporting an AI answer: anything Eave writes with AI carries an
-  "AI-generated" label and a Report link on the web; reports go to the Eave
-  team with the text and where it was seen.
+  "AI-generated" label and a Report link, on the web and in the app; reports
+  go to the Eave team with the text and where it was seen.
+- Phone app "Eave Property" (iPhone, US; Android coming soon to Google Play;
+  same account as the web): Quick Capture voice with the phone's own speech recognition
+  (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
+  on iPhone on every plan (typing is free, speaking and photo reading need
+  Intelligence); scans of a data plate, maintenance sticker, receipt, business
+  card, document or room; push reminders (a week before a task is due, two
+  weeks before a warranty ends or a task needs a part that's out); Google
+  Calendar connect; Sign in with Apple on iPhone; Intelligence and the
+  $3.99/month search bought in the app through Apple or Google. On an iPad or a computer, use app.eaveproperty.com.
 - Connected sources: receipt photos, Amazon order-history file, Google
   Calendar and .ics, SmartThings device import, pro profiles from Thumbtack,
   Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Everything
@@ -57,9 +67,11 @@
 - Eave Free: $0 forever, one property, works in any browser at
   https://app.eaveproperty.com — capture by typing, projects, tasks, spaces,
   structure, systems and appliances, budget tracking, contractors,
-  documents (1 GB), Upkeep Score, household sharing, full export.
-- Eave Intelligence: $2.99/month ($24/year) — voice capture and photo
-  reading, AI project queue, 12-month upkeep plan, guided project plans,
+  documents (1 GB), Upkeep Score, household sharing (every role, including tenant and home manager),
+  Talk and Snap in the add forms, and an export of the home's records as one
+  JSON file (photos and document files not included).
+- Eave Intelligence: $2.99/month ($24/year) — Quick Capture voice and
+  photo reading, AI project queue, 12-month upkeep plan, guided project plans,
   Equipment Watch and manufacturer lookups, materials estimates and vendor
   research, reading any document, 10 GB document storage.
 - Eave Guardian: coming soon (planned at $24.99/month or $199/year; not yet
@@ -76,10 +88,14 @@
 
 ## Facts
 
-- Platform: web app at https://app.eaveproperty.com; iPhone and Android apps
-  in store review.
+- Platform: web app at https://app.eaveproperty.com, in any browser. Phone app
+  "Eave Property" for iPhone on the US App Store:
+  https://eaveproperty.com/get. Android is coming soon to Google Play; until
+  then, Android phones use app.eaveproperty.com. One account across web
+  and phone.
 - Data policy: connected-source imports are reviewed by the owner before
-  anything saves. Documents and photos are private. Export at every plan.
+  anything saves. Documents and photos are private. Export of the home's records
+  (one JSON file) on every plan.
 - Company: Eave Property LLC. Support: support@eaveproperty.com.
 
 ## Key pages
@@ -91,9 +107,9 @@ Property upkeep: keep a property up.
 - https://eaveproperty.com/residential — Residential Upkeep (Eave Residential): the homeowner app in depth — capture, home memory, intelligence, upkeep plan, and pricing
 - https://eaveproperty.com/commercial — Commercial Upkeep (Eave Commercial): editions for businesses, HOAs/condos, churches/nonprofits, and small multifamily, priced by the door or the location; opening by invitation while we onboard pilot organizations (waitlist)
 Property transactions: get through a sale, on either side.
-- https://eaveproperty.com/buyers — Eave for Buyers: the pre-close product. Line up candidate homes, see the facts a listing leaves out (sourced and dated), read the seller’s documents into decisions, compare on the all-in range, run escrow with version control, close into a home that is already set up. $3.99/mo per search for the whole process (hunt through escrow) · $19.99 conversion at close on either plan · $39.99 upfront until it closes, escrow activation included if your Partner opens escrow · Escrow Desk: a Partner who works in Eave turns it on per home under contract for $10.99 one-time (launch price); buyers turning it on themselves is coming; up to 30 homes per search, 2 reads per home in the hunt, 10 in escrow; agent-paid or buyer-paid; free try on 3 homes
-- https://eaveproperty.com/sellers — Eave for Sellers: get a home ready to sell and hand the buyer its record. Capture every fix the agent and inspector mention, a prep list ranked by value and effort (Residential Upkeep: free, or Intelligence $2.99/mo; your Partner can cover it with a $2.99 seat), documents and systems in order, and the home record (systems, service history, projects, contractors, documents) transferred to the buyer when the seller chooses. Listing side of Escrow Desk: the seller's Partner turns it on at acceptance for a timeline of what the seller owes and the buyer’s dates, from the executed agreement ($10.99 escrow activation); the Partner uploads each signed offer and Eave reads the terms into one table in the order received; once the listing side is open, the seller gets a Selling page (what's next, what's coming up, shared documents, a calendar feed of their dates); repair-request view coming. Partners can add pre-listing starter tasks (curb appeal, quick value, must-fix before showings)
-- https://eaveproperty.com/partners — Eave Partners, for real estate agents: a free console for the whole client book (Needs you, Searches, team); buyer searches from first showing to close; Escrow Desk, turned on per home under contract for a one-time $10.99 escrow activation per side at launch price (shared escrow timeline from the executed agreement that moves with extensions, client timeline and calendar, every document version with what changed, send for review with read receipts, a digest of what the documents say; first activation free per new firm; included when the buyer is on the $39.99 paid-once search); offers on a listing (each signed offer read into one table in the order received; accepting one opens the transaction with its dates filled in); a Calendar of every dated item across open transactions, with per-client subscribe feeds; client seats $2.99/client/mo; flat pricing, never a commission cut. Home inspectors: coming soon.
+- https://eaveproperty.com/buyers — Eave for Buyers: the pre-close product. Line up candidate homes, see the facts a listing leaves out (sourced and dated), read the seller’s documents into decisions, compare on the all-in range, run escrow with version control, close into a home that is already set up. $3.99/mo per search for the whole process (hunt through escrow) · $19.99 conversion at close on either plan · $39.99 upfront until it closes · Escrow Desk: the buyer's agent, if they work in Eave (a Partner in Eave), turns it on per home under contract for $10.99 one-time (launch price), paid by the agent's firm; buyers turning it on themselves is coming; up to 30 homes per search, 2 reads per home in the hunt, 10 in escrow; agent-paid or buyer-paid; free try on 3 homes
+- https://eaveproperty.com/sellers — Eave for Sellers: get a home ready to sell and hand the buyer its record. Capture every fix the agent and inspector mention, a prep list ranked by value and effort (Residential Upkeep: free, or Intelligence $2.99/mo; the seller's agent can cover it with a $2.99 seat), documents and systems in order, and the home record (systems, service history, projects, contractors, documents) transferred to the buyer when the seller chooses. Listing side of Escrow Desk: the seller's agent (a Partner in Eave) turns it on at acceptance for a timeline of what the seller owes and the buyer’s dates, from the executed agreement ($10.99 escrow activation, paid by the agent's firm); the agent uploads each signed offer and Eave reads the terms into one table in the order received; once the listing side is open, the seller gets a Selling page (what's next, what's coming up, shared documents, a calendar feed of their dates); repair-request view coming. The seller's agent can add pre-listing starter tasks (curb appeal, quick value, must-fix before showings)
+- https://eaveproperty.com/partners — Eave Partners, for real estate agents: a free console for the whole client book (Needs you, Searches, team); buyer searches from first showing to close; Escrow Desk, turned on per home under contract for a one-time $10.99 escrow activation per side at launch price (shared escrow timeline from the executed agreement that moves with extensions, client timeline and calendar, every document version with what changed, send for review with read receipts, a digest of what the documents say; versions, what changed and read receipts exist only on an open transaction; the firm's first activation ever is free; after that it is added to the firm's next monthly invoice, so the firm needs a live monthly subscription, such as client seats, to turn escrow on; re-opening a transaction within 90 days of cancelling it is free, once per cancel, unless that activation was refunded; Partner-paid only at launch); offers on a listing (each signed offer read into one table in the order received; accepting one opens the transaction with its dates filled in); a Calendar of every dated item across open transactions, with per-client subscribe feeds; client seats $2.99/client/mo; flat pricing, never a commission cut. Home inspectors: coming soon.
 Add-ons to Residential Upkeep: Guardian (coming soon), Pro (home concierge).
 
 ## Features (the engine under every product)
@@ -120,8 +136,15 @@ Decide what's next:
 - https://eaveproperty.com/for/landlords — multi-property owners and landlords
 - https://eaveproperty.com/for/diy-homeowners — hands-on DIY homeowners
 - https://eaveproperty.com/why-eave — why a home knowledge base is worth it
-- https://eaveproperty.com/support — help center hub (22 articles, 5 groups)
+- https://eaveproperty.com/support — help center hub (29 articles, including six "Eave on your phone" step-by-step guides)
 - https://eaveproperty.com/support/getting-started
+- https://eaveproperty.com/support/the-eave-app — the Eave Property app for iPhone (Android coming soon): same account as the web; voice, Siri Quick Capture on iPhone, scans, push reminders, Google Calendar, Sign in with Apple on iPhone, buying in the app, Partners on the phone
+- https://eaveproperty.com/support/phone-install-and-sign-in — Install the app and sign in: Get Eave Property on your phone, sign in, switch homes and sign out.
+- https://eaveproperty.com/support/phone-capture-and-scans — Talk, Snap and scan on your phone: Add projects and tasks by voice or photo, the six scans, and Siri.
+- https://eaveproperty.com/support/phone-notifications — Reminders and notifications on your phone: Turn notifications on or off, what you get and when, and the Reminders list.
+- https://eaveproperty.com/support/phone-calendar-and-receipts — Google Calendar and receipts from your phone: Connect Google Calendar, scan receipts, import Amazon orders and add pros by link.
+- https://eaveproperty.com/support/phone-subscriptions — Subscribing in the app: Buy, restore, change or cancel Eave Intelligence or a home search in the app.
+- https://eaveproperty.com/support/phone-partners — Eave Partners on your phone: What Partners can do in the Eave Property app, and what stays on the web.
 - https://eaveproperty.com/support/buying-with-eave — estimates are not inspections; how cost ranges are made; what happens to the seller’s documents; fair housing; we read what you give us (no MLS feed)
 - https://eaveproperty.com/support/capturing-your-home
 - https://eaveproperty.com/support/spaces-and-properties
@@ -135,7 +158,7 @@ Decide what's next:
 - https://eaveproperty.com/support/manuals-and-insurance-import
 - https://eaveproperty.com/support/connected-sources
 - https://eaveproperty.com/support/intelligence-vs-free
-- https://eaveproperty.com/support/billing — web purchases (Stripe), purchases in the coming phone app (App Store / Google Play), one-time search charges, refunds
+- https://eaveproperty.com/support/billing — web purchases (Stripe), purchases in the Eave Property app (App Store / Google Play), one-time search charges, refunds
 - https://eaveproperty.com/support/data-privacy — data ownership, export and deletion, reporting an AI answer
 - https://eaveproperty.com/support/troubleshooting-uploads
 - https://eaveproperty.com/support/intelligent-home-setup

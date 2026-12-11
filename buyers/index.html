@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave for Buyers — know the house before you own it</title>
   <meta name="description" content="Line up the homes you are considering, see what the listing never says, read the seller&#x27;s documents, and move in with the house already set up. Free to try.">
   <link rel="canonical" href="https://eaveproperty.com/buyers">
@@ -52,7 +53,7 @@
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Eave for Buyers", "item": "https://eaveproperty.com/buyers"}]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I haven’t picked a house yet. Is this for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. That is exactly when it helps. Line up the homes you are considering and Eave answers the same questions about each of them: what the ground and the county say, what the documents say, and what it will roughly cost to bring the house up."}}, {"@type": "Question", "name": "Do I need my agent to use Eave?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your agent runs their buyers in Eave, they will invite you and your search is waiting when you sign in. If they don’t, start one yourself."}}, {"@type": "Question", "name": "Where do the flood, fire, and tax numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "Official zone maps and county records, each labelled with its source and date. Eave shows the official designation and links the model behind it. It never presents a vendor’s risk score as a fact, and an estimate always says estimate."}}, {"@type": "Question", "name": "Is the cost estimate an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a range from photos and documents, with the evidence shown beside it. Rough ranges from photos and documents. Not an inspection. Not an appraisal. Get a licensed inspection before you rely on a number to make an offer."}}, {"@type": "Question", "name": "What happens to the seller’s documents?", "acceptedAnswer": {"@type": "Answer", "text": "They stay on the house they are about. Eave reads a document only when you ask, keeps every original, and keeps each newer version with the current one on top. Your notes are private unless you share one, and the search is yours at close. How documents are handled →"}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free to try on three homes, facts only. Then $3.99 a month for the whole process, hunt through escrow, or $39.99 up front for as long as it takes to close. Under contract, a Partner who works in Eave can turn on Escrow Desk for the home: $10.99 once, launch price, and included if your Partner opens escrow on the $39.99 search. Either way, $19.99 at close converts the search into your home in Residential Upkeep. If your Partner runs the search, they cover it. See Buyers pricing →"}}, {"@type": "Question", "name": "What about after I close?", "acceptedAnswer": {"@type": "Answer", "text": "Your home is in Eave, already set up from everything the search learned. Free for one property; Intelligence is $2.99 a month."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I haven’t picked a house yet. Is this for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. That is exactly when it helps. Line up the homes you are considering and Eave answers the same questions about each of them: what the ground and the county say, what the documents say, and what it will roughly cost to bring the house up."}}, {"@type": "Question", "name": "Do I need my agent to use Eave?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your agent runs their buyers in Eave, they will invite you and your search is waiting when you sign in. If they don’t, start one yourself."}}, {"@type": "Question", "name": "Where do the flood, fire, and tax numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "Official zone maps and county records, each labelled with its source and date. Eave shows the official designation and links the model behind it. It never presents a vendor’s risk score as a fact, and an estimate always says estimate."}}, {"@type": "Question", "name": "Is the cost estimate an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a range from photos and documents, with the evidence shown beside it. Rough ranges from photos and documents. Not an inspection. Not an appraisal. Get a licensed inspection before you rely on a number to make an offer."}}, {"@type": "Question", "name": "What happens to the seller’s documents?", "acceptedAnswer": {"@type": "Answer", "text": "They stay on the house they are about. Eave reads a document only when you ask, keeps every original, and keeps each newer version with the current one on top. Your notes are private unless you share one, and the search is yours at close. How documents are handled →"}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free to try on three homes, facts only. Then $3.99 a month for the whole process, hunt through escrow, or $39.99 up front for as long as it takes to close. Under contract, your agent, if they work in Eave, can turn on Escrow Desk for the home: $10.99 once, launch price, paid by your agent. Either way, $19.99 at close converts the search into your home in Residential Upkeep. If your agent runs the search, they cover it. See Buyers pricing →"}}, {"@type": "Question", "name": "What about after I close?", "acceptedAnswer": {"@type": "Answer", "text": "Your home is in Eave, already set up from everything the search learned. Free for one property; Intelligence is $2.99 a month."}}]}
   </script>
 
   <style>
@@ -907,7 +908,7 @@
       gap: 8px;
     }
     .footer-copy { font-size: 12px; color: var(--muted); }
-    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .footer-legal a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .footer-legal a:hover { color: var(--muted); }
 
@@ -1264,6 +1265,7 @@
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1311,6 +1313,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -1353,6 +1356,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -1377,7 +1381,7 @@
           <h1 class="hero-headline">Buying a home?<br>Know it before<br>you own it.</h1>
           <p class="hero-sub">The listing tells you the square footage and the kitchen. It doesn&rsquo;t tell you the flood zone, the tax rate, what the disclosures actually say, or what the roof will cost. Eave does, for every house you&rsquo;re considering, side by side. When you close, the one you chose arrives in Eave already known.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a>
             <a href="/partners#buyers" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">I&rsquo;m a buyer&rsquo;s agent</a>
             <p class="cta-fine">Free for three homes. No card. Runs in any browser.</p>
           </div>
@@ -1557,7 +1561,7 @@
         <div class="step">
           <div class="step-num">05</div>
           <h3 class="step-title">Under contract</h3>
-          <div class="step-desc">The same workspace becomes the escrow folder: a checklist by stage, contingency dates as reminders, and a daily digest. If your Partner works in Eave, they can turn on Escrow Desk for $10.99 and you share a timeline that moves with every extension, every version with what changed, and receipts for what&rsquo;s been read.</div>
+          <div class="step-desc">The same workspace becomes the escrow folder: a checklist by stage, contingency dates as reminders, and a daily digest. If your agent works in Eave as a Partner, they can turn on Escrow Desk for $10.99 and you share a timeline that moves with every extension, every version with what changed, and receipts for what&rsquo;s been read.</div>
           <!-- B7: escrow checklist by stage (capture still needed) -->
         </div>
         <div class="step">
@@ -1591,7 +1595,7 @@
         </div>
       </div>
       <div class="moments-grid fade-in" style="transition-delay:.1s;">
-        <a class="moment-col" href="https://app.eaveproperty.com/welcome/buying">
+        <a class="moment-col" href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying">
           <div class="moment-step">01</div>
           <div class="moment-phase">Your search is waiting</div>
           <h3 class="moment-title">With your agent</h3>
@@ -1603,11 +1607,11 @@
           </ul>
           <span class="moment-link">Sign in to your search &rarr;</span>
         </a>
-        <a class="moment-col" href="https://app.eaveproperty.com/welcome/buying">
+        <a class="moment-col" href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying">
           <div class="moment-step">02</div>
           <div class="moment-phase">Start with three homes</div>
           <h3 class="moment-title">On your own</h3>
-          <p class="moment-desc">Start a search yourself. Add three homes and see the ground and county facts free. Reads and documents when you are ready. It runs in any browser, so there is nothing to install.</p>
+          <p class="moment-desc">Start a search yourself. Add three homes and see the ground and county facts free. Reads and documents when you are ready. It runs in any browser, and in the Eave Property app for iPhone. Android is coming soon.</p>
           <ul class="moment-list">
             <li>Three homes and their facts, free</li>
             <li>$3.99 a month when you want reads, for the whole process</li>
@@ -1638,7 +1642,7 @@
         <p class="label">Pricing</p>
         <div class="section-head">
           <h2>One price, hunt through escrow.<br>A conversion at close.</h2>
-          <p>Free to try on three homes. Then $3.99 a month for the whole process, or $39.99 up front for as long as it takes to close. Under contract, a Partner who works in Eave can turn on Escrow Desk for the home for $10.99 once; on the $39.99 search, it&rsquo;s included if your Partner opens escrow. At close, $19.99 converts the search into your home in Residential Upkeep. If your Partner runs the search, they cover it.</p>
+          <p>Free to try on three homes. Then $3.99 a month for the whole process, or $39.99 up front for as long as it takes to close. Under contract, your agent, if they work in Eave, can turn on Escrow Desk for the home for $10.99 once, paid by your agent. At close, $19.99 converts the search into your home in Residential Upkeep. If your agent runs the search, they cover it. Start a monthly search in the Eave Property app, or on the web.</p>
         </div>
       </div>
       <div class="tier-grid fade-in" style="transition-delay:.1s;">
@@ -1650,8 +1654,8 @@
           <div class="tier-divider"></div>
           <dl class="tier-rows">
             <dt>Hunt through escrow, one line</dt><dd>$3.99/mo</dd>
-            <dt>Or up front, until it closes; escrow included if your Partner opens it</dt><dd>$39.99</dd>
-            <dt>Escrow Desk, per home, turned on by your Partner, launch price</dt><dd>$10.99</dd>
+            <dt>Or up front, until it closes</dt><dd>$39.99</dd>
+            <dt>Escrow Desk, per home, turned on by your agent, launch price</dt><dd>$10.99</dd>
             <dt>Conversion at close, either plan</dt><dd>$19.99</dd>
             <dt>Five more document reads</dt><dd>$0.99</dd>
           </dl>
@@ -1660,10 +1664,10 @@
             <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>The shortlist</strong> &mdash; flood, fire, seismic, school district, tax rate, broadband on every home, sourced and dated</span></div>
             <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>Homes and reads</strong> &mdash; up to 30 homes per search, compared side by side or top three; 2 reads per home while you look, 10 in escrow</span></div>
             <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>Costs and Compare</strong> &mdash; ranges from photos and documents, the top three on the all-in, PDF export</span></div>
-            <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>Escrow</strong> &mdash; the same search at the same price: checklist by stage, contingency dates, daily digest. If your Partner works in Eave, they can turn on Escrow Desk for $10.99 to share a timeline, every version with what changed, and read receipts</span></div>
+            <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>Escrow</strong> &mdash; the same search at the same price: checklist by stage, contingency dates, daily digest. If your agent works in Eave, they can turn on Escrow Desk for $10.99 to share a timeline, every version with what changed, and read receipts</span></div>
             <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>At close</strong> &mdash; $19.99 converts the search into your home in Residential Upkeep, already set up. Free, or Intelligence at $2.99/mo</span></div>
           </div>
-          <div style="margin-top:24px;"><a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade" style="width:100%;text-align:center;">Start your search &rarr;</a></div>
+          <div style="margin-top:24px;"><a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="width:100%;text-align:center;">Start your search &rarr;</a></div>
         </div>
 
         <div class="tier-card tier-intel">
@@ -1683,7 +1687,7 @@
 
       </div>
       <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.55);margin-top:28px;line-height:1.7;">A read is one document Eave extracts facts from. Looking up an address is not a read. &middot; Rough ranges from photos and documents. Not an inspection. Not an appraisal. &middot; <a href="/pricing#buyers" style="color:#A9D2E8;">Full pricing &rarr;</a></p>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.55);margin-top:10px;line-height:1.7;">Prices are in US dollars. Taxes may be added depending on where you live and how you pay.</p>
+      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.55);margin-top:10px;line-height:1.7;">Prices are in US dollars. Taxes may be added depending on where you live and how you pay. In the app, the store shows the final price before you confirm.</p>
     </div>
   </section>
 
@@ -1720,7 +1724,7 @@
         <div class="home-faq-item"><h3 class="home-faq-q">Where do the flood, fire, and tax numbers come from?</h3><div class="home-faq-a">Official zone maps and county records, each labelled with its source and date. Eave shows the official designation and links the model behind it. It never presents a vendor&rsquo;s risk score as a fact, and an estimate always says estimate.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Is the cost estimate an inspection?</h3><div class="home-faq-a">No. It is a range from photos and documents, with the evidence shown beside it. Rough ranges from photos and documents. Not an inspection. Not an appraisal. Get a licensed inspection before you rely on a number to make an offer.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What happens to the seller&rsquo;s documents?</h3><div class="home-faq-a">They stay on the house they are about. Eave reads a document only when you ask, keeps every original, and keeps each newer version with the current one on top. Your notes are private unless you share one, and the search is yours at close. <a href="/support/buying-with-eave">How documents are handled &rarr;</a></div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">What does it cost?</h3><div class="home-faq-a">Free to try on three homes, facts only. Then $3.99 a month for the whole process, hunt through escrow, or $39.99 up front for as long as it takes to close. Under contract, a Partner who works in Eave can turn on Escrow Desk for the home: $10.99 once, launch price, and included if your Partner opens escrow on the $39.99 search. Either way, $19.99 at close converts the search into your home in Residential Upkeep. If your Partner runs the search, they cover it. <a href="/pricing#buyers">See Buyers pricing &rarr;</a></div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">What does it cost?</h3><div class="home-faq-a">Free to try on three homes, facts only. Then $3.99 a month for the whole process, hunt through escrow, or $39.99 up front for as long as it takes to close. Under contract, your agent, if they work in Eave, can turn on Escrow Desk for the home: $10.99 once, launch price, paid by your agent. Either way, $19.99 at close converts the search into your home in Residential Upkeep. If your agent runs the search, they cover it. <a href="/pricing#buyers">See Buyers pricing &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What about after I close?</h3><div class="home-faq-a">Your home is in Eave, already set up from everything the search learned. Free for one property; Intelligence is $2.99 a month.</div></div>
       </div>
     </div>
@@ -1745,7 +1749,7 @@
           <figure class="device"><div class="device-crop"><div class="tag">Ask, answered</div><img src="/images/opt/crop-buyers-ask.webp" width="1200" height="115" loading="lazy" decoding="async" alt="An answered Ask from the agent"></div></figure>
         </div>
         <div style="margin:32px auto 0;">
-          <a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a>
+          <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a>
         </div>
         <p class="download-fine">Already under contract? <a href="/for/home-buyers" style="color:#A9D2E8;">Turn the inspection into a plan</a>. Just closed? <a href="/for/new-homeowners" style="color:#A9D2E8;">Set up from the closing folder</a>. Buyer&rsquo;s agent? <a href="/partners#buyers" style="color:#A9D2E8;">Run every buyer in one place</a>.</p>
       </div>

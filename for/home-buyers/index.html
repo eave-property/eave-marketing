@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Buying a Home? Know What You're Taking On — Eave</title>
   <meta name="description" content="Turn your home inspection into a prioritized plan, understand the real cost of ownership before you sign, and move in already set up. Start free.">
   <link rel="canonical" href="https://eaveproperty.com/for/home-buyers">
@@ -84,15 +85,15 @@
         "name": "What do I do with my inspection report?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Import it. Eave turns the report into a prioritized upkeep plan — what's urgent, what's soon, and what's someday — with rough costs attached, so it becomes a plan instead of a PDF you never open again."
+          "text": "Import it and Eave sorts the findings into urgent, soon, and someday for your upkeep plan, with a rough cost on each. Cost ranges for homes you are still deciding between live in Eave for Buyers."
         }
       },
       {
         "@type": "Question",
-        "name": "Is Eave free?",
+        "name": "Is it free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Eave is free for one property, forever, and runs in any browser at app.eaveproperty.com. Upgrade to Eave Intelligence for $2.99 a month when you want the full plan — the ranked queue and 12-month schedule."
+          "text": "Yes. Eave is free for one home, forever, with no credit card. Upgrade to Eave Intelligence for $2.99 a month when you want the full plan — the ranked queue and 12-month schedule."
         }
       }
     ]
@@ -121,6 +122,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -169,6 +171,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -211,6 +214,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -289,7 +293,7 @@
           <span class="step-num">3</span>
           <div>
             <h3>Move in already set up</h3>
-            <p>Your new home starts with its systems, ages, and to-dos in place — day one, not year two. The <a href="/features/home-knowledge-base">home knowledge base</a> is already built, waiting for you to walk in. Nothing shows as overdue in your first ninety days.</p>
+            <p>Your new home starts with its systems, ages, and to-dos in place — day one, not year two. The <a href="/features/home-knowledge-base">home knowledge base</a> is already built, waiting for you to walk in. New tasks don't show as overdue for their first 90 days.</p>
           </div>
         </li>
       </ol>
@@ -313,7 +317,7 @@
       </div>
       <div class="qa-item">
         <h3>Is it free?</h3>
-        <p>Start free; upgrade to <a href="/features/intelligence">Eave Intelligence</a> for $2.99 a month when you want the full plan — the ranked queue and 12-month schedule.</p>
+        <p>Yes. Eave is free for one home, forever, with no credit card. Upgrade to <a href="/features/intelligence">Eave Intelligence</a> for $2.99 a month when you want the full plan — the ranked queue and 12-month schedule.</p>
       </div>
     </div>
   </section>

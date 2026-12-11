@@ -13,14 +13,15 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Home knowledge graph — everything about a property, connected — Eave</title>
-  <meta name="description" content="One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free full export.">
+  <meta name="description" content="One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free JSON export of your records.">
   <link rel="canonical" href="https://eaveproperty.com/features/home-knowledge-base">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -30,7 +31,7 @@
   <meta property="og:url" content="https://eaveproperty.com/features/home-knowledge-base">
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Home knowledge graph — everything about a property, connected — Eave">
-  <meta property="og:description" content="One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free full export.">
+  <meta property="og:description" content="One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free JSON export of your records.">
   <meta property="og:image" content="https://eaveproperty.com/og/features-home-knowledge-base.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,7 +39,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Home knowledge graph — everything about a property, connected — Eave">
-  <meta name="twitter:description" content="One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free full export.">
+  <meta name="twitter:description" content="One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free JSON export of your records.">
   <meta name="twitter:image" content="https://eaveproperty.com/og/features-home-knowledge-base.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,13 +47,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "WebPage", "name": "Home knowledge graph — everything about a property, connected — Eave", "description": "One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free full export.", "url": "https://eaveproperty.com/features/home-knowledge-base", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/"}}
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Home knowledge graph — everything about a property, connected — Eave", "description": "One record per property where spaces, structure, systems, documents, utilities, services, and contractors all connect, each fact with its source. Plus a house manual for sitters and tenants, and a free JSON export of your records.", "url": "https://eaveproperty.com/features/home-knowledge-base", "isPartOf": {"@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://eaveproperty.com/features"}, {"@type": "ListItem", "position": 3, "name": "Home knowledge graph", "item": "https://eaveproperty.com/features/home-knowledge-base"}]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a home knowledge graph?", "acceptedAnswer": {"@type": "Answer", "text": "One record of your property where everything is connected: every space, the structure and systems, appliances and what you bought for them, documents, utilities, services, and contractors. Each fact is attached to the thing it’s about, with its source, so the water heater’s record also shows its receipt, its manual, who serviced it, and its next flush. It’s free for one home."}}, {"@type": "Question", "name": "Does Eave fill in appliance specs for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave can look up the manufacturer’s information for your exact model: the upkeep schedule, known issues by age, common parts, and manuals. Looking up a new model is part of Eave Intelligence at $2.99 a month; reading a model someone already looked up is free. Everything stays editable. Product knowledge graph →"}}, {"@type": "Question", "name": "Can a house sitter or tenant see my whole home?", "acceptedAnswer": {"@type": "Answer", "text": "You decide what the house manual shows them: each entry is set to everyone, tenants only, or sitters only, and you can preview the manual as a tenant or a sitter. Their Ask tab answers only from the house manual, and Wi-Fi entries, serial numbers, and documents are never used to write an answer."}}, {"@type": "Question", "name": "Where do my documents live?", "acceptedAnswer": {"@type": "Answer", "text": "In private storage tied to your home. Only you and the people you’ve shared your home with can open them. Nothing is public, and deleting a document erases the file. How documents work →"}}, {"@type": "Question", "name": "Can my partner use the same home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invite them as a co-owner from Account & Access, under People with access, and you both see and edit the same record. Helpers and house sitters can be added too. Seats are free. How sharing works →"}}, {"@type": "Question", "name": "Can I get my data out?", "acceptedAnswer": {"@type": "Answer", "text": "Any time, on any plan. Settings → Your Data → Download My Data gives you one file with the whole home: spaces, assets, projects, tasks, contractors, purchases, documents, reminders, and the links between them."}}, {"@type": "Question", "name": "What happens to the record when I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing, unless you choose. You can hand the record to the buyer: you review what’s included and confirm it yourself. Your login, billing, and other properties stay with you. Transferring your home →"}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a home knowledge graph?", "acceptedAnswer": {"@type": "Answer", "text": "One record of your property where everything is connected: every space, the structure and systems, appliances and what you bought for them, documents, utilities, services, and contractors. Each fact is attached to the thing it’s about, with its source, so the water heater’s record also shows its receipt, its manual, who serviced it, and its next flush. It’s free for one home."}}, {"@type": "Question", "name": "Does Eave fill in appliance specs for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Eave can look up the manufacturer’s information for your exact model: the upkeep schedule, known issues by age, common parts, and manuals. Looking up a new model is part of Eave Intelligence at $2.99 a month; reading a model someone already looked up is free. Everything stays editable. Product knowledge graph →"}}, {"@type": "Question", "name": "Can a house sitter or tenant see my whole home?", "acceptedAnswer": {"@type": "Answer", "text": "You decide what the house manual shows them: each entry is set to everyone, tenants only, or sitters only, and you can preview the manual as a tenant or a sitter. Their Ask tab answers only from the house manual, and Wi-Fi entries, serial numbers, and documents are never used to write an answer."}}, {"@type": "Question", "name": "Where do my documents live?", "acceptedAnswer": {"@type": "Answer", "text": "In private storage tied to your home. Only you and the people you’ve shared your home with can open them. Nothing is public, and deleting a document erases the file. How documents work →"}}, {"@type": "Question", "name": "Can my partner use the same home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invite them as a co-owner from Account & Access, under People with access, and you both see and edit the same record. Helpers and house sitters can be added too. Seats are free. How sharing works →"}}, {"@type": "Question", "name": "Can I get my data out?", "acceptedAnswer": {"@type": "Answer", "text": "Any time, on any plan, as one JSON file: on the web from Account & Access → Your Data, and in the app from Settings → Your Data. It holds your home’s records: spaces, assets, projects, tasks, contractors, purchases, document details, reminders, and the links between them. Photos and document files aren’t inside it."}}, {"@type": "Question", "name": "What happens to the record when I sell?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing, unless you choose. You can hand the record to the buyer: you review what’s included and confirm it yourself. Your login, billing, and other properties stay with you. Transferring your home →"}}]}
   </script>
 
   <style>
@@ -907,7 +908,7 @@
       gap: 8px;
     }
     .footer-copy { font-size: 12px; color: var(--muted); }
-    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .footer-legal a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .footer-legal a:hover { color: var(--muted); }
 
@@ -1363,6 +1364,7 @@
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1410,6 +1412,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -1452,6 +1455,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -1533,7 +1537,7 @@
 
   <section id="household">
     <div class="container">
-      <div class="fade-in"><p class="label">Household, export &amp; hand-off</p><div class="section-head"><h2>Yours to share, to keep,<br>and to pass on.</h2><p>The record is for the people who live with the house, and it goes where you decide.</p></div></div><div class="ed-grid fade-in" style="transition-delay:.1s;"><div class="ed-card"><div class="ed-num">01</div><h3>Share it with the people who share it</h3><p>Invite a co-owner and they see the same home you do. Give a helper the ability to add and tick things off. Hand a house sitter access for two weeks and it ends on its own. Seats are free on every plan.</p><a class="ed-link" href="/support/household-sharing">HOW SHARING WORKS &rarr;</a></div><div class="ed-card"><div class="ed-num">02</div><h3>Take all of it with you</h3><p>Settings, Your Data, Download My Data: one file with the whole home, from spaces and assets to projects, tasks, contractors, purchases, documents, and reminders. Free on every plan.</p><a class="ed-link" href="/support/data-privacy">DATA &amp; PRIVACY &rarr;</a></div><div class="ed-card"><div class="ed-num">03</div><h3>Hand it to the buyer</h3><p>When you sell, the record can go with the house: systems and their history, projects, contractors, and documents. You choose to hand it off, review what&rsquo;s included, and confirm. Until then it stays yours.</p><a class="ed-link" href="/support/transferring-your-home">TRANSFERRING YOUR HOME &rarr;</a></div></div>
+      <div class="fade-in"><p class="label">Household, export &amp; hand-off</p><div class="section-head"><h2>Yours to share, to keep,<br>and to pass on.</h2><p>The record is for the people who live with the house, and it goes where you decide.</p></div></div><div class="ed-grid fade-in" style="transition-delay:.1s;"><div class="ed-card"><div class="ed-num">01</div><h3>Share it with the people who share it</h3><p>Invite a co-owner and they see the same home you do. Give a helper the ability to add and tick things off. Hand a house sitter access for two weeks and it ends on its own. Seats are free on every plan.</p><a class="ed-link" href="/support/household-sharing">HOW SHARING WORKS &rarr;</a></div><div class="ed-card"><div class="ed-num">02</div><h3>Take your records with you</h3><p>Account &amp; Access, Your Data on the web, or Settings, Your Data in the app: one JSON file with your home&rsquo;s records, from spaces and assets to projects, tasks, contractors, purchases, and reminders. Photos and document files aren&rsquo;t inside it. Free on every plan.</p><a class="ed-link" href="/support/data-privacy">DATA &amp; PRIVACY &rarr;</a></div><div class="ed-card"><div class="ed-num">03</div><h3>Hand it to the buyer</h3><p>When you sell, the record can go with the house: systems and their history, projects, contractors, and documents. You choose to hand it off, review what&rsquo;s included, and confirm. Until then it stays yours.</p><a class="ed-link" href="/support/transferring-your-home">TRANSFERRING YOUR HOME &rarr;</a></div></div>
     </div>
   </section>
 
@@ -1547,7 +1551,7 @@
 
   <section id="limits">
     <div class="container">
-      <div class="honesty fade-in"><strong>What it is, and isn&rsquo;t.</strong> The record holds what you, your paperwork, and public sources say, each marked with where it came from. It isn&rsquo;t an inspection or an appraisal, and a fact on it is only as current as its source. When two sources disagree, Eave shows both and leaves the call to you. And it stays yours: private to the people you invite, never sold, and downloadable in full on any plan.</div>
+      <div class="honesty fade-in"><strong>What it is, and isn&rsquo;t.</strong> The record holds what you, your paperwork, and public sources say, each marked with where it came from. It isn&rsquo;t an inspection or an appraisal, and a fact on it is only as current as its source. When two sources disagree, Eave shows both and leaves the call to you. And it stays yours: private to the people you invite, never sold, and exportable as one JSON file on any plan.</div>
     </div>
   </section>
 
@@ -1561,7 +1565,7 @@
         <div class="home-faq-item"><h3 class="home-faq-q">Can a house sitter or tenant see my whole home?</h3><div class="home-faq-a">You decide what the house manual shows them: each entry is set to everyone, tenants only, or sitters only, and you can preview the manual as a tenant or a sitter. Their Ask tab answers only from the house manual, and Wi-Fi entries, serial numbers, and documents are never used to write an answer.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Where do my documents live?</h3><div class="home-faq-a">In private storage tied to your home. Only you and the people you&rsquo;ve shared your home with can open them. Nothing is public, and deleting a document erases the file. <a href="/support/documents">How documents work &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Can my partner use the same home?</h3><div class="home-faq-a">Yes. Invite them as a co-owner from Account &amp; Access, under People with access, and you both see and edit the same record. Helpers and house sitters can be added too. Seats are free. <a href="/support/household-sharing">How sharing works &rarr;</a></div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">Can I get my data out?</h3><div class="home-faq-a">Any time, on any plan. Settings &rarr; Your Data &rarr; Download My Data gives you one file with the whole home: spaces, assets, projects, tasks, contractors, purchases, documents, reminders, and the links between them.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">Can I get my data out?</h3><div class="home-faq-a">Any time, on any plan, as one JSON file: on the web from Account &amp; Access &rarr; Your Data, and in the app from Settings &rarr; Your Data. It holds your home&rsquo;s records: spaces, assets, projects, tasks, contractors, purchases, document details, reminders, and the links between them. Photos and document files aren&rsquo;t inside it.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What happens to the record when I sell?</h3><div class="home-faq-a">Nothing, unless you choose. You can hand the record to the buyer: you review what&rsquo;s included and confirm it yourself. Your login, billing, and other properties stay with you. <a href="/support/transferring-your-home">Transferring your home &rarr;</a></div></div>
       </div>
     </div>

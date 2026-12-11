@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>How to Read a Seller Disclosure Packet — Eave Guides</title>
   <meta name="description" content="A plain-language guide to the documents that arrive after your offer: what a pre-inspection, termite report, transfer disclosure, and HOA packet each tell you, and where they contradict each other.">
   <link rel="canonical" href="https://eaveproperty.com/guides/how-to-read-a-seller-disclosure-packet">
@@ -57,6 +58,7 @@
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -105,6 +107,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -145,6 +148,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -188,7 +192,7 @@
       <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/buyers-documents.webp" width="1000" height="624" loading="lazy" decoding="async" alt="Documents on a search, grouped by home, with read status and reads used"></div><figcaption class="shot-caption">What has been read, what has not, and what each read produced.</figcaption></figure>
       <div class="contact-strip" style="margin-top:40px;">
         <p><strong>Start with the house you can&rsquo;t stop thinking about.</strong> Eave for Buyers pulls these facts for every home you add, sourced and dated. Free for three homes, in any browser.</p>
-        <a href="https://app.eaveproperty.com/welcome/buying" class="btn btn-jade">Start your search &rarr;</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade">Start your search &rarr;</a>
       </div>
       </div>
     </div>

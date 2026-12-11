@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave Partners — for real estate agents</title>
   <meta name="description" content="A free console for your whole client book, buyer searches from first showing to close, and Escrow Desk for the deal. Flat pricing, never a cut of your commission.">
   <link rel="canonical" href="https://eaveproperty.com/partners">
@@ -52,7 +53,7 @@
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/"}, {"@type": "ListItem", "position": 2, "name": "Eave Partners", "item": "https://eaveproperty.com/partners"}]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost me?", "acceptedAnswer": {"@type": "Answer", "text": "Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. A client seat is $2.99 per client per month, bought one at a time or five at a time, and a one-time 12-month gift is also available. A buyer’s search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. Nothing is a cut of anything. Partner pricing →"}}, {"@type": "Question", "name": "Is this a referral-fee arrangement?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave never pays you for referrals."}}, {"@type": "Question", "name": "Is there a lead product?", "acceptedAnswer": {"@type": "Answer", "text": "Not today. If we build one, it will be the homeowner’s choice to send their packet, a flat subscription, and never a referral fee."}}, {"@type": "Question", "name": "Does my client have to keep paying after closing?", "acceptedAnswer": {"@type": "Answer", "text": "Their choice. When your funding ends, they keep Intelligence for 30 days, then either take the subscription over or stay on the free plan. The free plan keeps their home’s whole record either way."}}, {"@type": "Question", "name": "What does the client actually get?", "acceptedAnswer": {"@type": "Answer", "text": "The full Eave Residential app: a searchable record of their home’s systems and appliances, an AI upkeep plan, reminders, and their Upkeep Score. It’s the same product a homeowner would sign up for on their own — you’re just the reason they have it."}}, {"@type": "Question", "name": "Can a client disconnect from me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, any time, from their Membership settings. The seat returns to your pool and you get a note that it happened."}}, {"@type": "Question", "name": "Can I start a search before my client signs up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add the buyer, line up homes, and send one invite. Everything moves to them when they claim it."}}, {"@type": "Question", "name": "Who owns the search?", "acceptedAnswer": {"@type": "Answer", "text": "The buyer, at close. Your fee never buys their private notes."}}, {"@type": "Question", "name": "Does this replace my MLS tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave takes the listing material you already have, a link, a PDF, an address, and does the work the MLS doesn’t. No feed, no scraping."}}, {"@type": "Question", "name": "What is Escrow Desk?", "acceptedAnswer": {"@type": "Answer", "text": "The add-on for the stretch from accepted offer to close. Eave builds the escrow timeline from your executed agreement, moves it when an extension lands, shares it with your client, and keeps every version of every document on the transaction. The console stays free; escrow is turned on for a home when it goes under contract."}}, {"@type": "Question", "name": "What does Escrow Desk cost?", "acceptedAnswer": {"@type": "Answer", "text": "$10.99 once per home, per side, at launch price. You turn it on for your client’s home; clients can’t turn it on themselves yet. It’s charged when you turn escrow on, never at close, and never depends on how the deal turns out. The first one is free for every new firm, and turning the same home back on within 90 days is free."}}, {"@type": "Question", "name": "Does my client pay anything for their escrow?", "acceptedAnswer": {"@type": "Answer", "text": "Your client doesn’t pay for escrow you turn on. A buyer on the $39.99 paid-once search already has it included."}}, {"@type": "Question", "name": "Can the price change on a home I’ve already turned on?", "acceptedAnswer": {"@type": "Answer", "text": "No. An activation is priced when you make it, and a price change never touches one you’ve already made."}}, {"@type": "Question", "name": "Does it replace my transaction coordinator?", "acceptedAnswer": {"@type": "Answer", "text": "It takes over the timeline, the document wrangling, and the “did you read it” chase. Your coordinator still talks to escrow and chases signatures."}}, {"@type": "Question", "name": "Does Eave tell my client what to do about a deadline?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave counts days and shows where each date came from. What to do about a date is yours to advise."}}, {"@type": "Question", "name": "Can my brokerage roll this out?", "acceptedAnswer": {"@type": "Answer", "text": "Let’s talk."}}, {"@type": "Question", "name": "Is there something for home inspectors?", "acceptedAnswer": {"@type": "Answer", "text": "It’s coming. Your report is the first document a buyer uploads, and we’re building a way for it to keep working after you hand it over. Write to support@eaveproperty.com and we’ll let you know when it’s ready."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost me?", "acceptedAnswer": {"@type": "Answer", "text": "Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. A client seat is $2.99 per client per month, bought one at a time or five at a time, and a one-time 12-month gift is also available. A buyer’s search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. Escrow activation is $10.99 once per home, per side, and your firm’s first one is free. Nothing is a cut of anything. Partner pricing →"}}, {"@type": "Question", "name": "Is this a referral-fee arrangement?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave never pays you for referrals."}}, {"@type": "Question", "name": "Is there a lead product?", "acceptedAnswer": {"@type": "Answer", "text": "Not today. If we build one, it will be the homeowner’s choice to send their packet, a flat subscription, and never a referral fee."}}, {"@type": "Question", "name": "Does my client have to keep paying after closing?", "acceptedAnswer": {"@type": "Answer", "text": "Their choice. When your funding ends, they keep Intelligence for 30 days, then either take the subscription over or stay on the free plan. The free plan keeps their home’s whole record either way."}}, {"@type": "Question", "name": "What does the client actually get?", "acceptedAnswer": {"@type": "Answer", "text": "The full Eave Residential app: a searchable record of their home’s systems and appliances, an AI upkeep plan, reminders, and their Upkeep Score. It’s the same product a homeowner would sign up for on their own — you’re just the reason they have it."}}, {"@type": "Question", "name": "Can a client disconnect from me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your client invites you and can remove you at any time, from their Membership settings, and you get a note when they do. While you’re connected, you can see their home in Eave. Access also ends if the deal falls through. A seat comes back to your pool when your connection to that home ends: your client removes you, the deal falls through, or you or the owner end access."}}, {"@type": "Question", "name": "Can I start a search before my client signs up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add the buyer, line up homes, and send one invite. Everything moves to them when they claim it."}}, {"@type": "Question", "name": "Who owns the search?", "acceptedAnswer": {"@type": "Answer", "text": "The buyer, at close."}}, {"@type": "Question", "name": "Does this replace my MLS tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave takes the listing material you already have, a link, a PDF, an address, and does the work the MLS doesn’t. No feed, no scraping."}}, {"@type": "Question", "name": "What is Escrow Desk?", "acceptedAnswer": {"@type": "Answer", "text": "The add-on for the stretch from accepted offer to close. Eave builds the escrow timeline from your executed agreement, moves it when an extension lands, shares it with your client, and keeps every version of every document on the transaction. The console stays free; escrow is turned on for a home when it goes under contract."}}, {"@type": "Question", "name": "What does Escrow Desk cost?", "acceptedAnswer": {"@type": "Answer", "text": "$10.99 once per home, per side, at launch price, and your firm’s first one is free. You turn it on for your client’s home; clients can’t turn it on themselves yet. After the free first one, it’s added to your firm’s next monthly invoice, so your firm needs a live monthly subscription, such as client seats, to turn escrow on. It never depends on how the deal turns out. Re-opening a transaction within 90 days of cancelling it is free, once per cancel, unless that activation was refunded."}}, {"@type": "Question", "name": "Does my client pay anything for their escrow?", "acceptedAnswer": {"@type": "Answer", "text": "Your client doesn’t pay for escrow you turn on."}}, {"@type": "Question", "name": "Can the price change on a home I’ve already turned on?", "acceptedAnswer": {"@type": "Answer", "text": "No. An activation is priced when you make it, and a price change never touches one you’ve already made."}}, {"@type": "Question", "name": "Does it replace my transaction coordinator?", "acceptedAnswer": {"@type": "Answer", "text": "It takes over the timeline, the document wrangling, and the “did you read it” chase. Your coordinator still talks to escrow and chases signatures."}}, {"@type": "Question", "name": "Does Eave tell my client what to do about a deadline?", "acceptedAnswer": {"@type": "Answer", "text": "No. Eave counts days and shows where each date came from. What to do about a date is yours to advise."}}, {"@type": "Question", "name": "Can my brokerage roll this out?", "acceptedAnswer": {"@type": "Answer", "text": "Let’s talk."}}, {"@type": "Question", "name": "Is there something for home inspectors?", "acceptedAnswer": {"@type": "Answer", "text": "It’s coming. Your report is the first document a buyer uploads, and we’re building a way for it to keep working after you hand it over. Write to support@eaveproperty.com and we’ll let you know when it’s ready."}}]}
   </script>
 
   <style>
@@ -907,7 +908,7 @@
       gap: 8px;
     }
     .footer-copy { font-size: 12px; color: var(--muted); }
-    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .footer-legal a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .footer-legal a:hover { color: var(--muted); }
 
@@ -1295,6 +1296,7 @@
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -1342,6 +1344,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -1384,6 +1387,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -1406,7 +1410,7 @@
           <h1 class="hero-headline">Give your clients<br>a home that<br>runs itself.</h1>
           <p class="hero-sub">And a reason to remember who sold it to them. Eave Partners is a free console for your whole client book, selling and buying. Run every buyer&rsquo;s search in one place, add Escrow Desk when a client goes under contract, and stay their go-to for years. Flat pricing, never a cut of your commission.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eaveproperty.com/welcome?entry=self&amp;actor=agent" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Set up your firm, free &rarr;</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Set up your firm, free &rarr;</a>
             <a href="#escrow-desk" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">See Escrow Desk</a>
             <p class="cta-fine">For real estate agents. Home inspectors, <a href="#inspectors">coming soon</a>.</p>
           </div>
@@ -1438,10 +1442,10 @@
         <p class="pull">&ldquo;I sold them a great house three years ago. I have no idea if they&rsquo;d think to call me next time.&rdquo;</p>
       </div>
       <div class="stat-grid fade-in" style="transition-delay:.1s;">
-        <div class="stat-card card"><div class="stat-num">70%+</div><div class="stat-desc">of sellers say they&rsquo;d use their agent again, yet most don&rsquo;t, because they lose touch</div></div>
-        <div class="stat-card card"><div class="stat-num">2&ndash;3&times;</div><div class="stat-desc">more likely to win the next referral when you stay useful, not just in touch</div></div>
+        <div class="stat-card card"><div class="stat-num">86%</div><div class="stat-desc">of sellers say they&rsquo;d likely recommend their agent for future services. Staying useful after closing is how you keep that goodwill</div></div>
         <div class="stat-card card"><div class="stat-num">Day 1</div><div class="stat-desc">clients start with a documented, cared-for home instead of a shoebox of PDFs</div></div>
       </div>
+      <p class="stat-source fade-in">Source: <a href="https://www.nar.realtor/news/real-estate-news/buyers-sellers-rely-on-agents-more-than-ever-heres-why" rel="noopener">National Association of REALTORS&reg;, 2026 Profile of Home Buyers and Sellers</a>.</p>
     </div>
   </section>
 
@@ -1459,7 +1463,7 @@
         <div class="step"><div class="step-num">01</div><h3 class="step-title">Your client book</h3><div class="step-desc">Leads, Selling, Looking, Just bought, Forever client. You arrange them; a relationship can start at Forever client years before a sale.</div></div>
         <div class="step"><div class="step-num">02</div><h3 class="step-title">Needs you</h3><div class="step-desc">What&rsquo;s waiting today: an ask to answer, an invite to resend, a seat to fund, a handover coming up. The rest stays quiet.</div></div>
         <div class="step"><div class="step-num">03</div><h3 class="step-title">Start before they sign up</h3><div class="step-desc">Line up a seller&rsquo;s prep list or a buyer&rsquo;s search before the client has an account. One invite moves it to them.</div></div>
-        <div class="step"><div class="step-num">04</div><h3 class="step-title">Your team, in a phone browser</h3><div class="step-desc">Everyone at your firm works the same book, from the car between showings. No per-person charge.</div></div>
+        <div class="step"><div class="step-num">04</div><h3 class="step-title">Your team, on their phones</h3><div class="step-desc">Everyone at your firm works the same book in the Eave Property app or any browser, from the car between showings: Needs you, your clients, searches, and the escrow timeline. Opening a transaction and anything you pay for stay on the web. No per-person charge.</div></div>
         <div class="step"><div class="step-num">05</div><h3 class="step-title">Calendar</h3><div class="step-desc">Every dated item across your open transactions in one place: an agenda of what&rsquo;s due and what&rsquo;s coming, and a lane for each client from acceptance to close. Subscribe to any client in your own calendar app, and when a date moves, the entry moves with it.</div></div>
       </div>
       <div class="proof fade-in" style="transition-delay:.15s;margin-top:64px;">
@@ -1524,7 +1528,7 @@
         <p class="label">Expansion add-on &middot; Escrow Desk</p>
         <div class="section-head" style="max-width:760px;">
           <h2>Under contract, the file becomes a desk.<br>Kept current, and shared with your client.</h2>
-          <p>Eave Partners is free because it&rsquo;s how you bring clients in. Escrow Desk is the add-on for the deal itself: from the accepted offer to the keys, the work a transaction coordinator does today, kept current and in front of your client instead of in a document that&rsquo;s out of date by the first extension. Turn it on for a home when it goes under contract: $10.99 once, per side, the same price your client would pay.</p>
+          <p>Eave Partners is free because it&rsquo;s how you bring clients in. Escrow Desk is the add-on for the deal itself: from the accepted offer to the keys, the work a transaction coordinator does today, kept current and in front of your client instead of in a document that&rsquo;s out of date by the first extension. Turn it on for a home when it goes under contract: $10.99 once, per side, and your firm&rsquo;s first one is free.</p>
         </div>
       </div>
       <!-- Lead screen slot: Partner timeline (Casey's search, Timeline tab, shifts waiting + original to actual), scrubbed of the sidebar, the "Illustrative" chip, and "no transaction open" -->
@@ -1543,8 +1547,8 @@
         <div><h4>Added when you turn on escrow &middot; $10.99 per home</h4><ul><li>The escrow timeline, moving with every extension</li><li>Original dates beside actual, with each shift explained</li><li>Your client&rsquo;s timeline, calendar feed, and email notices</li><li>Every version of every document, and what changed</li><li>Send for review, with pages seen and notes on the page</li><li>A digest of what the documents say, with the decisions to make</li></ul></div>
       </div>
       <div class="ed-note"><strong>Eave counts days; it doesn&rsquo;t advise.</strong> Every date carries the same label in the app, &ldquo;Computed reference dates, from the dates as written,&rdquo; with the document it came from. What to do about a date is between you, your client, and their attorney. And keep your forms software: Eave starts where the executed PDF ends, and never fills or reproduces a form.</div>
-      <div class="ed-note"><strong>$10.99 once per home, per side. Launch price.</strong> It&rsquo;s charged when escrow is turned on, never at close, and never a cut of your commission or a referral fee. The first activation is free for every new firm, turning the same home back on within 90 days is free, and a buyer on the $39.99 paid-once search already has it included.</div>
-      <div class="ed-ctas"><a href="https://app.eaveproperty.com/welcome?entry=self&amp;actor=agent" class="btn btn-jade">Set up your firm, free &rarr;</a><a href="#contact" class="btn btn-outline">Talk to us about Escrow Desk</a></div>
+      <div class="ed-note"><strong>$10.99 once per home, per side. Launch price.</strong> Your firm&rsquo;s first one is free. After that, it&rsquo;s added to your firm&rsquo;s next monthly invoice, so your firm needs a live monthly subscription, such as client seats, to turn escrow on. It&rsquo;s never a cut of your commission or a referral fee. Re-opening a transaction within 90 days of cancelling it is free, once per cancel, unless that activation was refunded.</div>
+      <div class="ed-ctas"><a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade">Set up your firm, free &rarr;</a><a href="#contact" class="btn btn-outline">Talk to us about Escrow Desk</a></div>
     </div>
   </section>
   <!-- ESCROW-DESK:END -->
@@ -1591,7 +1595,7 @@
         <p class="label">Pricing</p>
         <div class="section-head">
           <h2>Flat and predictable,<br>start to finish.</h2>
-          <p>The console is free. You pay for the seats and searches you bring your clients, at the same prices they would pay themselves, and $10.99 to turn on escrow for a home under contract. No per-deal fee, no rankings or &ldquo;preferred&rdquo; badges to buy.</p>
+          <p>The console is free. You pay for the seats and searches you bring your clients, at the same prices they would pay themselves, and $10.99 to turn on escrow for a home under contract, with your firm&rsquo;s first one free. No per-deal fee, no rankings or &ldquo;preferred&rdquo; badges to buy.</p>
         </div>
       </div>
       <div class="tier-grid fade-in" style="transition-delay:.1s;">
@@ -1607,7 +1611,7 @@
             <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>Start before they sign up</strong> &mdash; one invite moves it to them</span></div>
             <div class="tier-check-item"><span class="tier-check-icon-free">&#10003;</span><span class="tier-check-text"><strong>Your card</strong> on the client&rsquo;s Home page and under People</span></div>
           </div>
-          <div style="margin-top:24px;"><a href="https://app.eaveproperty.com/welcome?entry=self&amp;actor=agent" class="btn btn-jade" style="width:100%;text-align:center;">Set up your firm &rarr;</a></div>
+          <div style="margin-top:24px;"><a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="width:100%;text-align:center;">Set up your firm &rarr;</a></div>
         </div>
         <div class="tier-card tier-intel">
           <div class="tier-eyebrow tier-eyebrow-agents">WHAT YOU PAY FOR</div>
@@ -1624,7 +1628,7 @@
           <div class="tier-checklist">
             <div class="tier-check-item"><span class="tier-check-icon-intel">&#10003;</span><span class="tier-check-text">When your seat funding ends, the client keeps Intelligence for 30 days, then takes it over or stays free with everything intact</span></div>
             <div class="tier-check-item"><span class="tier-check-icon-intel">&#10003;</span><span class="tier-check-text">A one-time 12-month gift is also available</span></div>
-            <div class="tier-check-item"><span class="tier-check-icon-intel">&#10003;</span><span class="tier-check-text">A client can disconnect any time; a seat returns to your pool</span></div>
+            <div class="tier-check-item"><span class="tier-check-icon-intel">&#10003;</span><span class="tier-check-text">A client can remove you any time; a seat comes back to your pool when your connection to that home ends</span></div>
           </div>
           <div style="margin-top:24px;"><a href="/pricing#partners" class="btn btn-outline" style="width:100%;text-align:center;color:var(--bg);border-color:rgba(244,239,230,.35);">Full partner pricing &rarr;</a></div>
         </div>
@@ -1672,21 +1676,21 @@
   <!-- ═══ FAQ ═══ -->
   <section id="faq">
     <div class="container">
-      <div class="fade-in"><p class="label">For agents, answered</p><div class="section-head"><h2>Questions, answered.</h2></div></div>
+      <div class="fade-in"><p class="label">For Partners, answered</p><div class="section-head"><h2>Questions, answered.</h2></div></div>
       <div class="home-faq-list fade-in" style="transition-delay:.1s;">
-        <div class="home-faq-item"><h3 class="home-faq-q">What does it cost me?</h3><div class="home-faq-a">Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. A client seat is $2.99 per client per month, bought one at a time or five at a time, and a one-time 12-month gift is also available. A buyer&rsquo;s search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. Nothing is a cut of anything. <a href="/pricing#partners">Partner pricing &rarr;</a></div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">What does it cost me?</h3><div class="home-faq-a">Setting up Eave Partners is free; it is part of your own Eave account. What you pay for is flat and predictable. A client seat is $2.99 per client per month, bought one at a time or five at a time, and a one-time 12-month gift is also available. A buyer&rsquo;s search is $3.99 a month for the whole process, hunt through escrow, or $39.99 up front until it closes, with a $19.99 conversion at close on either plan. Escrow activation is $10.99 once per home, per side, and your firm&rsquo;s first one is free. Nothing is a cut of anything. <a href="/pricing#partners">Partner pricing &rarr;</a></div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Is this a referral-fee arrangement?</h3><div class="home-faq-a">No. Eave never pays you for referrals.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Is there a lead product?</h3><div class="home-faq-a">Not today. If we build one, it will be the homeowner&rsquo;s choice to send their packet, a flat subscription, and never a referral fee.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Does my client have to keep paying after closing?</h3><div class="home-faq-a">Their choice. When your funding ends, they keep Intelligence for 30 days, then either take the subscription over or stay on the free plan. The free plan keeps their home&rsquo;s whole record either way.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">What does the client actually get?</h3><div class="home-faq-a">The full Eave Residential app: a searchable record of their home&rsquo;s systems and appliances, an AI upkeep plan, reminders, and their Upkeep Score. It&rsquo;s the same product a homeowner would sign up for on their own &mdash; you&rsquo;re just the reason they have it.</div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">Can a client disconnect from me?</h3><div class="home-faq-a">Yes, any time, from their Membership settings. The seat returns to your pool and you get a note that it happened.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">Can a client disconnect from me?</h3><div class="home-faq-a">Yes. Your client invites you and can remove you at any time, from their Membership settings, and you get a note when they do. While you&rsquo;re connected, you can see their home in Eave. Access also ends if the deal falls through. A seat comes back to your pool when your connection to that home ends: your client removes you, the deal falls through, or you or the owner end access.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Can I start a search before my client signs up?</h3><div class="home-faq-a">Yes. Add the buyer, line up homes, and send one invite. Everything moves to them when they claim it.</div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">Who owns the search?</h3><div class="home-faq-a">The buyer, at close. Your fee never buys their private notes.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">Who owns the search?</h3><div class="home-faq-a">The buyer, at close.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Does this replace my MLS tools?</h3><div class="home-faq-a">No. Eave takes the listing material you already have, a link, a PDF, an address, and does the work the MLS doesn&rsquo;t. No feed, no scraping.</div></div>
 <!-- ESCROW-DESK:START -->
         <div class="home-faq-item"><h3 class="home-faq-q">What is Escrow Desk?</h3><div class="home-faq-a">The add-on for the stretch from accepted offer to close. Eave builds the escrow timeline from your executed agreement, moves it when an extension lands, shares it with your client, and keeps every version of every document on the transaction. The console stays free; escrow is turned on for a home when it goes under contract.</div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">What does Escrow Desk cost?</h3><div class="home-faq-a">$10.99 once per home, per side, at launch price. You turn it on for your client&rsquo;s home; clients can&rsquo;t turn it on themselves yet. It&rsquo;s charged when you turn escrow on, never at close, and never depends on how the deal turns out. The first one is free for every new firm, and turning the same home back on within 90 days is free.</div></div>
-        <div class="home-faq-item"><h3 class="home-faq-q">Does my client pay anything for their escrow?</h3><div class="home-faq-a">Your client doesn&rsquo;t pay for escrow you turn on. A buyer on the $39.99 paid-once search already has it included.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">What does Escrow Desk cost?</h3><div class="home-faq-a">$10.99 once per home, per side, at launch price, and your firm&rsquo;s first one is free. You turn it on for your client&rsquo;s home; clients can&rsquo;t turn it on themselves yet. After the free first one, it&rsquo;s added to your firm&rsquo;s next monthly invoice, so your firm needs a live monthly subscription, such as client seats, to turn escrow on. It never depends on how the deal turns out. Re-opening a transaction within 90 days of cancelling it is free, once per cancel, unless that activation was refunded.</div></div>
+        <div class="home-faq-item"><h3 class="home-faq-q">Does my client pay anything for their escrow?</h3><div class="home-faq-a">Your client doesn&rsquo;t pay for escrow you turn on.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Can the price change on a home I&rsquo;ve already turned on?</h3><div class="home-faq-a">No. An activation is priced when you make it, and a price change never touches one you&rsquo;ve already made.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Does it replace my transaction coordinator?</h3><div class="home-faq-a">It takes over the timeline, the document wrangling, and the &ldquo;did you read it&rdquo; chase. Your coordinator still talks to escrow and chases signatures.</div></div>
         <div class="home-faq-item"><h3 class="home-faq-q">Does Eave tell my client what to do about a deadline?</h3><div class="home-faq-a">No. Eave counts days and shows where each date came from. What to do about a date is yours to advise.</div></div>
@@ -1710,10 +1714,10 @@
         <h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--bg);">Give your clients a home<br>that runs itself.</h2>
         <p style="margin-top:16px;">Set up your firm in a few minutes, free. Or tell us about your practice, your market and how you work with clients, and we&rsquo;ll be in touch.</p>
         <div style="margin:28px auto 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a href="https://app.eaveproperty.com/welcome?entry=self&amp;actor=agent" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Set up your firm, free &rarr;</a>
+          <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Set up your firm, free &rarr;</a>
           <a href="mailto:support@eaveproperty.com" class="btn btn-outline" style="font-size:14px;padding:14px 24px;color:var(--bg);border-color:rgba(244,239,230,.35);">Email the team</a>
         </div>
-        <p class="download-fine">Flat pricing, never a cut of your commission and never contingent on a closing. <a href="/pricing#partners" style="color:#A9D2E8;">Partner pricing</a> &middot; <a href="/buyers" style="color:#A9D2E8;">Eave for Buyers</a> &middot; <a href="/sellers" style="color:#A9D2E8;">For home sellers</a> &middot; <a href="/fair-housing" style="color:#A9D2E8;">Fair housing</a></p>
+        <p class="download-fine">Flat pricing, never a cut of your commission. <a href="/pricing#partners" style="color:#A9D2E8;">Partner pricing</a> &middot; <a href="/buyers" style="color:#A9D2E8;">Eave for Buyers</a> &middot; <a href="/sellers" style="color:#A9D2E8;">For home sellers</a> &middot; <a href="/fair-housing" style="color:#A9D2E8;">Fair housing</a></p>
       </div>
     </div>
   </section>

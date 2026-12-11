@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Spaces and properties — Eave Support</title>
   <meta name="description" content="How your property and its spaces fit together, why Main House can&#x27;t be deleted, and what multi-property adds.">
   <link rel="canonical" href="https://eaveproperty.com/support/spaces-and-properties">
@@ -67,6 +68,7 @@
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -115,6 +117,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -155,6 +158,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -188,7 +192,7 @@
       <div class="doc">
       <p>Eave organizes your home in two layers: your <strong>property</strong> (the address itself) and the <strong>spaces</strong> inside it (the distinct structures and zones you keep up). Here's how the two fit together and what to expect as your home grows.</p>
       <h2>Properties vs. spaces</h2>
-      <p>A <strong>property</strong> is a single address — your home. Today, every account has one property, and it's always the center of everything Eave tracks: your tasks, projects, appliances, and history all live under it.</p>
+      <p>A <strong>property</strong> is a single address — your home. The free plan covers one home, and Eave Multi-Property adds more (see below). Each property is the center of everything Eave tracks: your tasks, projects, appliances, and history all live under it.</p>
       <figure class="device"><div class="device-browser"><div class="bar"><i></i><i></i><i></i><span class="url">app.eaveproperty.com</span></div><img src="/images/opt/spaces-desktop.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Eave Spaces and areas: structures with rooms and grounds with areas"></div><figcaption class="shot-caption">Structures have rooms. Grounds have areas.</figcaption></figure>
       <p>A <strong>space</strong> is a distinct part of that property. Your Main House is one space; a detached garage, a shed, an ADU, a pool house, or the yard can each be their own space too. Breaking your home into spaces lets you keep upkeep, inventory, and projects organized by where they actually happen, instead of one long undifferentiated list.</p>
       <p>You'll find everything under <strong>Spaces</strong> in the sidebar, in the <strong>Property</strong> group.</p>
@@ -199,7 +203,7 @@
       <ol><li>Open <strong>Spaces</strong> from the sidebar.</li><li>Add a space for each structure or zone you want to track separately (garage, shed, yard, ADU, and so on).</li><li>Give it a clear name and any details you'd like to remember.</li></ol>
       <p>When you create a project or task, Eave ties it to the right space. If your home has only the Main House, that happens quietly in the background — you don't have to think about it.</p>
       <h2>Sharing one home</h2>
-      <p>One property can have several people in it. Invite a co-owner, a helper, or a time-boxed house sitter from <strong>Account &amp; Access → People with access</strong>, with no per-person charge on any plan. A home manager or a tenant is added from the same place. See <a href="/support/household-sharing">Sharing your home</a>.</p>
+      <p>One property can have several people in it. Invite a co-owner, a helper, or a time-boxed house sitter from <strong>Account &amp; Access → People with access</strong>, with no per-person charge. A home manager or a tenant is added from the same place, and every role works on every plan, Free included. See <a href="/support/household-sharing">Sharing your home</a>.</p>
       <h2>Managing multiple properties</h2>
       <p>Free and Intelligence each cover one property, which is all most homeowners need. To manage more, <strong>Eave Multi-Property</strong> is an add-on to Eave Intelligence for 2–5 properties: $4.99/mo or $39/yr on top of Intelligence ($7.98 a month or $63 a year in all). Condition reports are on the roadmap. Seats stay free — add co-owners or a property manager at no extra cost. For 6+ properties, Eave Portfolio is on the way — join the waitlist.</p>
       <p>The property switcher in the top-left corner is always there — tapping <strong>Add property</strong> shows you the multi-property option.</p>

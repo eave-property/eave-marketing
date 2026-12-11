@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Eave for Landlords — multi-property maintenance, one account</title>
   <meta name="description" content="A landlord maintenance app for rental upkeep. Track per-property records, projects, and contractors. Multi-Property adds 2–5 homes to Intelligence for $4.99/mo.">
   <link rel="canonical" href="https://eaveproperty.com/for/landlords">
@@ -123,6 +124,7 @@
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -171,6 +173,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -213,6 +216,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -246,7 +250,7 @@
         <p class="label">The owner's problem</p>
         <h2>More properties, more places for upkeep to slip</h2>
       </div>
-      <p>Owning rentals means holding more homes in your head than any one person reasonably can. Which unit's water heater is on its last year. Who you called for the roof at the duplex. What the furnace filter size is at the place across town. When a repair gets deferred, it quietly compounds — and a deferred repair costs an average of <strong>$5,600</strong> once it finally becomes urgent.</p>
+      <p>Owning rentals means holding more homes in your head than any one person reasonably can. Which unit's water heater is on its last year. Who you called for the roof at the duplex. What the furnace filter size is at the place across town. When a repair gets deferred, it quietly compounds — homeowners expect the repairs and upkeep they're putting off to cost <a href="https://financebuzz.com/homeowner-maintenance-repairs-survey" rel="noopener"><strong>$5,650</strong> on average</a> (FinanceBuzz survey, 2024).</p>
       <p>Eave gives every property its own record, so upkeep doesn't depend on memory or a shoebox of receipts. Below is what you can do per property, and how Eave Multi-Property manages several at once.</p>
     </div>
   </section>
@@ -267,7 +271,7 @@
           <h3>Your contractor network, saved</h3>
           <p>Photograph a business card and it becomes a saved contact — your trusted plumber, electrician, and roofer, tied to the properties they've worked on. It's your network, not a lead-gen list.</p>
           <h3>Let your tenant in, not into your files</h3>
-          <p>Invite a tenant and they see the house manual, the tasks you've made theirs, and a Report button. What they report lands in your projects. They never see your closing papers, your price, or your insurance. Add a home manager to run the place for you.</p>
+          <p>Invite a tenant and they see the house manual, the tasks you've made theirs, and a Report button. What they report lands in your projects. They never see your closing papers, your price, or your insurance. Add a home manager to run the place for you. Tenant and home manager access work on every plan, Free included.</p>
         </div>
         <img class="shot" src="/images/opt/projects-desktop.webp" alt="Eave projects dashboard showing tracked projects and maintenance for a property" loading="lazy" decoding="async">
       </div>

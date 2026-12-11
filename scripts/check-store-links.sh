@@ -23,9 +23,15 @@ css_live = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
 bad = False
 for store, host, badge in (('ios', 'apps.apple.com', 'assets/badges/app-store-badge.svg'),
                            ('android', 'play.google.com', 'assets/badges/google-play-badge.png')):
-    dest = [r['destination'] for r in v.get('redirects', []) if r.get('source') == f'/get/{store}' and not r.get('has')]
-    if len(dest) != 1:
-        print(f'vercel.json: expected exactly one /get/{store} redirect, found {len(dest)}'); bad = True; continue
+    dest = [r['destination'] for r in v.get('redirects', []) if r.get('source') in (f'/get/{store}', f'/get/{store}/') and not r.get('has')]
+    if len(dest) != 2:
+        print(f'vercel.json: expected /get/{store} and /get/{store}/ redirects, found {len(dest)}'); bad = True; continue
+    every = [r['destination'] for r in v.get('redirects', []) if r.get('source') in (f'/get/{store}', f'/get/{store}/')]
+    if len({host in d for d in every}) != 1:
+        print(f'vercel.json: the /get/{store} rules (plain and per-channel) disagree; flip them all together'); bad = True; continue
+    if to_store_all := all(host in d for d in every):
+        if len({d.split('?')[0].split('&')[0] for d in every}) != 1:
+            print(f'vercel.json: the /get/{store} rules point at different listings'); bad = True
     to_store = host in dest[0]
     css_on = f'[data-store="{store}"] .store-live' in css_live
     if to_store != css_on:
@@ -34,5 +40,8 @@ for store, host, badge in (('ios', 'apps.apple.com', 'assets/badges/app-store-ba
         print(f'{store}: flipped but {badge} is missing (Garrett downloads the official badge)'); bad = True
 sys.exit(1 if bad else 0)
 PY
+if grep -q 'APPROVAL-DATE' sitemap.xml CLAIMS.md; then
+  echo "sitemap.xml / CLAIMS.md: replace APPROVAL-DATE with the flip date (YYYY-MM-DD)"; fail=1
+fi
 [ $fail -eq 0 ] && echo "OK: no store listing links before approval; switch is consistent."
 exit $fail

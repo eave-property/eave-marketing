@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E28P3WD3XB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com', 'eavehome.app', 'app.eavehome.app'] } });
+    // Cross-domain + conversion: fire a GA4 event on any click through to the app
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
+      if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
+    });
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
+  <title>The Eave Property app for iPhone — Eave Support</title>
+  <meta name="description" content="Eave on your phone: the same account as the web, with voice, Siri on iPhone, scans, reminders as notifications, and Google Calendar.">
+  <link rel="canonical" href="https://eaveproperty.com/support/the-eave-app">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eaveproperty.com/support/the-eave-app">
+  <meta property="og:site_name" content="Eave">
+  <meta property="og:title" content="The Eave Property app for iPhone — Eave Support">
+  <meta property="og:description" content="Eave on your phone: the same account as the web, with voice, Siri on iPhone, scans, reminders as notifications, and Google Calendar.">
+  <meta property="og:image" content="https://eaveproperty.com/og/support-the-eave-app.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eave">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Eave Property app for iPhone — Eave Support">
+  <meta name="twitter:description" content="Eave on your phone: the same account as the web, with voice, Siri on iPhone, scans, reminders as notifications, and Google Calendar.">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/support-the-eave-app.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/support.css">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"The Eave Property app for iPhone — Eave Support","description":"Eave on your phone: the same account as the web, with voice, Siri on iPhone, scans, reminders as notifications, and Google Calendar.","url":"https://eaveproperty.com/support/the-eave-app","isPartOf":{"@type":"WebSite","name":"Eave","url":"https://eaveproperty.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://eaveproperty.com/"},
+    {"@type":"ListItem","position":2,"name":"Support","item":"https://eaveproperty.com/support"},
+    {"@type":"ListItem","position":3,"name":"The Eave Property app","item":"https://eaveproperty.com/support/the-eave-app"}
+  ]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type": "Question", "name": "Do I need a new account for the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The app uses the same account as app.eaveproperty.com. Sign in the way you do on the web and your home is already there."}},
+      {"@type": "Question", "name": "What about an iPad or a computer?", "acceptedAnswer": {"@type": "Answer", "text": "Use app.eaveproperty.com in a browser. It's the same account and the same home."}},
+      {"@type": "Question", "name": "Why am I not getting notifications?", "acceptedAnswer": {"@type": "Answer", "text": "Check that notifications are turned on for Eave Property in your phone's Settings. Reminders go out once a day, and the ones still coming due are on the Reminders list in the app and on the web."}},
+      {"@type": "Question", "name": "The mic button doesn't work in the app.", "acceptedAnswer": {"@type": "Answer", "text": "Check that Eave has microphone access (and, on iPhone, speech recognition) in your phone's Settings. Speak it on Quick Capture comes with Eave Intelligence; without it, the button shows a lock and opens the plans."}},
+      {"@type": "Question", "name": "Where do I manage a subscription I bought in the app?", "acceptedAnswer": {"@type": "Answer", "text": "In your App Store or Google Play subscription settings. Apple or Google bills it and handles cancelling and refunds."}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="wordmark">eave</a>
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Products <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-dropdown-menu nav-worlds">
+            <li class="nav-group">Property upkeep</li>
+            <li class="nav-item"><a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a></li>
+            <li class="nav-item"><a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a></li>
+            <li class="nav-group">Property transactions</li>
+            <li class="nav-item"><a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a></li>
+            <li class="nav-item"><a href="/sellers">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a></li>
+            <li class="nav-item"><a href="/partners">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a></li>
+            <li class="nav-group">Add-ons</li>
+            <li class="nav-addon"><a href="/features/guardian">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a></li>
+            <li class="nav-addon"><a href="/pro">Pro<span class="nav-app"> &middot; home concierge</span></a></li>
+          </ul>
+        </li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Features <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-dropdown-menu nav-worlds">
+            <li class="nav-group">Bring it in</li>
+            <li class="nav-item"><a href="/features/connected-sources">Sources<span class="nav-app"> &middot; accounts you link, things you hand over</span></a></li>
+            <li class="nav-item"><a href="/features/capture">Capture<span class="nav-app"> &middot; say it, snap it, and the project builds itself</span></a></li>
+            <li class="nav-item"><a href="/features/documents">Document intelligence<span class="nav-app"> &middot; any paper, read into facts</span></a></li>
+            <li class="nav-group">Know the home</li>
+            <li class="nav-item"><a href="/features/home-knowledge-base">Home knowledge graph<span class="nav-app"> &middot; the whole property, connected</span></a></li>
+            <li class="nav-item"><a href="/features/product-knowledge">Product knowledge graph<span class="nav-app"> &middot; what the maker knows about your model</span></a></li>
+            <li class="nav-item"><a href="/features/place">Place intelligence<span class="nav-app"> &middot; the ground and the county</span></a></li>
+            <li class="nav-group">Decide what&rsquo;s next</li>
+            <li class="nav-item"><a href="/features/intelligence">Plans and priorities<span class="nav-app"> &middot; the score, the plan, this week</span></a></li>
+            <li class="nav-item"><a href="/features/diy-or-pro">DIY or pro<span class="nav-app"> &middot; every job planned both ways</span></a></li>
+            <li class="nav-item" style="border-top:1px solid var(--stone);margin-top:6px;padding-top:4px;"><a href="/features">All features &rarr;</a></li>
+          </ul>
+        </li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li class="nav-dropdown nav-dropdown-right">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources <span class="nav-caret">&#9662;</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/guides">Guides</a></li>
+            <li><a href="/support">Support</a></li>
+            <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
+            <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-label">Property upkeep</div>
+    <a href="/residential" onclick="closeMobile()">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
+    <a href="/commercial" onclick="closeMobile()">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
+    <div class="mobile-menu-label">Property transactions</div>
+    <a href="/buyers" onclick="closeMobile()">Buyers<span class="nav-app"> &middot; before you own it</span></a>
+    <a href="/sellers" onclick="closeMobile()">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a>
+    <a href="/partners" onclick="closeMobile()">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a>
+    <div class="mobile-menu-label">Add-ons</div>
+    <a href="/features/guardian" class="nav-addon" onclick="closeMobile()">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a>
+    <a href="/pro" class="nav-addon" onclick="closeMobile()">Pro<span class="nav-app"> &middot; home concierge</span></a>
+    <div class="mobile-menu-label">Features</div>
+    <a href="/features/connected-sources" onclick="closeMobile()">Sources</a>
+    <a href="/features/capture" onclick="closeMobile()">Capture</a>
+    <a href="/features/documents" onclick="closeMobile()">Document intelligence</a>
+    <a href="/features/home-knowledge-base" onclick="closeMobile()">Home knowledge graph</a>
+    <a href="/features/product-knowledge" onclick="closeMobile()">Product knowledge graph</a>
+    <a href="/features/place" onclick="closeMobile()">Place intelligence</a>
+    <a href="/features/intelligence" onclick="closeMobile()">Plans and priorities</a>
+    <a href="/features/diy-or-pro" onclick="closeMobile()">DIY or pro</a>
+    <a href="/features" onclick="closeMobile()">All features &rarr;</a>
+    <div class="mobile-menu-label">Explore</div>
+    <a href="/pricing" onclick="closeMobile()">Pricing</a>
+    <div class="mobile-menu-label">Resources</div>
+    <a href="/guides" onclick="closeMobile()">Guides</a>
+    <a href="/support" onclick="closeMobile()">Support</a>
+    <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
+    <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
+    <a href="/about" onclick="closeMobile()">About</a>
+    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+  </div>
+  <div id="content" tabindex="-1"></div>
+
+  <!-- ── BREADCRUMB ── -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/support">Support</a></li>
+        <li><span aria-current="page">The Eave Property app</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="label">Support · Getting started</p>
+      <h1>The Eave Property app</h1>
+      <p>Eave on your phone: the same account as the web, with voice, Siri on iPhone, scans, reminders as notifications, and Google Calendar.</p>
+    </div>
+  </div>
+
+  <!-- ── ARTICLE ── -->
+  <section class="support-section">
+    <div class="container">
+      <div class="doc">
+      <p>Eave Property is the Eave app for iPhone, on the US App Store. Android is coming soon to Google Play. The app uses the same account as app.eaveproperty.com: sign in the way you do on the web and your home is already there. A plan works on every device, wherever you bought it.</p>
+      <p class="store-slots"><span data-store="ios"><span class="store-soon">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></span> · <span data-store="android"><span class="store-soon">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></span></p>
+      <p>The app is for iPhone. On an Android phone, an iPad or a computer, use app.eaveproperty.com in a browser until the Android app is out.</p>
+      <h2>Step by step</h2>
+      <ul>
+        <li><a href="/support/phone-install-and-sign-in">Install the app and sign in</a></li>
+        <li><a href="/support/phone-capture-and-scans">Talk, Snap and scan on your phone</a></li>
+        <li><a href="/support/phone-notifications">Reminders and notifications on your phone</a></li>
+        <li><a href="/support/phone-calendar-and-receipts">Google Calendar and receipts from your phone</a></li>
+        <li><a href="/support/phone-subscriptions">Subscribing in the app</a></li>
+        <li><a href="/support/phone-partners">Eave Partners on your phone</a></li>
+      </ul>
+      <h2>Signing in</h2>
+      <p>Sign in with an emailed link, your email and password, or Google. On iPhone you can also use Sign in with Apple. New to Eave? Choose <strong>Sign up</strong> in the app, or start at app.eaveproperty.com.</p>
+      <h2>What the app adds</h2>
+      <ul><li><strong>Say it.</strong> On Quick Capture, tap <strong>Speak it</strong> and talk. Voice uses your phone&#x27;s own speech recognition, and Eave drafts the project for you to review before it saves. Speaking it in on Quick Capture is part of Eave Intelligence.</li><li><strong>Ask Siri (iPhone).</strong> Say &ldquo;Add a project to Eave Property&rdquo; or &ldquo;Open Eave Property Quick Capture&rdquo; and the app opens to Quick Capture, on every plan. Typing there is free; speaking and photo reading need Eave Intelligence.</li><li><strong>Scan it.</strong> Point the camera at an appliance&#x27;s data plate, a maintenance sticker, a receipt, a contractor&#x27;s business card, a document, or a room.</li><li><strong>Get reminded.</strong> Reminders arrive as notifications once you allow them. See below.</li><li><strong>Keep your calendar.</strong> Under <strong>Sources</strong>, connect Google Calendar. Eave adds your maintenance tasks to a calendar of their own, named Eave, and reads nothing else in your calendar.</li></ul>
+      <figure class="device"><div class="device-phone"><div class="screen"><img src="/images/opt/app-add-task.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Add a task in the Eave Property app: type it, Talk, or Snap, and Eave fills in the form"></div></div><figcaption class="shot-caption">Talk or Snap, and Eave fills in the form.</figcaption></figure>
+      <h2 id="reminders">Reminders on your phone</h2>
+      <ul><li><strong>Task due</strong>: a week before the task is due</li><li><strong>Reorder</strong>: two weeks before a task that needs a part you&#x27;re running low on</li><li><strong>Warranty expiry</strong>: two weeks before the warranty ends</li></ul>
+      <p>They go out once a day. Tap a task reminder and the app opens <strong>Tasks</strong>, where <strong>Mark Done</strong> records it. Reminders still coming due are also on the <strong>Reminders</strong> list, in the app and on the web. <a href="/support/reminders-and-buy-links">How reminders work &rarr;</a></p>
+      <figure class="device"><div class="device-phone"><div class="screen"><img src="/images/opt/app-tasks.webp" width="540" height="1147" loading="lazy" decoding="async" alt="Tasks in the Eave Property app: the season ahead and the seasons still to come"></div></div><figcaption class="shot-caption">Tasks: the season ahead, then the rest of the year.</figcaption></figure>
+      <h2>Buying in the app</h2>
+      <p>In the app, Eave Intelligence ($2.99 a month or $24 a year) and a home search ($3.99 a month) are bought through your App Store or Google Play account. Apple or Google bills you, sends the receipt, and handles cancelling and refunds. The $39.99 paid-once search is bought on the web. <a href="/support/billing">Billing help &rarr;</a></p>
+      <h2>For Partners</h2>
+      <p>Everyone at your firm can work the same book in the app: Needs you, your clients, searches, and the escrow timeline. Opening a transaction and anything you pay for stay on the web.</p>
+      <h2>Reporting an AI answer</h2>
+      <p>AI answers in the app carry the same &ldquo;AI-generated&rdquo; label and <strong>Report</strong> link as on the web. If the answer isn&#x27;t on screen any more, open <strong>Settings</strong> and choose <strong>Report AI content</strong>. <a href="/support/data-privacy#report-ai">More on reporting &rarr;</a></p>
+      <h2>Deleting your account</h2>
+      <p>In the app, open <strong>Settings</strong>, then <strong>Delete account</strong>. Or use <a href="/delete-account">eaveproperty.com/delete-account</a> without signing in. Deleting your account doesn&#x27;t cancel a subscription bought through the App Store or Google Play, so cancel it in your store&#x27;s subscription settings first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="support-section">
+    <div class="container">
+      <div class="section-header"><p class="label">Common questions</p><h2>Quick answers</h2></div>
+      <div class="qa-item">
+        <h3>Do I need a new account for the app?</h3>
+        <p>No. The app uses the same account as app.eaveproperty.com. Sign in the way you do on the web and your home is already there.</p>
+      </div>
+      <div class="qa-item">
+        <h3>What about an iPad or a computer?</h3>
+        <p>Use app.eaveproperty.com in a browser. It's the same account and the same home.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Why am I not getting notifications?</h3>
+        <p>Check that notifications are turned on for Eave Property in your phone's Settings. Reminders go out once a day, and the ones still coming due are on the Reminders list in the app and on the web.</p>
+      </div>
+      <div class="qa-item">
+        <h3>The mic button doesn&#x27;t work in the app.</h3>
+        <p>Check that Eave has microphone access (and, on iPhone, speech recognition) in your phone's Settings. Speak it on Quick Capture comes with Eave Intelligence; without it, the button shows a lock and opens the plans.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Where do I manage a subscription I bought in the app?</h3>
+        <p>In your App Store or Google Play subscription settings. Apple or Google bills it and handles cancelling and refunds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RELATED ── -->
+  <section class="support-section">
+    <div class="container">
+      <div class="section-header"><p class="label">More in Getting started</p><h2>Keep reading</h2></div>
+      <div class="xlink-grid">
+        <a class="xlink-card" href="/support/getting-started">
+          <div class="xlink-title">Getting started with Eave</div>
+          <div class="xlink-desc">Setup, the three ways to capture, and your first ten minutes.</div>
+        </a>
+        <a class="xlink-card" href="/support/billing">
+          <div class="xlink-title">Billing: subscribing, canceling, and refunds</div>
+          <div class="xlink-desc">Where you subscribed decides where you manage it.</div>
+        </a>
+        <a class="xlink-card" href="/support">
+          <div class="xlink-title">All help topics</div>
+          <div class="xlink-desc">Browse every article in the Eave help center.</div>
+        </a>
+      </div>
+      <div class="contact-strip" style="margin-top:32px;">
+        <p><strong>Still stuck?</strong> Write to <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a> and we'll reply.</p>
+        <a href="/support#submit" class="btn btn-jade">Contact the team →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="wordmark" style="font-size:24px;color:var(--bg);">eave</a>
+          <p class="footer-tagline">Home Upkeep Without the Overwhelm.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+        <ul class="footer-links">
+          <li data-store="ios"><span class="store-soon" style="color:var(--footer-text);">iPhone app — soon</span><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><span class="store-soon" style="color:var(--footer-text);">Android app — soon</span><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
+        </ul>
+        <div class="footer-social">
+          <div class="footer-social-label">FOLLOW</div>
+          <a href="https://www.instagram.com/eavehomeupkeep/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a>
+          <a href="https://www.facebook.com/eavehomeupkeep" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+          <a href="https://www.linkedin.com/company/eave-home-upkeep/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com" style="color:var(--footer-text);text-decoration:none;">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
+        <div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+          <a href="/accessibility">Accessibility</a>
+          <a href="/delete-account">Delete account</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    document.addEventListener('click', (e) => { if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) mobileMenu.classList.remove('open'); });
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+  </script>
+
+</body>
+</html>

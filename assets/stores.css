@@ -5,18 +5,17 @@
  *   .store-live  the link to /get/<store> (official badge, footer link, trademark line)
  *
  * Flip a store ONLY after that store's approval email, in one commit:
- *   1. vercel.json: point /get/<store> at the store listing.
+ *   1. vercel.json: point every /get/<store> and /get/<store>/ rule (plain and per-channel) at the store listing.
  *   2. Below: uncomment that store's two rules.
  * Then run scripts/check-store-links.sh and open eaveproperty.com/get/<store> on a phone.
  */
 [data-store] .store-live { display: none; }
 
-/* iOS (App Store) flip: uncomment after Apple's approval email.
+/* iOS (App Store): LIVE since Apple approval. */
 [data-store="ios"] .store-soon { display: none; }
 [data-store="ios"] .store-live { display: revert; }
-*/
 
-/* Android (Google Play) flip: uncomment after Google's approval email.
+/* Android (Google Play): soon. Uncomment after Google's approval.
 [data-store="android"] .store-soon { display: none; }
 [data-store="android"] .store-live { display: revert; }
 */

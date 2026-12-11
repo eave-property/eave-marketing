@@ -13,12 +13,13 @@
       var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
       if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
       var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
-      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2], page_path: location.pathname });
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
     });
   </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
   <title>Delete your Eave account or data — Eave</title>
   <meta name="description" content="How to delete specific data or your whole Eave account (Eave Property LLC), in the app or without signing in, what is deleted, and what is kept and for how long.">
   <link rel="canonical" href="https://eaveproperty.com/delete-account">
@@ -93,6 +94,7 @@
   </script>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -141,6 +143,7 @@
             <li><a href="/guides">Guides</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
             <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
           </ul>
         </li>
@@ -181,6 +184,7 @@
     <a href="/guides" onclick="closeMobile()">Guides</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
+    <a href="/get" onclick="closeMobile()">Get the app</a>
     <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
     <a href="/about" onclick="closeMobile()">About</a>
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
@@ -205,7 +209,7 @@
     <div class="container">
       <p class="label">Legal</p>
       <h1>Delete your Eave account or data (Eave Property LLC)</h1>
-      <p>Eave, the home upkeep app on the App Store, Google Play and app.eaveproperty.com, is made by Eave Property LLC. This page explains how to delete some of your data or your whole account, in the app or without signing in, and what we keep afterwards and for how long.</p>
+      <p>Eave, the home upkeep app on the App Store and app.eaveproperty.com (Android is coming soon to Google Play), is made by Eave Property LLC. This page explains how to delete some of your data or your whole account, in the app or without signing in, and what we keep afterwards and for how long.</p>
     </div>
   </div>
 
@@ -227,7 +231,7 @@
       </nav>
 
       <h2 id="specific-data">1. Delete specific data</h2>
-      <p>You can remove individual records at any time and keep your account. The steps are the same on the web app at <a href="https://app.eaveproperty.com">app.eaveproperty.com</a> and in the iOS and Android apps unless noted. Nothing here needs a request to us. Deleting a record is permanent.</p>
+      <p>You can remove individual records at any time and keep your account. The steps are the same on the web app at <a href="https://app.eaveproperty.com">app.eaveproperty.com</a> and in the iPhone app (and the Android app, once it&rsquo;s out) unless noted. Nothing here needs a request to us. Deleting a record is permanent.</p>
 
       <h3>Projects, tasks, appliances and other records</h3>
       <ol>
@@ -255,7 +259,7 @@
       <p>Deleting your account removes everything listed under <a href="#deleted">what gets deleted</a>. It takes effect immediately and there is no undo.</p>
 
       <div class="callout">
-        <p><strong>Before you delete.</strong> From <strong>Account &amp; Access</strong> you can export everything in your home as one file; do that first if you want a copy. Deleting your account does not cancel a subscription you bought through the App Store or Google Play. Cancel it in your Apple or Google subscription settings. A plan bought on the web is cancelled from <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>; do that before you delete.</p>
+        <p><strong>Before you delete.</strong> From <strong>Account &amp; Access &rarr; Your Data</strong> on the web, or <strong>Settings &rarr; Your Data</strong> in the app, you can export your home&rsquo;s records as one JSON file (photos and document files aren&rsquo;t inside it); do that first if you want a copy. Deleting your account does not cancel a subscription you bought through the App Store or Google Play. Cancel it in your Apple or Google subscription settings. A plan bought on the web is cancelled from <strong>Membership</strong>, then <strong>Manage</strong> under <strong>Billing &amp; subscription</strong>; do that before you delete.</p>
       </div>
 
       <h3>In the web app</h3>
@@ -267,7 +271,7 @@
         <li>Type <strong>DELETE</strong> to confirm, then choose <strong>Delete My Account</strong>. You are signed out and the account is gone.</li>
       </ol>
 
-      <h3>In the iOS or Android app</h3>
+      <h3>In the iPhone or Android app</h3>
       <ol>
         <li>Tap your profile button and choose <strong>Settings</strong>.</li>
         <li>Scroll past <strong>Account</strong> to the bottom of the screen and tap <strong>Delete account</strong>.</li>
@@ -312,7 +316,7 @@
         <li><strong>Home searches you own as a buyer</strong>, including their candidates, documents and questions.</li>
         <li><strong>Your household memberships</strong>, and any Eave access you were paying for on someone else's behalf.</li>
       </ul>
-      <p>Data you added to a home that someone else owns, such as a household member's home or a Partner's firm, belongs to that home and stays with its owner. Your name on those entries is removed.</p>
+      <p>Data you added to a home that someone else owns, such as a household member's home or your agent's firm, belongs to that home and stays with its owner. Your name on those entries is removed.</p>
 
       <h2 id="kept">5. What we keep, and for how long</h2>
       <p>We keep as little as the law and ordinary bookkeeping require. None of it lets anyone open your home record again.</p>
@@ -351,7 +355,7 @@
             <tr>
               <td>Other people's own records</td>
               <td>Theirs to keep</td>
-              <td>A Partner who worked an escrow with you keeps their own record of the dates, marked as a former client, without your documents, notes or details. A household member keeps their own home.</td>
+              <td>An agent who worked an escrow with you in Eave keeps their own record of the dates, marked as a former client, without your documents, notes or details. A household member keeps their own home.</td>
             </tr>
           </tbody>
         </table>
