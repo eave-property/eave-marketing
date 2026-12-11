@@ -82,6 +82,8 @@ PATTERNS=(
   'never sold or shared'
   'fee never buys'
   'Maintenance tab'
+  'othing saves until you review it'
+  'Nothing saves until you say so.</strong>'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
