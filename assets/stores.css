@@ -15,9 +15,10 @@
 [data-store="ios"] .store-soon { display: none; }
 [data-store="ios"] .store-live { display: revert; }
 
-/* Android (Google Play): LIVE since Google approval. */
+/* Android (Google Play): soon. Uncomment after Google's approval.
 [data-store="android"] .store-soon { display: none; }
 [data-store="android"] .store-live { display: revert; }
+*/
 
 /* Badge blocks (home and /residential) */
 .store-badges { align-items: center; gap: 12px 16px; }
