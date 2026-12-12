@@ -84,6 +84,11 @@ PATTERNS=(
   'Maintenance tab'
   'othing saves until you review it'
   'Nothing saves until you say so.</strong>'
+  # 12 Dec: "no credit card" is not a value prop (Garrett)
+  'o credit card'
+  'No card.'
+  'no card'
+
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
