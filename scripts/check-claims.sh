@@ -88,6 +88,8 @@ PATTERNS=(
   'o credit card'
   'No card.'
   'no card'
+  'five seconds'
+
 
 )
 fail=0
