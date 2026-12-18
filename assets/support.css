@@ -633,3 +633,7 @@ footer {
 .device-crop img { display: block; max-width: 100%; height: auto; }
 .device-crop.wide img { width: 100%; }
 .device .shot-caption { margin-top: 10px; }
+
+/* Guides index: the link from a section up to its hub. Tall enough to tap. */
+.hub-up { margin-top: 4px; font-size: 13px; }
+.hub-up a { display: inline-flex; align-items: center; min-height: 44px; color: var(--jade-text); }

@@ -70,20 +70,32 @@
   }
   </script>
   <style>
+    /* This page's own: the report checklist. Without JavaScript it is two plain
+       lists. assets/checklist.js adds the tick boxes, the count and the clear button. */
     .ir-checklist { background: var(--surface); border-radius: 12px; padding: 18px 20px 8px; margin: 0 0 20px; }
     .ir-checklist h3 { margin: 0 0 8px; }
     .ir-checklist ul + h3 { margin-top: 18px; }
-    .ir-checklist ul { list-style: none; margin: 0 0 12px; padding: 0; }
-    .ir-checklist li { margin: 0; }
-    .ir-checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; cursor: pointer; color: var(--ink); }
-    .ir-checklist input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1F3A52; }
-    .ir-checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
-    .ir-checklist input:checked + span a { text-decoration: line-through; }
-    @media print { .ir-checklist { background: none; padding: 0; } }
+    .ir-checklist ul { margin: 0 0 12px; padding: 0 0 0 20px; }
+    .ir-checklist li { margin: 0 0 8px; color: var(--ink); }
+    .ir-checklist.hm-ticks ul { list-style: none; padding: 0; }
+    .ir-checklist.hm-ticks li { margin: 0; }
+    .ir-checklist .hm-task { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--ink); }
+    .ir-checklist .hm-task input { flex: 0 0 auto; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #1F3A52; }
+    .ir-checklist .hm-task input:focus-visible { outline: 2px solid #1F3A52; outline-offset: 3px; }
+    .ir-checklist .hm-task.is-done span { color: var(--muted); text-decoration: line-through; }
+    .ir-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 0 12px; border-top: 1px solid var(--line, rgba(31, 58, 82, 0.15)); }
+    .ir-tools[hidden] { display: none; }
+    .ir-tools p { margin: 0; }
+    .ir-tools [data-checklist-status] { font-weight: 600; color: var(--ink); }
+    .ir-tools button { min-height: 44px; cursor: pointer; }
+    .ir-tools button:disabled { opacity: 0.5; cursor: default; }
+    .ir-fine { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+    @media print { .ir-checklist { background: none; padding: 0; } .ir-tools { display: none; } }
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
   <script src="/assets/utm.js" defer></script>
+  <script src="/assets/checklist.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -196,7 +208,7 @@
   </div>
   <script src="/assets/nav.js" defer></script>
   <!-- nav:end -->
-  <div id="content" tabindex="-1"></div>
+  <main id="content" tabindex="-1" data-door="/welcome/moved-in">
 
   <!-- ── SUB-NAV ── -->
   <div class="sub-nav">
@@ -225,7 +237,7 @@
     <div class="container">
       <p class="label">Home moments · Owning</p>
       <h1>What to do with your home inspection report</h1>
-      <p>Your inspection report is the fullest list anyone will write about your house. This guide shows how to sort it, put numbers on it and turn it into a list you&rsquo;ll work through.</p>
+      <p>Your inspection report is the fullest list anyone will write about your house. This guide shows how to sort the findings and turn them into a list you&rsquo;ll work through.</p>
     </div>
   </div>
 
@@ -234,15 +246,15 @@
     <div class="container">
       <div class="doc">
       <h2>What the report is telling you</h2>
-      <p>A home inspection report reads like a list of everything wrong with the house, and it usually arrives in the middle of a purchase, when there is no time to take it in. Read again at your own pace, it is more useful than that. An inspector spent hours looking at the roof, the crawl space and the electrical panel, and wrote down the age and condition of each one.</p>
+      <p>A home inspection report reads like a list of everything wrong with the house, and it usually arrives in the middle of a purchase, when there is no time to take it in. Read again at your own pace, it is more useful than that. An inspector spent hours going through the house, from the roof to the crawl space, and wrote down the age and condition of each system.</p>
       <p>Most reports get skimmed once and filed. Two years later the water heater fails, and the report had its age on page 14 all along. The work in this guide takes an evening, and it keeps that from happening.</p>
       <p>Still under contract? <a href="/buyers">Eave for Buyers</a> reads an inspection into findings while you are deciding. This guide is for the report you already have on a home you own.</p>
-      <figure class="device"><div class="device-crop"><div class="tag">House-hunting · 812 Larkspur Ln</div><img src="/images/opt/crop-inspection-read.webp" width="770" height="152" loading="lazy" decoding="async" alt="Inspection read: 5 findings, 1 urgent"></div><figcaption class="shot-caption">Eave reads the report into findings and counts the urgent ones.</figcaption></figure>
+      <figure class="device"><div class="device-crop"><div class="tag">Sources · Inspection report</div><img src="/images/opt/crop-inspection-read.webp" width="770" height="152" loading="lazy" decoding="async" alt="Inspection read: 5 findings, 1 urgent"></div><figcaption class="shot-caption">Eave reads the report into findings and counts the urgent ones.</figcaption></figure>
 
       <h2>Sort every finding by how soon it needs you</h2>
       <p>The findings do not all need the same reaction. Sort each one into a bucket:</p>
       <ul>
-        <li><strong>Urgent.</strong> Safety problems and damage that is still happening, such as a double-tapped breaker, a gas smell or water getting in. Deal with these first.</li>
+        <li><strong>Urgent.</strong> Safety problems and damage that is still happening, such as a gas smell or water getting in. Deal with these first.</li>
         <li><strong>Soon.</strong> Systems that still work and are getting old, such as a 14-year-old water heater or a roof with a few seasons left. Plan and budget for these.</li>
         <li><strong>Someday.</strong> Small or cosmetic items, such as a sticking window or a cracked driveway. Write them down and move on.</li>
       </ul>
@@ -252,25 +264,30 @@
       <p>A finding with no number is hard to act on. &ldquo;The furnace is near the end of its life&rdquo; means one thing if the fix is a $400 repair and another if it is a $6,000 replacement. A wide range is enough to start. Get a quote for anything in the soon bucket, so the big items are in your budget before they fail.</p>
 
       <h2 id="checklist">Inspection report checklist</h2>
-      <p>Work down the list with the report open. Ticks are saved in this browser only.</p>
+      <p>Work down the list with the report open.</p>
       <div class="ir-checklist" data-checklist="inspection-report">
-        <h3>With the report in front of you</h3>
-        <ul>
-          <li><label><input type="checkbox" name="ir-1"> <span>Gather the full report and any separate ones, such as a sewer scope, a roof report or a pest report.</span></label></li>
-          <li><label><input type="checkbox" name="ir-2"> <span>List each system the report names with its age: roof, furnace, air conditioner, water heater, electrical panel.</span></label></li>
-          <li><label><input type="checkbox" name="ir-3"> <span>Mark every finding urgent, soon or someday.</span></label></li>
-          <li><label><input type="checkbox" name="ir-4"> <span>Pull out each finding where the inspector recommends a specialist, and note which trade.</span></label></li>
-          <li><label><input type="checkbox" name="ir-5"> <span>Compare the repairs the seller agreed to with the receipts you were given.</span></label></li>
-          <li><label><input type="checkbox" name="ir-6"> <span>Note where the report says the water, gas and main electrical shutoffs are.</span></label></li>
+        <h3 id="ir-with">With the report in front of you</h3>
+        <ul aria-labelledby="ir-with">
+          <li data-task="ir-1">Gather the full report and any separate ones, such as a sewer scope or a pest report.</li>
+          <li data-task="ir-2">List each system the report names with its age: roof, furnace, air conditioner, water heater, electrical panel.</li>
+          <li data-task="ir-3">Mark every finding urgent, soon or someday.</li>
+          <li data-task="ir-4">Pull out each finding where the inspector recommends a specialist, and note which trade.</li>
+          <li data-task="ir-5">Compare the repairs the seller agreed to with the receipts you were given.</li>
+          <li data-task="ir-6">Note where the report says the water, gas and main electrical shutoffs are.</li>
         </ul>
-        <h3>In the weeks after</h3>
-        <ul>
-          <li><label><input type="checkbox" name="ir-7"> <span>Book someone to look at each urgent finding.</span></label></li>
-          <li><label><input type="checkbox" name="ir-8"> <span>Get a quote for each item in the soon bucket.</span></label></li>
-          <li><label><input type="checkbox" name="ir-9"> <span>Give each soon item a month and a budget line.</span></label></li>
-          <li><label><input type="checkbox" name="ir-10"> <span>Keep the report with the closing papers, where you can find it again.</span></label></li>
-          <li><label><input type="checkbox" name="ir-11"> <span><a href="/support/inspection-import">Upload the report to Eave</a>, so the list keeps itself from here.</span></label></li>
+        <h3 id="ir-after">In the weeks after</h3>
+        <ul aria-labelledby="ir-after">
+          <li data-task="ir-7">Book someone to look at each urgent finding.</li>
+          <li data-task="ir-8">Get a quote for each item in the soon bucket.</li>
+          <li data-task="ir-9">Give each soon item a month and a budget line.</li>
+          <li data-task="ir-10">Keep the report with the closing papers, where you can find it again.</li>
+          <li data-task="ir-11">Upload the report to Eave, so the list keeps itself from here.</li>
         </ul>
+        <div class="ir-tools" data-checklist-tools hidden>
+          <p role="status" data-checklist-status></p>
+          <button type="button" class="btn btn-outline" data-checklist-reset>Clear my ticks</button>
+          <p class="ir-fine">Ticks are saved in this browser only. Nothing here is sent to Eave.</p>
+        </div>
       </div>
 
       <h2>Let Eave read the report</h2>
@@ -280,26 +297,11 @@
       </div>
 
       <div class="contact-strip" style="margin-top:40px;">
-        <p><strong>Upload your inspection report.</strong> Eave is free for one home. Start with the just-moved-in setup, add the report and review what Eave reads from it. Already have an account? Open Sources and choose <a href="/support/inspection-import">Inspection Report</a>.</p>
+        <p><strong>Upload your inspection report.</strong> Eave is free for one home. Sign-up opens the app at &ldquo;Just got the keys&rdquo;. Add the report there and review what Eave reads from it. Already have an account? Open Sources and choose <a href="/support/inspection-import">Inspection Report</a>.</p>
         <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fmoved-in" class="btn btn-jade">Upload the report →</a>
       </div>
     </div>
   </section>
-  <script>
-    (function () {
-      var box = document.querySelector('[data-checklist="inspection-report"]');
-      if (!box) return;
-      var key = 'eave.checklist.inspection-report', saved = {};
-      try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return; }
-      var inputs = box.querySelectorAll('input[type="checkbox"]');
-      for (var i = 0; i < inputs.length; i++) { if (saved[inputs[i].name]) inputs[i].checked = true; }
-      box.addEventListener('change', function (e) {
-        if (!e.target || e.target.type !== 'checkbox') return;
-        saved[e.target.name] = e.target.checked;
-        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (err) {}
-      });
-    })();
-  </script>
 
   <!-- ── MORE GUIDES ── -->
   <section class="support-section">
@@ -324,6 +326,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ── FOOTER ── -->
   <footer>

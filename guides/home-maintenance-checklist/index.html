@@ -33,15 +33,15 @@
   <meta property="og:site_name" content="Eave">
   <meta property="og:title" content="Home maintenance checklist by season — Eave">
   <meta property="og:description" content="Four short lists, one for each season. Tick tasks as you go and hide the ones for systems your home doesn't have.">
-  <meta property="og:image" content="https://eaveproperty.com/og/guides.jpg">
+  <meta property="og:image" content="https://eaveproperty.com/og/guides-home-maintenance-checklist.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Eave guides">
+  <meta property="og:image:alt" content="Home maintenance checklist by season — Eave">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Home maintenance checklist by season — Eave">
   <meta name="twitter:description" content="Four short lists, one for each season. Tick tasks as you go and hide the ones for systems your home doesn't have.">
-  <meta name="twitter:image" content="https://eaveproperty.com/og/guides.jpg">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/guides-home-maintenance-checklist.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,8 @@
     /* This page's own: the seasonal checklist. Without JavaScript it is four
        plain lists. assets/checklist.js adds the tick boxes and the filter. */
     .hm-crumb { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 0; padding: 0; list-style: none; }
-    .hm-crumb li + li::before { content: "/"; margin-right: 10px; color: var(--e-silk); }
+    .hm-crumb li { display: inline-flex; align-items: center; gap: 10px; }
+    .hm-crumb li:not(:last-child)::after { content: "/"; color: var(--e-silk); }
     .e-page .hm-crumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--e-silk); }
     .hm-crumb [aria-current] { display: inline-flex; align-items: center; min-height: 44px; color: var(--e-amber); }
     .hm-jump { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0; padding: 0; list-style: none; }
@@ -361,7 +362,7 @@
             <li data-task="fall-filter" data-sys="ac heat">Change the furnace or air handler filter.</li>
             <li data-task="fall-gutters" data-sys="gutters">Clean the gutters after the leaves have come down.</li>
             <li data-task="fall-faucets-off" data-sys="freeze">Disconnect the garden hoses, then shut off and drain the outdoor faucets.</li>
-            <li data-task="fall-sprinklers-blow" data-sys="sprinklers freeze">Have the sprinkler system blown out before the first freeze.</li>
+            <li data-task="fall-sprinklers-blow" data-sys-all="sprinklers freeze">Have the sprinkler system blown out before the first freeze.</li>
             <li data-task="fall-chimney" data-sys="fireplace">Have the chimney inspected and swept before the first fire.</li>
             <li data-task="fall-weatherstrip">Check the weatherstripping on exterior doors and replace what is worn.</li>
             <li data-task="fall-water-heater" data-sys="tank">Drain a few gallons from the water heater tank to clear sediment.</li>

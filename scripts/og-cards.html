@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>OG gen</title>
-<!-- ?only=home, ?only=launch or ?only=doors renders one set. Edit CARDS below, run scripts/og-save-server.py, open /scripts/og-cards.html on :3457, then `await saveAll()` in the console. -->
+<!-- ?only=home, ?only=launch, ?only=doors or ?only=guides renders one set. Edit CARDS below, run scripts/og-save-server.py, open /scripts/og-cards.html on :3457, then `await saveAll()` in the console. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Michroma&family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,6 +44,13 @@ const CARDS = [
   { night: true, name: 'for-landlords', eyebrow: 'Rentals · I own rentals', headline: 'Rental property maintenance for every home you rent out.' },
   { night: true, name: 'partners-real-estate-agents', eyebrow: 'Partners · For real estate agents', headline: 'A closing gift your client keeps using.' },
   { night: true, name: 'commercial', eyebrow: 'Buildings · Opening by invitation', headline: 'The building’s memory, for the people who run buildings.' },
+  // Guides (render with ?only=guides). The two search pages are on the door
+  // template, so they take the night card; the index and the inspection guide
+  // keep the photo card of the other guides.
+  { guide: true, name: 'guides', eyebrow: 'Guides', headline: 'Guides and checklists' },
+  { guide: true, name: 'guides-home-inspection-to-upkeep-plan', eyebrow: 'Guide · Owning', headline: 'What to do with your home inspection report.' },
+  { guide: true, night: true, name: 'guides-home-maintenance-checklist', eyebrow: 'Checklist · Owning', headline: 'Home maintenance checklist by season' },
+  { guide: true, night: true, name: 'guides-cant-i-just-use-chatgpt', eyebrow: 'Guide · Owning', headline: 'Can’t I just use ChatGPT for this?' },
 ];
 
 function wrap(ctx, text, maxW) {
@@ -153,7 +160,7 @@ async function main() {
   const bg = new Image();
   await new Promise((res, rej) => { bg.onload = res; bg.onerror = () => rej(new Error('bg load failed')); bg.src = '/images/opt/hero-bg-blur-1200.webp'; });
   const out = [];
-  for (const card of (((o) => o==="doors" ? CARDS.filter(c => c.night) : o==="home" ? CARDS.filter(c => c.name === "home") : o==="launch" ? CARDS.filter(c => c.launch) : CARDS)(new URLSearchParams(location.search).get("only")))) {
+  for (const card of (((o) => o==="guides" ? CARDS.filter(c => c.guide) : o==="doors" ? CARDS.filter(c => c.night && !c.guide) : o==="home" ? CARDS.filter(c => c.name === "home") : o==="launch" ? CARDS.filter(c => c.launch) : CARDS)(new URLSearchParams(location.search).get("only")))) {
     const c = document.createElement('canvas'); c.width = W; c.height = H; c.dataset.name = card.name;
     document.getElementById('cards').appendChild(c);
     if (card.night) drawNight(c.getContext('2d'), card); else draw(c.getContext('2d'), bg, card);

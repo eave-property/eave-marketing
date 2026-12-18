@@ -10,11 +10,16 @@
        </div>
        <div data-season="spring"><h3>…</h3><ul>
          <li data-task="spring-gutters" data-sys="gutters">…</li>
+         <li data-task="fall-blow-out" data-sys-all="sprinklers freeze">…</li>
        </ul></div>
      </section>
 
-   A task with data-sys shows while any of its systems is ticked. State lives in
-   localStorage only: nothing is sent anywhere. */
+   A task with data-sys shows while any of its systems is ticked (the filter
+   change belongs to a furnace or to central air). A task with data-sys-all
+   needs every one of them (a sprinkler blow-out needs sprinklers and a freeze)
+   and drops off when any is unticked. The "My home has" inputs and the season
+   badge are optional. State lives in localStorage only: nothing is sent
+   anywhere. */
 (function () {
   'use strict';
 
@@ -73,10 +78,17 @@
     });
     root.classList.add('hm-ticks');
 
+    function list(li, name) {
+      return (li.getAttribute(name) || '').split(/\s+/).filter(Boolean);
+    }
+
+    function isOn(sys) { return state.off.indexOf(sys) === -1; }
+
     function applyFilter() {
       tasks.forEach(function (li) {
-        var sys = (li.getAttribute('data-sys') || '').split(/\s+/).filter(Boolean);
-        var shown = !sys.length || sys.some(function (s) { return state.off.indexOf(s) === -1; });
+        var any = list(li, 'data-sys');
+        var all = list(li, 'data-sys-all');
+        var shown = (!any.length || any.some(isOn)) && all.every(isOn);
         li.hidden = !shown;
       });
     }
@@ -114,6 +126,12 @@
         });
         save(key, state);
         count();
+        // The button has just disabled itself. Put focus on the count so a
+        // keyboard user is not left on a dead control.
+        if (status) {
+          status.setAttribute('tabindex', '-1');
+          status.focus();
+        }
       });
     }
 
@@ -124,6 +142,7 @@
       var tag = document.createElement('span');
       tag.className = 'hm-now';
       tag.textContent = 'This season';
+      heading.appendChild(document.createTextNode(' '));
       heading.appendChild(tag);
     }
 
