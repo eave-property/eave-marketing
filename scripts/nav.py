@@ -29,9 +29,16 @@ SKIP = ('.claude/', 'docs/', 'scripts/', 'social-assets/', 'node_modules/', 'og/
 MARKED = re.compile(r'[ \t]*' + re.escape(START) + r'.*?' + re.escape(END), re.S)
 
 
+# Not served, but it shows the nav in the new look, so it stays in step too.
+EXTRA = ('docs/design/components.html',)
+
+
 def pages():
     for f in sorted(glob.glob('**/*.html', recursive=True)):
         if not f.startswith(SKIP):
+            yield f
+    for f in EXTRA:
+        if os.path.isfile(f):
             yield f
 
 
