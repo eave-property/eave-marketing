@@ -23,6 +23,7 @@
   <title>New homeowner checklist and maintenance plan — Eave</title>
   <meta name="description" content="A first-year checklist for new homeowners, and the app that keeps it. Drop in the closing folder and Eave works out what you have and what's due.">
   <link rel="canonical" href="https://eaveproperty.com/for/new-homeowners">
+  <meta name="theme-color" content="#0E1C2B">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -35,7 +36,7 @@
   <meta property="og:image" content="https://eaveproperty.com/og/for-new-homeowners.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Eave for new homeowners">
+  <meta property="og:image:alt" content="Eave for new homeowners. Drop in the closing folder. Eave works out what you have and what’s due.">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="New homeowner checklist and maintenance plan — Eave">
@@ -191,7 +192,7 @@
   <script src="/assets/nav.js" defer></script>
   <!-- nav:end -->
 
-  <main class="e-door" id="content" tabindex="-1">
+  <main id="content" class="e-door" data-door="/welcome/moved-in" tabindex="-1">
 
     <!-- Hook: the owner's word, then the category sentence -->
     <section class="e-door__hook e-door__hook--split" aria-labelledby="hook-title">
@@ -215,31 +216,31 @@
     <!-- Screen: one real screen of what they will use -->
     <section class="e-door__screen" aria-label="The setup screen">
       <figure>
-        <img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" decoding="async" alt="Eave setup for someone who just moved in: upload the inspection report, then manuals, warranties and insurance">
+        <picture><source media="(max-width: 600px)" srcset="/images/opt/crop-setup-closing-folder.webp" width="688" height="295"><img src="/images/opt/setup-closing-folder.webp" width="1000" height="851" decoding="async" alt="Eave setup for someone who just moved in: upload the inspection report, then manuals, warranties and insurance"></picture>
         <figcaption>Setup when you have just moved in. Add the inspection report and the manuals, and Eave files what it reads.</figcaption>
       </figure>
     </section>
 
     <!-- Proof: three points, one sourced figure each -->
     <section class="e-door__proof" aria-labelledby="proof-title">
-      <h2 class="e-title" id="proof-title">What new homeowners say</h2>
+      <h2 class="e-title" id="proof-title">What surveys of homeowners say</h2>
       <ul class="e-door__points">
         <li class="e-door__point">
           <p class="e-door__figure">79%</p>
-          <h3>Would be better prepared with a manual</h3>
+          <h3>New homeowners would be better prepared with a manual</h3>
           <p>79% of new homeowners say they&rsquo;d be better prepared with a personalized owner&rsquo;s manual for their home. Eave builds that record from the closing folder.</p>
           <a class="e-door__source" href="https://www.thumbtack.com/guide/content/survey-home-maintenance-stress-454171293741948943" rel="noopener">Thumbtack, survey of new homeowners (2022)</a>
         </li>
         <li class="e-door__point">
           <p class="e-door__figure">92%</p>
-          <h3>Had repairs waiting on the list</h3>
-          <p>92% of homeowners surveyed had outstanding repairs on their to-do list. In Eave each one becomes a project with a room and a rough cost.</p>
+          <h3>Homeowners in general had repairs waiting</h3>
+          <p>92% of homeowners surveyed had outstanding repairs on their to-do list. The survey is of homeowners in general. In Eave each repair becomes a project with a room and a rough cost.</p>
           <a class="e-door__source" href="https://www.consumeraffairs.com/homeowners/holding-off-on-home-repairs.html" rel="noopener">ConsumerAffairs, survey of 1,078 homeowners</a>
         </li>
         <li class="e-door__point">
           <p class="e-door__figure">$5,650</p>
-          <h3>Expected cost of what&rsquo;s been put off</h3>
-          <p>$5,650 is what homeowners expect the repairs and maintenance they&rsquo;re putting off to cost, on average. This week shows the top three things to do, with a reason for each.</p>
+          <h3>What homeowners expect the backlog to cost</h3>
+          <p>$5,650 is what homeowners in general expect the repairs and maintenance they&rsquo;re putting off to cost, on average. It is a survey figure for the whole backlog. Eave&rsquo;s This week shows the top three things to do, with a reason for each.</p>
           <a class="e-door__source" href="https://financebuzz.com/homeowner-maintenance-repairs-survey" rel="noopener">FinanceBuzz, survey of 1,000 homeowners (2024)</a>
         </li>
       </ul>

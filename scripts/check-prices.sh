@@ -34,6 +34,14 @@ PATTERNS=(
   '14 days ahead'
   '\$499'
   'Audit + Guardian'
+  # Commercial shows no price anywhere: "By invitation" and the interest form.
+  '/location/mo'
+  '/door/mo'
+  '\$79<span'
+  '\$79/mo'
+  '\$79 floor'
+  '\$149'
+  'up to 100% off'
 )
 # NOTE: $2.99/mo and $24/yr are CURRENT Intelligence prices (Garrett 2026-07-12)
 # and stay on the site — only the "from $2.99" hero framing and the sold

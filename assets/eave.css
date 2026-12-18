@@ -1029,7 +1029,14 @@
   justify-items: center;
   background: var(--e-navy);
 }
-.e-door__screen figure { width: min(100%, 1040px); margin: 0; }
+/* The captures are 1000 px wide with no 2x source yet, so the figure never
+   grows past the image's own width (a page with a narrower capture sets
+   its own lower cap). On phones each door swaps in a phone capture or a
+   crop of the one card its caption is about, through <picture>. */
+.e-door__screen figure { width: min(100%, 1000px); margin: 0; }
+.e-door__screen picture { display: block; }
+/* A crop of one part of a capture: narrower than a whole screen. */
+.e-door__screen--crop figure { width: min(100%, 686px); }
 .e-door__screen img {
   display: block;
   width: 100%;
@@ -1148,16 +1155,16 @@
 }
 .e-checklist__group h3 { font-size: 1.1875rem; line-height: 1.25; }
 .e-checklist__group ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.e-checklist__group li { position: relative; padding-left: 30px; color: var(--e-ink); }
+/* A plain marker. These are not tick boxes, so they must not look like one. */
+.e-checklist__group li { position: relative; padding-left: 22px; color: var(--e-ink); }
 .e-checklist__group li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.2em;
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--e-blue);
-  border-radius: 4px;
+  left: 2px;
+  top: 0.62em;
+  width: 10px;
+  height: 2px;
+  background: var(--e-blue);
 }
 .e-door__price {
   display: grid;
@@ -1286,6 +1293,7 @@
 .e-foot__legal a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   text-decoration: none;
 }
