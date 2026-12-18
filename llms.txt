@@ -1,14 +1,25 @@
-# Eave — Home upkeep without the overwhelm
+# Eave Property
 
-> Eave (eaveproperty.com) is a personal home management app. It is the home's
-> memory: owners set up from the paperwork they already have, capture anything
-> by text, voice, or photo, and Eave keeps the record, schedules the upkeep,
-> and says what needs doing this week and why.
+> Eave keeps the maintenance plan and the records for the property you own,
+> whether that's your home, a rental or a building, starting before you buy it.
 
-## What Eave does (as of December 2026)
+Eave (eaveproperty.com) works for three kinds of property:
+
+- A home: Residential Upkeep, free for one home, for the owner who lives there.
+- A rental: the same record for a landlord, with tenant and home manager access.
+- A building: Commercial Upkeep for a business, an HOA, a church or a small
+  multifamily building, by invitation.
+
+Owners set up from the paperwork they already have and capture anything by
+text, voice, or photo. Eave keeps the record, schedules the upkeep, and says
+what needs doing this week and why. Buyers, sellers and their agents use the
+same record through a sale.
+
+## What Eave does
 
 - Intelligent Home Setup: drop in the closing folder, utility bills, manuals,
-  or an inspection report; Eave reads them and files what it finds. Confident
+  or an inspection report; Eave reads them and files what it finds (a Free
+  account has 3 photo or document reads in total, setup included). Confident
   finds are filed with an undo on each; uncertain ones wait for review.
   Eight resumable steps, reachable later from Property settings. New tasks
   don't show as overdue for their first 90 days.
@@ -68,12 +79,12 @@
   https://app.eaveproperty.com — capture by typing, projects, tasks, spaces,
   structure, systems and appliances, budget tracking, contractors,
   documents (1 GB), Upkeep Score, household sharing (every role, including tenant and home manager),
-  Talk and Snap in the add forms, and an export of the home's records as one
+  3 photo or document reads in total (setup included), and an export of the home's records as one
   JSON file (photos and document files not included).
 - Eave Intelligence: $2.99/month ($24/year) — Quick Capture voice and
   photo reading, AI project queue, 12-month upkeep plan, guided project plans,
   Equipment Watch and manufacturer lookups, materials estimates and vendor
-  research, reading any document, 10 GB document storage.
+  research, reading every photo and document, 10 GB document storage.
 - Eave Guardian: coming soon (planned at $24.99/month or $199/year; not yet
   for sale) — active protection with an evidence vault, one-tap insurance and
   warranty claim packets, a 10-year capex forecast, and an annual virtual

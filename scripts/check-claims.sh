@@ -94,11 +94,22 @@ PATTERNS=(
   'Nothing saves'
   'before it breaks'
   'Home upkeep without the overwhelm'
+  'Home Upkeep Without the Overwhelm'
+  'UPKEEP WITHOUT THE OVERWHELM'
   'your home’s memory, and the thinking'
   'your home&rsquo;s memory, and the thinking'
   "your home's memory, and the thinking"
   'app.eavehome.app/login'
   'reading is free on every plan'
+  # Wave 0 (PR A): Free is 3 photo or document reads in total (eave lib/read-gate.ts FREE_READS = 3).
+  'add forms work on'
+  'add forms work too'
+  'scans, work on every plan'
+  'scans, work too'
+  'scans work on every plan'
+  'document reading work on every plan'
+  'reads the photo on every plan'
+  'app-demo.mp4'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
