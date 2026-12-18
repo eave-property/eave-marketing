@@ -109,6 +109,24 @@ PATTERNS=(
   'scans work on every plan'
   'document reading work on every plan'
   'reads the photo on every plan'
+  # PR A review: wider wordings of the same retired free-reading and free-Talk claims.
+  'Talk and Snap in the add forms'
+  'tools works on every plan'
+  'inspection report is free'
+  'is available on the free plan'
+  'all work on the free plan'
+  'Every source works on the Free plan'
+  'This works on every plan, Free included'
+  'so do Talk and typing'
+  'photo reading need'
+  'reading a bill work on every plan'
+  'On the free plan the photo is saved'
+  'voice and photo reading'
+  'reading any document'
+  'reviewed by the owner before'
+  'Nothing is saved until you say so. Read the draft'
+  # "portfolio" as a common noun in owner copy (the product name "Eave Portfolio" and the waitlist stay).
+  '[a-z] portfolio[ s.,]'
   'app-demo.mp4'
 )
 fail=0

@@ -58,16 +58,17 @@ same record through a sale.
 - Phone app "Eave Property" (iPhone and Android phones, US; same account as
   the web): Quick Capture voice with the phone's own speech recognition
   (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
-  on iPhone on every plan (typing is free, speaking and photo reading need
-  Intelligence); scans of a data plate, maintenance sticker, receipt, business
+  on iPhone on every plan (typing is free, speaking needs Intelligence, photos use a
+  Free account's 3 reads); scans of a data plate, maintenance sticker, receipt, business
   card, document or room; push reminders (a week before a task is due, two
   weeks before a warranty ends or a task needs a part that's out); Google
   Calendar connect; Sign in with Apple on iPhone; Intelligence and the
   $3.99/month search bought in the app through Apple or Google. On an iPad or a computer, use app.eaveproperty.com.
 - Connected sources: receipt photos, Amazon order-history file, Google
   Calendar and .ics, SmartThings device import, pro profiles from Thumbtack,
-  Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Everything
-  found is reviewed by the owner before it saves.
+  Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Most
+  sources wait for the owner's review; an Amazon order file and a room scan
+  save directly and can be edited or removed.
 - Partners: real-estate agents keep a client book, fund a client's
   Intelligence seat ($2.99/seat/month), and stay named in the client's app.
   When funding ends the client keeps Intelligence for 30 days, then chooses.
@@ -103,8 +104,9 @@ same record through a sale.
   "Eave Property" for iPhone on the US App Store and for Android phones on
   Google Play in the US: https://eaveproperty.com/get. One account across web
   and phone.
-- Data policy: connected-source imports are reviewed by the owner before
-  anything saves. Documents and photos are private. Export of the home's records
+- Data policy: most connected-source imports wait for the owner's review; an
+  Amazon order file and a room scan save directly and can be edited or
+  removed. Documents and photos are private. Export of the home's records
   (one JSON file) on every plan.
 - Company: Eave Property LLC. Support: support@eaveproperty.com.
 
