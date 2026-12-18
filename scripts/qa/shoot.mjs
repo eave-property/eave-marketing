@@ -75,6 +75,13 @@ try {
         });
       }
       const height = await page.evaluate(() => document.documentElement.scrollHeight).catch(() => null);
+      // Chrome repeats the image past 16384 device pixels, so a tall phone page
+      // is captured at 1x instead of 2x.
+      if (mobile && height && height * 2 > 16384) {
+        await page.setViewport({ width: opt.width, height: opt.height,
+          deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+        await new Promise((r) => setTimeout(r, 300));
+      }
       await page.screenshot({ path: join(out, name), fullPage: true });
       console.log(`${p} -> ${join(out, name)}${height ? ` (${height}px tall, ${(height / opt.height).toFixed(1)} screens)` : ''}`);
     } catch (err) {

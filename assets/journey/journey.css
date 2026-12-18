@@ -1,0 +1,578 @@
+/* Journey homepage (Dec 2026). Loads after assets/eave.css.
+
+   Three layouts, one markup:
+   1. Flow (the default): nine stacked scenes, each a still with its caption,
+      screens and price. This is what a visitor gets with no script, with
+      reduced motion, on a phone and on a short or narrow window.
+   2. Flow with the script: the same layout, plus a gentle push-in on each
+      still, the chapter rail or pill in sync, and screens pulling into focus.
+   3. Pinned (html.j-on, set by journey.js on wide, tall screens with motion
+      allowed): each chapter holds the screen while its timeline scrubs.
+
+   Scroll map: the --j-len values below are the pinned scroll length of each
+   chapter in screen-heights. Their sum plus one is the length of the tour. */
+
+#ch-1 { --j-len: 3; }
+#ch-2 { --j-len: 3; }
+#ch-3 { --j-len: 1.8; }
+#ch-4 { --j-len: 2.2; }
+#ch-5 { --j-len: 1.5; }
+#ch-6 { --j-len: 1.5; }
+#ch-7 { --j-len: 2.8; }
+#ch-8 { --j-len: 2; }
+#ch-9 { --j-len: 1.2; }
+
+/* ── Page ── */
+.j-page {
+  --j-pad: 64px;
+  --j-rail-w: 250px;
+  --j-warm: radial-gradient(circle at 50% 55%, #FFF3D6 0%, #FFE2A8 45%, #F2B45A 100%);
+}
+.j-main { position: relative; display: block; }
+.j-main:focus { outline: none; }
+.j-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Opening ── */
+.j-open {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding: clamp(40px, 7vw, 88px) var(--e-gutter) clamp(20px, 4vw, 40px);
+}
+.j-open .e-display { max-width: 18ch; }
+.j-open .e-lede { max-width: 60ch; }
+.j-open__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.j-open__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.j-cue { display: none; }
+
+/* ── Chapter rail and pill ── */
+.j-rail[hidden] { display: none; }
+/* Without the script the rail's buttons do nothing, so the pill (a native
+   details element with plain links) is the chapter menu on every screen. */
+html:not(.j-js) .j-pill { display: block; }
+.j-pill__now { pointer-events: none; }
+
+/* ── Chapter, flow layout ── */
+.j-chapter {
+  position: relative;
+  padding: clamp(24px, 5vw, 56px) var(--e-gutter) 0;
+  scroll-margin-top: var(--e-nav-h);
+}
+.j-chapter h2:focus { outline: none; }
+.j-chapter h2:focus-visible { outline: 2px solid var(--e-blue); outline-offset: 4px; }
+.j-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--e-deep);
+  box-shadow: inset 0 0 0 1px var(--e-ring);
+}
+@supports not (aspect-ratio: 1 / 1) {
+  .j-stage { height: 0; padding-top: 56.25%; }
+}
+.j-plate {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  container-type: size;
+}
+.j-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+}
+.j-layer--key { display: block; }
+.j-layer > .e-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Foreground cutouts are transparent: no slot backdrop, no code label. */
+.j-layer[data-depth="2"] > .e-slot { background: none; }
+.j-layer[data-depth="2"] > .e-slot::before { content: none; }
+.j-door { display: none; }
+
+/* The yard sign in chapter 7. The wording is set here, so the plate stays blank. */
+.j-sign {
+  position: absolute;
+  left: 61%;
+  bottom: 6%;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 0.5cqw;
+  padding-bottom: 5cqw;
+  font-family: var(--e-font);
+  font-size: 11px;
+  font-size: clamp(9px, 1.25cqw, 22px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.j-sign::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: 0.5em;
+  margin-left: -0.25em;
+  background: #F4EFE6;
+}
+.j-sign__board,
+.j-sign__rider {
+  padding: 0.7em 1em;
+  border-radius: 0.2em;
+  white-space: nowrap;
+  box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.25);
+}
+.j-sign__board { background: var(--e-navy); color: #FFFFFF; }
+.j-sign__rider { background: #F4EFE6; color: var(--e-navy); font-size: 0.8em; }
+
+/* Caption, record, screens and price under the still. */
+.j-hud {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: start;
+  margin-top: -44px;
+  padding: 0 24px;
+}
+.j-hud > .e-caption { grid-column: 1; }
+.j-hud > .j-record { grid-column: 1; }
+.j-hud > .j-side { grid-column: 2; grid-row: 1 / span 2; padding-top: 64px; }
+.j-page .e-caption { background: rgba(7, 17, 28, 0.94); }
+.j-side { display: grid; gap: 20px; justify-items: start; }
+.j-screens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+/* A screen, drawn as a stand-in until the real captures land. */
+.j-focus {
+  flex: 1 1 220px;
+  max-width: 320px;
+  margin: 0;
+}
+.j-focus__lens { position: relative; }
+.j-screen {
+  padding: 8px;
+  border-radius: 14px;
+  background: #0B0F14;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  color: var(--e-navy);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.j-screen__paper { padding: 12px 14px; border-radius: 8px; background: #F3EEE6; }
+.j-page .j-screen p { margin: 0; color: var(--e-navy); }
+.j-page .j-screen .j-screen__title { font-size: 0.9375rem; font-weight: 800; }
+.j-page .j-screen .j-screen__sub { padding-top: 2px; color: #4A5761; }
+.j-screen__rows {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
+}
+.j-screen__rows li {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+.j-screen__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+.j-screen__table th,
+.j-screen__table td {
+  padding: 6px 4px;
+  border-top: 1px solid rgba(31, 58, 82, 0.16);
+  text-align: left;
+  font-weight: 500;
+}
+.j-screen__table thead th { border-top: 0; padding-top: 10px; font-weight: 800; }
+.j-screen__table tbody th { font-weight: 800; }
+.j-focus figcaption {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(7, 17, 28, 0.9);
+  color: var(--e-mist);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+/* The blurred copy journey.js makes of each screen. Only its opacity moves. */
+.j-focus__soft {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  filter: blur(5px);
+  pointer-events: none;
+}
+.j-focus.is-soft .j-focus__soft { opacity: 1; }
+
+/* Price callout, a little tighter than the door-page size. */
+.j-page .e-price {
+  width: min(100%, 360px);
+  gap: 10px;
+  padding: 18px;
+  border-radius: 20px;
+}
+.j-page .e-price__readout {
+  padding: 12px 16px;
+  font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+}
+.j-page .j-price--text .e-price__readout { font-size: 1.1875rem; }
+.j-page .e-price__link { margin: -6px 0; }
+.j-page .j-record { width: min(100%, 300px); padding: 16px 20px 8px; }
+.j-page .j-record .e-nameplate__entry { padding: 7px 0; font-size: 0.9375rem; }
+
+/* ── Chapter 9: the six-moment chooser ── */
+.j-chooser { display: grid; gap: 16px; width: 100%; }
+.j-chooser__title {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.2;
+}
+.j-chooser__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.j-moment,
+.j-page a.j-moment {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  height: 100%;
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(7, 17, 28, 0.94);
+  box-shadow: inset 0 0 0 1px var(--e-ring);
+  color: var(--e-mist);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.j-moment b { color: var(--e-ink); font-size: 1rem; font-weight: 800; font-stretch: 112%; }
+.j-moment:hover,
+.j-page a.j-moment:hover { background: #14304A; color: #FFFFFF; }
+.j-chooser__quiet { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.j-chooser__quiet a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.j-chooser__start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.j-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.j-badges a { display: inline-flex; align-items: center; min-height: 44px; }
+.j-page .store-badge-img { width: auto; height: 40px; }
+.j-page .store-badge-img[src$="google-play-badge.png"] { height: 60px; margin: -10px 0; }
+.j-page .j-fine { max-width: 60ch; font-size: 0.8125rem; line-height: 1.5; color: var(--e-silk); }
+
+/* ── FAQ ── */
+.j-faq {
+  max-width: calc(820px + 2 * var(--e-gutter));
+  padding: clamp(48px, 7vw, 88px) var(--e-gutter) clamp(40px, 6vw, 72px);
+}
+
+/* ── Footer ── */
+.j-foot {
+  padding: 40px var(--e-gutter) 96px;
+  border-top: 1px solid var(--e-hairline);
+  background: var(--e-deep);
+  font-size: 0.9375rem;
+}
+.j-foot__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.j-foot__tag { margin-top: 6px; color: var(--e-silk); }
+.j-foot__links { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; }
+.j-foot__links a,
+.j-foot__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.j-foot__links a:hover,
+.j-foot__legal a:hover { text-decoration: underline; }
+.j-foot__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--e-hairline);
+  color: var(--e-silk);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.j-foot__copy { max-width: 70ch; }
+.j-foot__legal { display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+/* ── Narrow screens ── */
+@media (max-width: 900px) {
+  .j-hud { grid-template-columns: minmax(0, 1fr); margin-top: -32px; padding: 0 12px; }
+  .j-hud > .j-side { grid-column: 1; grid-row: auto; padding-top: 0; }
+  .j-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  /* Phones: one still, one screen, shorter chapters. */
+  .j-open { gap: 14px; padding-top: 32px; }
+  .j-chapter { padding: 20px 16px 0; }
+  .j-hud { gap: 14px; }
+  .j-page .e-caption { padding: 18px 18px 12px; }
+  .j-focus:not([data-focus-order="1"]) { display: none; }
+  .j-focus { flex-basis: 100%; max-width: none; }
+  .j-screens { gap: 12px; }
+  .j-page .j-record { display: none; }
+  .j-page .e-price { width: 100%; padding: 14px; }
+  .j-page .e-price__readout { padding: 10px 14px; font-size: 1.375rem; }
+  .j-chooser__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .j-moment span { display: none; }
+  .j-moment,
+  .j-page a.j-moment { min-height: 56px; align-content: center; }
+  .j-faq { padding-top: 40px; padding-bottom: 32px; }
+  .j-foot { padding-top: 28px; }
+  .j-foot__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px 16px; }
+  .j-foot__grid > :first-child,
+  .j-foot__grid > :last-child { grid-column: 1 / -1; }
+  .j-foot__grid > :last-child { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .j-foot__links { grid-template-columns: minmax(0, 1fr); }
+  .j-foot__links a { overflow-wrap: anywhere; }
+}
+
+/* ── Pinned layout (html.j-on) ──
+   Each chapter's track is its scroll length plus one screen, and the next
+   chapter starts one screen early, so a frame takes over the instant the one
+   before lets go. A frame stays clear until its chapter starts (.is-in). */
+.j-on .j-main { margin-top: calc(-1 * var(--e-nav-h) - 1px); }
+.j-on .j-open {
+  position: absolute;
+  top: calc(var(--e-nav-h) + 1px);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  padding: 56px var(--j-rail-w) 96px var(--j-pad);
+  background: radial-gradient(ellipse at 22% 42%, rgba(7, 17, 28, 0.78) 0%, rgba(7, 17, 28, 0) 68%);
+  pointer-events: none;
+}
+.j-on .j-open > * { pointer-events: auto; }
+.j-on .j-open .e-display { text-shadow: 0 2px 24px rgba(7, 17, 28, 0.6); }
+.j-on .j-open .e-lede { max-width: 52ch; text-shadow: 0 1px 12px rgba(7, 17, 28, 0.8); }
+.j-on .j-cue {
+  display: block;
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--e-silk);
+}
+.j-on .j-cue::after { content: " \2193"; }
+
+.j-on .j-chapter { padding: 0; margin-top: -100vh; }
+.j-on #ch-1 { margin-top: 0; }
+.j-on .j-track { height: calc((var(--j-len, 2) + 1) * 100vh); }
+.j-on .j-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--e-deep);
+}
+.j-on .j-chapter.is-in .j-pin,
+.j-on #ch-1 .j-pin { opacity: 1; pointer-events: auto; }
+
+.j-on .j-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: auto;
+  padding: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* A 16:9 box that covers the screen, so plate coordinates hold at any size. */
+.j-on .j-plate {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  transform: translate(-50%, -50%);
+}
+.j-on .j-layer { display: block; opacity: 0; will-change: transform, opacity; }
+.j-on .j-layer[data-shot="1"] { opacity: 1; }
+.j-on .j-layer[data-move="approach"] { transform-origin: 50% 74.2%; }
+.j-on .j-layer[data-move="rush"] { transform-origin: 50% 78%; }
+.j-on .j-layer[data-move="door"] { transform-origin: 50% 52.8%; }
+.j-on .j-layer[data-move="pan"] { right: auto; width: 131.25%; }
+/* Chapter 5: the big office opens out of the garden office's back wall. */
+.j-on .j-layer[data-move="wipe"] {
+  clip-path: inset(
+    calc((1 - var(--j-wipe, 1)) * 18.9%) calc((1 - var(--j-wipe, 1)) * 26.25%)
+    calc((1 - var(--j-wipe, 1)) * 25.6%) calc((1 - var(--j-wipe, 1)) * 26.25%));
+}
+/* Chapter 1: the door leaf, a crop of plate A2 laid over A3's doorway. */
+.j-on .j-door {
+  position: absolute;
+  top: 16.667%;
+  left: 36.875%;
+  display: block;
+  width: 26.25%;
+  height: 72.222%;
+  perspective: 1400px;
+}
+.j-on .j-door__leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 50%;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+.j-on .j-door__leaf img {
+  position: absolute;
+  top: -23.077%;
+  left: -140.476%;
+  width: 380.952%;
+  max-width: none;
+  height: 138.462%;
+}
+.j-veil {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--e-deep);
+}
+#ch-1 .j-veil--out,
+#ch-2 .j-veil--in { background: var(--j-warm); }
+
+.j-on .j-hud {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 20px 40px;
+  margin: 0;
+  padding: calc(var(--e-nav-h) + 28px) var(--j-rail-w) 44px var(--j-pad);
+  pointer-events: none;
+}
+.j-on .j-chapter.is-hud .j-hud > * { pointer-events: auto; }
+.j-on .j-hud > .e-caption { grid-row: 2; align-self: end; }
+.j-on .j-hud > .j-record { grid-row: 1; align-self: start; }
+.j-on .j-hud > .j-side {
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-items: end;
+  padding-top: 0;
+}
+/* One screen at a time: the deck stacks them in one cell. */
+.j-on .j-screens { display: grid; justify-items: end; width: auto; }
+.j-on .j-focus { grid-area: 1 / 1; width: min(100%, 320px); opacity: 0; }
+.j-on .j-focus__soft { opacity: 1; }
+.j-on .j-chooser {
+  max-width: 600px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(7, 17, 28, 0.82);
+  box-shadow: inset 0 0 0 1px var(--e-ring);
+}
+.j-on .j-moment,
+.j-on .j-page a.j-moment { background: rgba(20, 48, 74, 0.9); }
+/* Chapter 9 has a short caption and no record, so the chooser gets the room. */
+.j-on #ch-9 .j-hud { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+.j-on #ch-9 .j-side { width: 100%; }
+.j-on #ch-9 .j-chooser { justify-self: end; }
+@media (max-width: 1320px), (max-height: 820px) {
+  .j-on .j-chooser__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .j-on .j-moment span { display: none; }
+  .j-on .j-moment,
+  .j-on .j-page a.j-moment { min-height: 52px; align-content: center; }
+  .j-on .j-chooser { gap: 10px; padding: 16px; }
+}
+@media (max-height: 740px) {
+  .j-on .j-page .j-fine { display: none; }
+}
+
+/* ── Small state changes ── */
+@media (prefers-reduced-motion: no-preference) {
+  .j-moment { transition: background-color 0.16s ease, color 0.16s ease; }
+  .j-focus__soft { transition: opacity 0.5s var(--e-ease); }
+  .j-on .j-focus__soft { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j-focus.is-soft .j-focus__soft { opacity: 0; }
+}
