@@ -5,6 +5,8 @@
 # or index.html files. Exits 1 listing "path: reason".
 # Rules: title <= 60 characters, description 110-160 characters, exactly one
 # <h1>, a rel="canonical" link and an og:image.
+# Title suffix, one rule: every inner page title ends in " — Eave"; the
+# homepage and /about carry "Eave Property" instead.
 set -u
 cd "$(dirname "$0")/.."
 python3 - "$@" <<'PY'
@@ -55,6 +57,11 @@ for f in files:
             reasons.append(f'title is {len(t)} characters (max 60)')
         if not t:
             reasons.append('empty <title>')
+        elif path in ('/', '/about'):
+            if 'Eave Property' not in t:
+                reasons.append('title needs "Eave Property"')
+        elif not t.endswith(' — Eave'):
+            reasons.append('title does not end in " — Eave"')
     desc = None
     for tag in re.findall(r'<meta\b[^>]*>', s, re.I):
         if (attr(tag, 'name') or '').lower() == 'description':
