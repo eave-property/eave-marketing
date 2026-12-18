@@ -1268,19 +1268,26 @@
 <a class="skip-link" href="#content">Skip to content</a>
 
   <!-- ═══ NAV ═══ -->
-  <nav>
+  <!-- nav:start -->
+  <nav class="e-nav" aria-label="Main">
     <div class="nav-inner">
       <a href="/" class="wordmark">eave</a>
       <ul class="nav-links">
         <li class="nav-dropdown">
           <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Products <span class="nav-caret">&#9662;</span></button>
-          <ul class="nav-dropdown-menu nav-worlds">
-            <li class="nav-group">Property upkeep</li>
-            <li class="nav-item"><a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a></li>
-            <li class="nav-item"><a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a></li>
-            <li class="nav-group">Property transactions</li>
+          <ul class="nav-dropdown-menu nav-worlds nav-moments">
+            <li class="nav-group">Buying</li>
             <li class="nav-item"><a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a></li>
+            <li class="nav-group">Owning</li>
+            <li class="nav-item"><a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a></li>
+            <li class="nav-item"><a href="/for/new-homeowners">New homeowners<span class="nav-app"> &middot; just got the keys</span></a></li>
+            <li class="nav-group">Selling</li>
             <li class="nav-item"><a href="/sellers">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a></li>
+            <li class="nav-group">Rentals</li>
+            <li class="nav-item"><a href="/for/landlords">Landlords<span class="nav-app"> &middot; the rentals you own</span></a></li>
+            <li class="nav-group">Buildings</li>
+            <li class="nav-item"><a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a></li>
+            <li class="nav-group">Partners</li>
             <li class="nav-item"><a href="/partners">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a></li>
             <li class="nav-group">Add-ons</li>
             <li class="nav-addon"><a href="/features/guardian">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a></li>
@@ -1309,6 +1316,7 @@
           <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources <span class="nav-caret">&#9662;</span></button>
           <ul class="nav-dropdown-menu">
             <li><a href="/guides">Guides</a></li>
+            <li><a href="/guides#checklists">Checklists</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
             <li><a href="/get">Get the app</a></li>
@@ -1319,7 +1327,7 @@
       </ul>
       <div class="nav-right">
         <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;">Start free →</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;"><span class="nav-cta-label">Start free →</span></a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -1327,13 +1335,19 @@
     </div>
   </nav>
 
-  <div class="mobile-menu" id="mobile-menu">
-    <div class="mobile-menu-label">Property upkeep</div>
-    <a href="/residential" onclick="closeMobile()">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
-    <a href="/commercial" onclick="closeMobile()">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
-    <div class="mobile-menu-label">Property transactions</div>
+  <div class="mobile-menu e-nav__menu" id="mobile-menu">
+    <div class="mobile-menu-label">Buying</div>
     <a href="/buyers" onclick="closeMobile()">Buyers<span class="nav-app"> &middot; before you own it</span></a>
+    <div class="mobile-menu-label">Owning</div>
+    <a href="/residential" onclick="closeMobile()">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
+    <a href="/for/new-homeowners" onclick="closeMobile()">New homeowners<span class="nav-app"> &middot; just got the keys</span></a>
+    <div class="mobile-menu-label">Selling</div>
     <a href="/sellers" onclick="closeMobile()">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a>
+    <div class="mobile-menu-label">Rentals</div>
+    <a href="/for/landlords" onclick="closeMobile()">Landlords<span class="nav-app"> &middot; the rentals you own</span></a>
+    <div class="mobile-menu-label">Buildings</div>
+    <a href="/commercial" onclick="closeMobile()">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
+    <div class="mobile-menu-label">Partners</div>
     <a href="/partners" onclick="closeMobile()">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a>
     <div class="mobile-menu-label">Add-ons</div>
     <a href="/features/guardian" class="nav-addon" onclick="closeMobile()">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a>
@@ -1352,6 +1366,7 @@
     <a href="/pricing" onclick="closeMobile()">Pricing</a>
     <div class="mobile-menu-label">Resources</div>
     <a href="/guides" onclick="closeMobile()">Guides</a>
+    <a href="/guides#checklists" onclick="closeMobile()">Checklists</a>
     <a href="/support" onclick="closeMobile()">Support</a>
     <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
     <a href="/get" onclick="closeMobile()">Get the app</a>
@@ -1360,6 +1375,7 @@
     <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
     <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
   </div>
+  <!-- nav:end -->
   <div id="content" tabindex="-1"></div>
 
   <!-- ═══ HERO ═══ -->

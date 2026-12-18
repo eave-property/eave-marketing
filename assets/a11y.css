@@ -9,3 +9,10 @@ footer :focus-visible, .mobile-menu :focus-visible { outline-color: #F4EFE6; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .fade-in, .fade-in.visible, .fade-in.in { opacity: 1 !important; transform: none !important; }
 }
+/* The phone menu is longer than a phone screen: let it scroll inside itself. */
+.mobile-menu { max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+/* Products menu grouped by moment: the moment on the left, its products on the right, so the menu fits a short laptop screen. */
+.nav-worlds.nav-moments { display: grid; grid-template-columns: auto 1fr; align-items: center; max-height: calc(100vh - 80px); overflow-y: auto; }
+.nav-worlds.nav-moments .nav-group { grid-column: 1; margin: 0; padding: 9px 16px 9px 12px; border-top: 0; }
+.nav-worlds.nav-moments .nav-item, .nav-worlds.nav-moments .nav-addon { grid-column: 2; }
+.nav-worlds.nav-moments .nav-item a, .nav-worlds.nav-moments .nav-addon a { padding-left: 12px; }
