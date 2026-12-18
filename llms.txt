@@ -178,17 +178,19 @@ Decide what's next:
 - https://eaveproperty.com/support/utilities-and-providers
 - https://eaveproperty.com/support/documents
 - https://eaveproperty.com/support/household-sharing — co-owner, helper, house sitter, tenant and home manager access
-- https://eaveproperty.com/guides — step-by-step guides hub
-- https://eaveproperty.com/guides/first-10-minutes-in-eave — full first-time setup
-- https://eaveproperty.com/guides/scanning-a-room-with-photos — photo room scanning
-- https://eaveproperty.com/guides/capturing-a-project-by-voice-or-text — AI capture
-- https://eaveproperty.com/guides/seasonal-maintenance-setup — seasonal checklist
-- https://eaveproperty.com/guides/getting-your-home-ready-to-sell — calm, early pre-sale checklist
-- https://eaveproperty.com/guides/home-inspection-to-upkeep-plan — turn an inspection report into a prioritized upkeep plan
-- https://eaveproperty.com/guides/passing-your-home-record-to-the-buyer — what conveys with a house; transferring the home's record
-- https://eaveproperty.com/guides/what-a-listing-never-tells-you — the facts a listing leaves out: flood, fire, soil, utilities, tax, each with its source
-- https://eaveproperty.com/guides/how-to-read-a-seller-disclosure-packet — reading the seller's disclosures into decisions
-- https://eaveproperty.com/guides/comparing-two-houses-on-what-they-really-cost — comparing homes on the all-in cost range
+- https://eaveproperty.com/guides — guides and checklists hub, grouped by owning, buying, selling and rentals
+- https://eaveproperty.com/guides/home-maintenance-checklist — owning: home maintenance checklist by season (spring, summer, fall, winter); tick tasks and hide systems the home doesn't have, saved in the browser only
+- https://eaveproperty.com/guides/seasonal-maintenance-setup — owning: setting up the seasonal checklist in Eave
+- https://eaveproperty.com/guides/first-10-minutes-in-eave — owning: full first-time setup
+- https://eaveproperty.com/guides/scanning-a-room-with-photos — owning: photo room scanning
+- https://eaveproperty.com/guides/capturing-a-project-by-voice-or-text — owning: AI capture
+- https://eaveproperty.com/guides/cant-i-just-use-chatgpt — owning: "Can't I just use ChatGPT for this?" Use both: an AI assistant answers today's question, Eave keeps the record of the home
+- https://eaveproperty.com/guides/what-a-listing-never-tells-you — buying: the facts a listing leaves out: flood, fire, soil, utilities, tax, each with its source
+- https://eaveproperty.com/guides/how-to-read-a-seller-disclosure-packet — buying: reading the seller's disclosures into decisions
+- https://eaveproperty.com/guides/comparing-two-houses-on-what-they-really-cost — buying: comparing homes on the all-in cost range
+- https://eaveproperty.com/guides/home-inspection-to-upkeep-plan — buying: what to do with your home inspection report; sort findings by urgency, a checklist, then the inspection import
+- https://eaveproperty.com/guides/getting-your-home-ready-to-sell — selling: calm, early pre-sale checklist
+- https://eaveproperty.com/guides/passing-your-home-record-to-the-buyer — selling: what conveys with a house; transferring the home's record
 - https://eaveproperty.com/about — who makes Eave and why
 - https://eaveproperty.com/privacy — privacy policy
 - https://eaveproperty.com/delete-account — delete your Eave account or data (Eave Property LLC): in-app steps, a no-sign-in request form, what is deleted, retention (backups 7 days, billing records 7 years)

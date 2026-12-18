@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://eaveproperty.com/guides</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -181,6 +181,18 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://eaveproperty.com/guides/home-maintenance-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eaveproperty.com/guides/cant-i-just-use-chatgpt</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://eaveproperty.com/guides/getting-your-home-ready-to-sell</loc>
     <lastmod>2026-09-15</lastmod>
     <priority>0.6</priority>
@@ -188,7 +200,7 @@
   </url>
   <url>
     <loc>https://eaveproperty.com/guides/home-inspection-to-upkeep-plan</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
