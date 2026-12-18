@@ -27,4 +27,6 @@ Subject to the terms at https://gsap.com/standard-license.
 
 The npm package does not ship the full licence text, so it is not copied here. Read it at https://gsap.com/standard-license before changing how these files are used.
 
+This notice is a .txt file so that it deploys beside the two scripts (the site's .vercelignore leaves out every .md file). The header comment in each script travels with the served copy as well.
+
 The files are vendored because the site's Content-Security-Policy allows scripts from this origin only. To update, run `npm pack gsap@3`, copy the two files from `dist/`, and update the version and hashes above.

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Internal link check. Exits 1 on any internal href in served HTML that has no
-# matching index.html (or file, or redirect source in vercel.json), and on any
-# link to app.eavehome.app (the app lives at app.eaveproperty.com).
+# matching index.html (or file, or redirect source in vercel.json), on any
+# #fragment that matches no id (or <a name>) on the page it points at, and on
+# any link to app.eavehome.app (the app lives at app.eaveproperty.com).
 set -u
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
@@ -22,17 +23,39 @@ for r in json.load(open('vercel.json')).get('redirects', []):
     if ':' not in src and '(' not in src and '*' not in src:
         redirects.add(src.rstrip('/') or '/')
 
-def resolves(path):
+def target(path):
+    """The file a path is served from, True for a redirect, None if nothing."""
     p = unquote(path)
     key = p.rstrip('/') or '/'
-    if key in redirects:
-        return True
     rel = p.lstrip('/')
     if rel == '' or rel.endswith('/'):
-        return os.path.isfile(rel + 'index.html')
-    if os.path.isfile(rel):
+        cands = [rel + 'index.html']
+    else:
+        cands = [rel, rel + '/index.html']
+    for c in cands:
+        if os.path.isfile(c):
+            return c
+    return True if key in redirects else None
+
+_ids = {}
+def ids_of(f):
+    """Every id and <a name> in a file. Script bodies are left in: an id that
+    a page's own script writes still counts."""
+    if f not in _ids:
+        t = open(f, encoding='utf-8', errors='replace').read()
+        t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
+        found = set(re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', t))
+        found |= set(re.findall(r'<a\b[^>]*\bname\s*=\s*["\']([^"\']+)["\']', t, re.I))
+        _ids[f] = found
+    return _ids[f]
+
+def fragment_ok(f, frag):
+    frag = unquote(frag)
+    if not frag or frag == 'top' or frag.startswith(':~:'):
         return True
-    return os.path.isfile(rel + '/index.html')
+    if not f.endswith('.html'):
+        return True
+    return frag in ids_of(f)
 
 fails = []
 for f in served_html():
@@ -46,7 +69,11 @@ for f in served_html():
         href = (m.group(2) if m.group(2) is not None else m.group(3)).strip().replace('&amp;', '&')
         if 'app.eavehome.app' in href:
             fails.append(f'{f}: link to app.eavehome.app ({href})'); continue
-        if not href or href.startswith(('#', 'mailto:', 'tel:', 'sms:', 'javascript:', 'data:')):
+        if not href or href.startswith(('mailto:', 'tel:', 'sms:', 'javascript:', 'data:')):
+            continue
+        if href.startswith('#'):
+            if not fragment_ok(f, href[1:]):
+                fails.append(f'{f}: no id for {href} on this page')
             continue
         u = urlsplit(href)
         if u.scheme or u.netloc:
@@ -56,15 +83,20 @@ for f in served_html():
         else:
             path = u.path
             if not path:
+                if u.fragment and not fragment_ok(f, u.fragment):
+                    fails.append(f'{f}: no id for {href} on this page')
                 continue
             if not path.startswith('/'):
                 path = posixpath.normpath(posixpath.join(base, path)) + ('/' if path.endswith('/') else '')
-        if not resolves(path):
+        t = target(path)
+        if t is None:
             fails.append(f'{f}: no page for {href}')
+        elif t is not True and u.fragment and not fragment_ok(t, u.fragment):
+            fails.append(f'{f}: no id for #{u.fragment} in {t} ({href})')
 
 if fails:
     print('\n'.join(fails))
     print(f'FAIL: {len(fails)} broken internal links.')
     sys.exit(1)
-print('OK: every internal link resolves.')
+print('OK: every internal link and fragment resolves.')
 PY

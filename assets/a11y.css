@@ -9,10 +9,23 @@ footer :focus-visible, .mobile-menu :focus-visible { outline-color: #F4EFE6; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .fade-in, .fade-in.visible, .fade-in.in { opacity: 1 !important; transform: none !important; }
 }
-/* The phone menu is longer than a phone screen: let it scroll inside itself. */
-.mobile-menu { max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+/* The phone menu is longer than a phone screen: pin it to the bottom edge and let it scroll inside itself. */
+.mobile-menu { bottom: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* No drop-down menu runs off a short laptop screen. */
+.nav-dropdown-menu { max-height: calc(100vh - 80px); overflow-y: auto; overscroll-behavior: contain; }
+/* The menu hangs a few pixels below its button. This strip fills that space while the menu is open, so the pointer never leaves the hover area on the way down. */
+.nav-dropdown:hover::after, .nav-dropdown:focus-within::after, .nav-dropdown.is-open::after { content: ""; position: absolute; top: 100%; left: 0; width: 214px; height: 14px; }
+.nav-dropdown-right:hover::after, .nav-dropdown-right:focus-within::after, .nav-dropdown-right.is-open::after { left: auto; right: 0; }
+/* States set by assets/nav.js: pinned open by a click, or closed by Escape or a second click. */
+.nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-dropdown.is-dismissed .nav-dropdown-menu { opacity: 0 !important; visibility: hidden !important; }
+.nav-dropdown.is-dismissed::after { content: none !important; }
+/* Hooks in the shared nav block (scripts/nav.html) that replace its old inline styles. */
+.nav-right .nav-signin, .nav-right .nav-cta { padding: 9px 18px; font-size: 12px; }
+.mobile-menu .nav-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-bottom: 0; }
+.nav-dropdown-menu .nav-all { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--stone, #DCD2BD); }
 /* Products menu grouped by moment: the moment on the left, its products on the right, so the menu fits a short laptop screen. */
-.nav-worlds.nav-moments { display: grid; grid-template-columns: auto 1fr; align-items: center; max-height: calc(100vh - 80px); overflow-y: auto; }
+.nav-worlds.nav-moments { display: grid; grid-template-columns: auto 1fr; align-items: center; }
 .nav-worlds.nav-moments .nav-group { grid-column: 1; margin: 0; padding: 9px 16px 9px 12px; border-top: 0; }
 .nav-worlds.nav-moments .nav-item, .nav-worlds.nav-moments .nav-addon { grid-column: 2; }
 .nav-worlds.nav-moments .nav-item a, .nav-worlds.nav-moments .nav-addon a { padding-left: 12px; }

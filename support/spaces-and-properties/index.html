@@ -80,8 +80,8 @@
       <a href="/" class="wordmark">eave</a>
       <ul class="nav-links">
         <li class="nav-dropdown">
-          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Products <span class="nav-caret">&#9662;</span></button>
-          <ul class="nav-dropdown-menu nav-worlds nav-moments">
+          <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-products">Products <span class="nav-caret">&#9662;</span></button>
+          <ul id="nav-menu-products" class="nav-dropdown-menu nav-worlds nav-moments">
             <li class="nav-group">Buying</li>
             <li class="nav-item"><a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a></li>
             <li class="nav-group">Owning</li>
@@ -101,8 +101,8 @@
           </ul>
         </li>
         <li class="nav-dropdown">
-          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Features <span class="nav-caret">&#9662;</span></button>
-          <ul class="nav-dropdown-menu nav-worlds">
+          <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-features">Features <span class="nav-caret">&#9662;</span></button>
+          <ul id="nav-menu-features" class="nav-dropdown-menu nav-worlds">
             <li class="nav-group">Bring it in</li>
             <li class="nav-item"><a href="/features/connected-sources">Sources<span class="nav-app"> &middot; accounts you link, things you hand over</span></a></li>
             <li class="nav-item"><a href="/features/capture">Capture<span class="nav-app"> &middot; say it, snap it, and the project builds itself</span></a></li>
@@ -114,15 +114,14 @@
             <li class="nav-group">Decide what&rsquo;s next</li>
             <li class="nav-item"><a href="/features/intelligence">Plans and priorities<span class="nav-app"> &middot; the score, the plan, this week</span></a></li>
             <li class="nav-item"><a href="/features/diy-or-pro">DIY or pro<span class="nav-app"> &middot; every job planned both ways</span></a></li>
-            <li class="nav-item" style="border-top:1px solid var(--stone);margin-top:6px;padding-top:4px;"><a href="/features">All features &rarr;</a></li>
+            <li class="nav-item nav-all"><a href="/features">All features &rarr;</a></li>
           </ul>
         </li>
         <li><a href="/pricing">Pricing</a></li>
         <li class="nav-dropdown nav-dropdown-right">
-          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Resources <span class="nav-caret">&#9662;</span></button>
-          <ul class="nav-dropdown-menu">
+          <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-resources">Resources <span class="nav-caret">&#9662;</span></button>
+          <ul id="nav-menu-resources" class="nav-dropdown-menu">
             <li><a href="/guides">Guides</a></li>
-            <li><a href="/guides#checklists">Checklists</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
             <li><a href="/get">Get the app</a></li>
@@ -132,9 +131,9 @@
         <li><a href="/about">About</a></li>
       </ul>
       <div class="nav-right">
-        <a href="https://app.eaveproperty.com/login" class="btn btn-outline" style="padding:9px 18px;font-size: 12px;">Sign in</a>
-        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="padding:9px 18px;font-size: 12px;"><span class="nav-cta-label">Start free →</span></a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline nav-signin">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade nav-cta"><span class="nav-cta-label">Start free →</span></a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -143,44 +142,44 @@
 
   <div class="mobile-menu e-nav__menu" id="mobile-menu">
     <div class="mobile-menu-label">Buying</div>
-    <a href="/buyers" onclick="closeMobile()">Buyers<span class="nav-app"> &middot; before you own it</span></a>
+    <a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a>
     <div class="mobile-menu-label">Owning</div>
-    <a href="/residential" onclick="closeMobile()">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
-    <a href="/for/new-homeowners" onclick="closeMobile()">New homeowners<span class="nav-app"> &middot; just got the keys</span></a>
+    <a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
+    <a href="/for/new-homeowners">New homeowners<span class="nav-app"> &middot; just got the keys</span></a>
     <div class="mobile-menu-label">Selling</div>
-    <a href="/sellers" onclick="closeMobile()">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a>
+    <a href="/sellers">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a>
     <div class="mobile-menu-label">Rentals</div>
-    <a href="/for/landlords" onclick="closeMobile()">Landlords<span class="nav-app"> &middot; the rentals you own</span></a>
+    <a href="/for/landlords">Landlords<span class="nav-app"> &middot; the rentals you own</span></a>
     <div class="mobile-menu-label">Buildings</div>
-    <a href="/commercial" onclick="closeMobile()">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
+    <a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
     <div class="mobile-menu-label">Partners</div>
-    <a href="/partners" onclick="closeMobile()">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a>
+    <a href="/partners">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a>
     <div class="mobile-menu-label">Add-ons</div>
-    <a href="/features/guardian" class="nav-addon" onclick="closeMobile()">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a>
-    <a href="/pro" class="nav-addon" onclick="closeMobile()">Pro<span class="nav-app"> &middot; home concierge</span></a>
+    <a href="/features/guardian" class="nav-addon">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a>
+    <a href="/pro" class="nav-addon">Pro<span class="nav-app"> &middot; home concierge</span></a>
     <div class="mobile-menu-label">Features</div>
-    <a href="/features/connected-sources" onclick="closeMobile()">Sources</a>
-    <a href="/features/capture" onclick="closeMobile()">Capture</a>
-    <a href="/features/documents" onclick="closeMobile()">Document intelligence</a>
-    <a href="/features/home-knowledge-base" onclick="closeMobile()">Home knowledge graph</a>
-    <a href="/features/product-knowledge" onclick="closeMobile()">Product knowledge graph</a>
-    <a href="/features/place" onclick="closeMobile()">Place intelligence</a>
-    <a href="/features/intelligence" onclick="closeMobile()">Plans and priorities</a>
-    <a href="/features/diy-or-pro" onclick="closeMobile()">DIY or pro</a>
-    <a href="/features" onclick="closeMobile()">All features &rarr;</a>
+    <a href="/features/connected-sources">Sources</a>
+    <a href="/features/capture">Capture</a>
+    <a href="/features/documents">Document intelligence</a>
+    <a href="/features/home-knowledge-base">Home knowledge graph</a>
+    <a href="/features/product-knowledge">Product knowledge graph</a>
+    <a href="/features/place">Place intelligence</a>
+    <a href="/features/intelligence">Plans and priorities</a>
+    <a href="/features/diy-or-pro">DIY or pro</a>
+    <a href="/features">All features &rarr;</a>
     <div class="mobile-menu-label">Explore</div>
-    <a href="/pricing" onclick="closeMobile()">Pricing</a>
+    <a href="/pricing">Pricing</a>
     <div class="mobile-menu-label">Resources</div>
-    <a href="/guides" onclick="closeMobile()">Guides</a>
-    <a href="/guides#checklists" onclick="closeMobile()">Checklists</a>
-    <a href="/support" onclick="closeMobile()">Support</a>
-    <a href="/support/getting-started" onclick="closeMobile()">Getting started</a>
-    <a href="/get" onclick="closeMobile()">Get the app</a>
-    <a href="/support/data-privacy" onclick="closeMobile()">Data &amp; privacy</a>
-    <a href="/about" onclick="closeMobile()">About</a>
-    <a href="https://app.eaveproperty.com/login" onclick="closeMobile()">Sign in</a>
-    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="margin-top:16px;display:inline-block;" onclick="closeMobile()">Start free →</a>
+    <a href="/guides">Guides</a>
+    <a href="/support">Support</a>
+    <a href="/support/getting-started">Getting started</a>
+    <a href="/get">Get the app</a>
+    <a href="/support/data-privacy">Data &amp; privacy</a>
+    <a href="/about">About</a>
+    <a href="https://app.eaveproperty.com/login">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade nav-cta">Start free →</a>
   </div>
+  <script src="/assets/nav.js" defer></script>
   <!-- nav:end -->
   <div id="content" tabindex="-1"></div>
 
@@ -317,13 +316,6 @@
     </div>
   </footer>
 
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-    document.addEventListener('click', (e) => { if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) mobileMenu.classList.remove('open'); });
-    function closeMobile() { mobileMenu.classList.remove('open'); }
-  </script>
 
 </body>
 </html>
