@@ -89,8 +89,17 @@ PATTERNS=(
   'No card.'
   'no card'
   'five seconds'
-
-
+  # 17 Dec site update run: retired launch words and stale claims (plan Task 1).
+  # 'store-soon' is the hidden "iPhone app — soon" / "Android app — soon" footer slot.
+  'store-soon'
+  'Nothing saves'
+  'before it breaks'
+  'Home upkeep without the overwhelm'
+  'your home’s memory, and the thinking'
+  'your home&rsquo;s memory, and the thinking'
+  "your home's memory, and the thinking"
+  'app.eavehome.app/login'
+  'reading is free on every plan'
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
