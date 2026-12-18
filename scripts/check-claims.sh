@@ -55,7 +55,6 @@ PATTERNS=(
   'person reads every message'
   'Limbic Ventures'
   # Commit D (after both store approvals): the "app is coming" wording is retired.
-  # The footer slot text "iPhone app — soon" stays: stores.css hides it once each store flips.
   'apps are coming soon'
   'Mobile apps are coming soon'
   'which are coming soon'
