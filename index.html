@@ -49,6 +49,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="/assets/journey/plates/A1.svg" fetchpriority="high">
+  <link rel="preload" as="script" href="/assets/vendor/gsap/gsap.min.js" media="(prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="script" href="/assets/vendor/gsap/ScrollTrigger.min.js" media="(prefers-reduced-motion: no-preference)">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Michroma&family=Sacramento&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
@@ -125,6 +127,23 @@
   ]}
   </script>
 
+  <script>
+    // Choose the homepage layout before first paint, so the page does not jump
+    // from stacked to pinned when journey.js runs. The query is in em, so a
+    // larger default text size gets the stacked layout. If the tour is not
+    // ready after four seconds, drop back to the stacked layout.
+    (function () {
+      var d = document.documentElement, m = window.matchMedia;
+      if (!m || !window.Promise || m('(prefers-reduced-motion: reduce)').matches) return;
+      if (!m('(min-width: 68.75em) and (min-height: 42.5em)').matches) return;
+      d.classList.add('j-js', 'j-on');
+      window.setTimeout(function () {
+        if (d.classList.contains('j-ready')) return;
+        if (window.EaveJourney && window.EaveJourney.fallback) window.EaveJourney.fallback();
+        else d.classList.remove('j-js', 'j-on');
+      }, 4000);
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/eave.css">
   <link rel="stylesheet" href="/assets/journey/journey.css">
   <link rel="stylesheet" href="/assets/a11y.css">
@@ -266,7 +285,7 @@
         <li><button type="button" class="e-rail__item" data-chapter="6">Partners</button></li>
         <li><button type="button" class="e-rail__item" data-chapter="7">Selling</button></li>
         <li><button type="button" class="e-rail__item" data-chapter="8">Buying</button></li>
-        <li><button type="button" class="e-rail__item" data-chapter="9">Start free</button></li>
+        <li><button type="button" class="e-rail__item" data-chapter="9">The next house</button></li>
       </ol>
     </nav>
     <details class="e-pill j-pill">
@@ -280,7 +299,7 @@
         <li><a class="e-pill__item" href="#ch-6">6. Partners</a></li>
         <li><a class="e-pill__item" href="#ch-7">7. Selling</a></li>
         <li><a class="e-pill__item" href="#ch-8">8. Looking, then under contract</a></li>
-        <li><a class="e-pill__item" href="#ch-9">9. Start free</a></li>
+        <li><a class="e-pill__item" href="#ch-9">9. The next house</a></li>
       </ol>
     </details>
 
@@ -288,21 +307,21 @@
 
     <section class="j-chapter" id="ch-1" data-chapter="1" data-door="/welcome/moved-in" aria-labelledby="ch-1-title">
       <div class="j-track"><div class="j-pin">
-        <div class="j-stage" data-weights="4,1.4,1.4,3.2"><div class="j-plate">
+        <div class="j-stage" data-weights="3.4,1.7,1.7,3.2"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1" data-move="approach">
-            <figure class="e-slot" data-code="A1"><img src="/assets/journey/plates/A1.svg" alt="A two-storey house at blue hour, its windows warm and a navy front door at the centre" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+            <figure class="e-slot" data-code="A1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/A1.svg"><img src="/assets/journey/plates/A1.svg" alt="A two-storey house at blue hour, its windows warm and a navy front door at the centre" width="1600" height="900" fetchpriority="high" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="2" data-shot="1" data-move="rush">
-            <figure class="e-slot" data-code="A4"><img src="/assets/journey/plates/A4.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="A4"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/A4.svg"><img src="/assets/journey/plates/A4.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="2">
-            <figure class="e-slot" data-code="A2"><img src="/assets/journey/plates/A2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="A2"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/A2.svg"><img src="/assets/journey/plates/A2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="3">
-            <figure class="e-slot" data-code="H1"><img src="/assets/journey/plates/H1.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="H1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/H1.svg"><img src="/assets/journey/plates/H1.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="4" data-move="door">
-            <figure class="e-slot" data-code="A3"><img src="/assets/journey/plates/A3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="A3"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/A3.svg"><img src="/assets/journey/plates/A3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
             <div class="j-door" aria-hidden="true"><div class="j-door__leaf"><img src="/assets/journey/plates/A2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div></div>
           </div>
         </div></div>
@@ -324,6 +343,10 @@
               <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">Your documents</p><ul class="j-screen__rows"><li><b>Closing packet</b> &middot; read</li><li><b>Inspection report</b> &middot; read, 14 findings</li><li><b>Water heater warranty</b> &middot; filed</li></ul></div></div></div>
               <figcaption>The closing folder, read into the record.</figcaption>
             </figure>
+            <figure class="j-focus" data-focus-order="2" data-shot="2" data-until="3">
+              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">This week</p><p class="j-screen__sub">3 things worth doing</p><ul class="j-screen__rows"><li><b>Replace furnace filter</b> &middot; due this month</li><li><b>Test smoke and CO detectors</b> &middot; twice a year</li><li><b>Flush the water heater</b> &middot; once a year</li></ul></div></div></div>
+              <figcaption>This week, on the hall TV.</figcaption>
+            </figure>
           </div>
         </div>
         </div>
@@ -332,21 +355,21 @@
 
     <section class="j-chapter" id="ch-2" data-chapter="2" data-door="/welcome/settled" aria-labelledby="ch-2-title">
       <div class="j-track"><div class="j-pin">
-        <div class="j-stage"><div class="j-plate">
+        <div class="j-stage" data-weights="1.5,1,1,1,2"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1">
-            <figure class="e-slot" data-code="B1"><img src="/assets/journey/plates/B1.svg" alt="A hallway at night with three open doorways, each lit a different colour" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="B1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/B1.svg"><img src="/assets/journey/plates/B1.svg" alt="A hallway at night with three open doorways, each lit a different colour" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="2">
-            <figure class="e-slot" data-code="B2"><img src="/assets/journey/plates/B2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="B2"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/B2.svg"><img src="/assets/journey/plates/B2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="3">
-            <figure class="e-slot" data-code="B3"><img src="/assets/journey/plates/B3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="B3"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/B3.svg"><img src="/assets/journey/plates/B3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="4">
-            <figure class="e-slot" data-code="B4"><img src="/assets/journey/plates/B4.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="B4"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/B4.svg"><img src="/assets/journey/plates/B4.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="5">
-            <figure class="e-slot" data-code="B5"><img src="/assets/journey/plates/B5.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="B5"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/B5.svg"><img src="/assets/journey/plates/B5.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
@@ -365,11 +388,11 @@
         <div class="j-side">
           <div class="j-screens">
             <figure class="j-focus" data-focus-order="1" data-shot="1">
-              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">This week</p><p class="j-screen__sub">3 things worth doing</p><ul class="j-screen__rows"><li><b>Clean dryer vent</b> &middot; a winter task, good timing</li><li><b>Re-caulk tub and shower</b> &middot; in season now</li><li><b>Test smoke and CO detectors</b> &middot; twice a year</li></ul></div></div></div>
+              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">This week</p><p class="j-screen__sub">3 things worth doing</p><ul class="j-screen__rows"><li><b>Clean dryer vent</b> &middot; due this month</li><li><b>Re-caulk tub and shower</b> &middot; every few years</li><li><b>Test smoke and CO detectors</b> &middot; twice a year</li></ul></div></div></div>
               <figcaption>This week: the top three, with a reason each.</figcaption>
             </figure>
             <figure class="j-focus" data-focus-order="2" data-shot="2">
-              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">Season ahead</p><p class="j-screen__sub">Winter is underway</p><ul class="j-screen__rows"><li><b>Replace furnace filter</b></li><li><b>Clean dryer vent</b></li><li><b>Test detectors</b></li></ul></div></div></div>
+              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">Season ahead</p><p class="j-screen__sub">A short prep list</p><ul class="j-screen__rows"><li><b>Replace furnace filter</b></li><li><b>Clean dryer vent</b></li><li><b>Test detectors</b></li></ul></div></div></div>
               <figcaption>The season ahead, as a short prep list.</figcaption>
             </figure>
             <figure class="j-focus" data-focus-order="3" data-shot="3">
@@ -400,10 +423,10 @@
       <div class="j-track"><div class="j-pin">
         <div class="j-stage" data-weights="1,1.4"><div class="j-plate">
           <div class="j-layer" data-depth="0" data-shot="1">
-            <figure class="e-slot" data-code="C1"><img src="/assets/journey/plates/C1.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="C1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/C1.svg"><img src="/assets/journey/plates/C1.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer j-layer--key" data-depth="0" data-shot="2">
-            <figure class="e-slot" data-code="C2"><img src="/assets/journey/plates/C2.svg" alt="The back porch of a craftsman bungalow late at night, one porch light on" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="C2"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/C2.svg"><img src="/assets/journey/plates/C2.svg" alt="The back porch of a craftsman bungalow late at night, one porch light on" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
@@ -439,28 +462,28 @@
       <div class="j-track"><div class="j-pin">
         <div class="j-stage" data-weights="1.6,1,1.6"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1" data-move="drift">
-            <figure class="e-slot" data-code="P1"><img src="/assets/journey/plates/P1.svg" alt="A backyard at midnight with the pool lit from underwater" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="P1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/P1.svg"><img src="/assets/journey/plates/P1.svg" alt="A backyard at midnight with the pool lit from underwater" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="2" data-shot="1" data-move="cross">
-            <figure class="e-slot" data-code="P4"><img src="/assets/journey/plates/P4.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="P4"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/P4.svg"><img src="/assets/journey/plates/P4.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="2">
-            <figure class="e-slot" data-code="P2"><img src="/assets/journey/plates/P2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="P2"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/P2.svg"><img src="/assets/journey/plates/P2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="3">
-            <figure class="e-slot" data-code="P3"><img src="/assets/journey/plates/P3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="P3"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/P3.svg"><img src="/assets/journey/plates/P3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
         <div class="e-caption">
           <p class="e-caption__kicker">04 / 09 &middot; The yard and the pool</p>
           <h2 id="ch-4-title" tabindex="-1">Every job planned both ways, do it yourself or hire it out, with the exact part.</h2>
-          <p>Each project gets a do-it-yourself route and a hire-it-out route. Eave never sells your job to a contractor.</p>
+          <p>Each project gets a do-it-yourself route and a hire-it-out route. Eave finds local pros and tracks their quotes. It does not contact a pro for you.</p>
           <a class="e-caption__exit" href="/features/diy-or-pro">See DIY or pro &rarr;</a>
         </div>
         <dl class="e-nameplate j-record" data-shot="2">
           <dt class="e-nameplate__label">The rental&rsquo;s record</dt>
-          <dd class="e-nameplate__entry" data-shot="2"><span>Pool pump</span><b>Pentair, 2022</b></dd>
+          <dd class="e-nameplate__entry" data-shot="2"><span>Pool pump</span><b>2022</b></dd>
           <dd class="e-nameplate__entry" data-shot="2"><span>Irrigation</span><b>added</b></dd>
           <dd class="e-nameplate__entry" data-shot="2"><span>Fence</span><b>added</b></dd>
         </dl>
@@ -489,13 +512,13 @@
       <div class="j-track"><div class="j-pin">
         <div class="j-stage" data-weights="1,1,1.4"><div class="j-plate">
           <div class="j-layer" data-depth="0" data-shot="1">
-            <figure class="e-slot" data-code="O1"><img src="/assets/journey/plates/O1.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="O1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/O1.svg"><img src="/assets/journey/plates/O1.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer" data-depth="0" data-shot="2">
-            <figure class="e-slot" data-code="O2"><img src="/assets/journey/plates/O2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="O2"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/O2.svg"><img src="/assets/journey/plates/O2.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
           <div class="j-layer j-layer--key" data-depth="0" data-shot="3" data-move="wipe">
-            <figure class="e-slot" data-code="O3"><img src="/assets/journey/plates/O3.svg" alt="A bright open-plan office of oak desks before dawn" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="O3"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/O3.svg"><img src="/assets/journey/plates/O3.svg" alt="A bright open-plan office of oak desks before dawn" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
@@ -515,7 +538,7 @@
           <aside class="e-price j-price--text" aria-label="Eave Commercial">
             <p class="e-price__product">Eave Commercial</p>
             <p class="e-price__readout">By invitation</p>
-            <a class="e-price__link" href="/commercial">Open the interest form</a>
+            <a class="e-price__link" href="/commercial#waitlist">Open the interest form</a>
           </aside>
         </div>
         </div>
@@ -526,7 +549,7 @@
       <div class="j-track"><div class="j-pin">
         <div class="j-stage"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1">
-            <figure class="e-slot" data-code="R1"><img src="/assets/journey/plates/R1.svg" alt="A brokerage office in early morning, the first house visible through its front window" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="R1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/R1.svg"><img src="/assets/journey/plates/R1.svg" alt="A brokerage office in early morning, the first house visible through its front window" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
@@ -546,6 +569,10 @@
               <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">Escrow Desk</p><p class="j-screen__sub">Timeline from the executed agreement</p><ul class="j-screen__rows"><li><b>Inspection</b> &middot; dated</li><li><b>Loan</b> &middot; dated</li><li><b>Closing</b> &middot; dated</li></ul></div></div></div>
               <figcaption>An Escrow Desk timeline.</figcaption>
             </figure>
+            <figure class="j-focus" data-focus-order="3" data-shot="1">
+              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">Partner calendar</p><p class="j-screen__sub">Every dated item across open transactions</p><ul class="j-screen__rows"><li><b>Agenda</b></li><li><b>A lane per client</b></li><li><b>Subscribe feed</b> &middot; follows date moves</li></ul></div></div></div>
+              <figcaption>The Partner calendar, with a lane per client.</figcaption>
+            </figure>
           </div>
           <aside class="e-price j-price--text" aria-label="Eave Partners">
             <p class="e-price__product">Eave Partners</p>
@@ -560,13 +587,13 @@
 
     <section class="j-chapter" id="ch-7" data-chapter="7" data-door="/welcome/selling" aria-labelledby="ch-7-title">
       <div class="j-track"><div class="j-pin">
-        <div class="j-stage" data-weights="1.5,1"><div class="j-plate">
+        <div class="j-stage" data-weights="1.2,1"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1">
-            <figure class="e-slot" data-code="A5"><img src="/assets/journey/plates/A5.svg" alt="The same two-storey house in golden morning light, a sign on the front lawn" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="A5"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/A5.svg"><img src="/assets/journey/plates/A5.svg" alt="The same two-storey house in golden morning light, a sign on the front lawn" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
             <div class="j-sign" aria-hidden="true"><span class="j-sign__board">For sale</span><span class="j-sign__rider" data-appear="0.55">Sold</span></div>
           </div>
           <div class="j-layer" data-depth="0" data-shot="2">
-            <figure class="e-slot" data-code="H3"><img src="/assets/journey/plates/H3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="H3"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/H3.svg"><img src="/assets/journey/plates/H3.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
@@ -592,6 +619,10 @@
               <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">What transfers</p><p class="j-screen__sub">You choose</p><ul class="j-screen__rows"><li><b>Systems and service history</b></li><li><b>Projects and materials</b></li><li><b>Contractors</b></li><li><b>Documents</b></li></ul></div></div></div>
               <figcaption>You choose what the next owner gets.</figcaption>
             </figure>
+            <figure class="j-focus" data-focus-order="3" data-shot="2">
+              <div class="j-focus__lens"><div class="j-focus__sharp j-screen"><div class="j-screen__paper"><p class="j-screen__title">Handover</p><p class="j-screen__sub">Sent to the next owner</p><ul class="j-screen__rows"><li><b>The home record</b> &middot; goes with the house</li><li><b>Your login and billing</b> &middot; stay with you</li><li><b>Your other properties</b> &middot; stay with you</li></ul></div></div></div>
+              <figcaption>The handover, once the next owner accepts.</figcaption>
+            </figure>
           </div>
         </div>
         </div>
@@ -602,7 +633,7 @@
       <div class="j-track"><div class="j-pin">
         <div class="j-stage"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1" data-move="pan">
-            <figure class="e-slot" data-code="N1"><img src="/assets/journey/plates/N1.svg" alt="A quiet street at midday, from the sold house to an open house across the road" width="2100" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="N1"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/N1.svg"><img src="/assets/journey/plates/N1.svg" alt="A quiet street at midday, from the sold house to an open house across the road" width="2100" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">
@@ -638,7 +669,7 @@
       <div class="j-track"><div class="j-pin">
         <div class="j-stage"><div class="j-plate">
           <div class="j-layer j-layer--key" data-depth="0" data-shot="1">
-            <figure class="e-slot" data-code="N3"><img src="/assets/journey/plates/N3.svg" alt="A mid-century house at dusk, its teak front door at the centre of the frame" width="1600" height="900" loading="lazy" decoding="async"></figure>
+            <figure class="e-slot" data-code="N3"><picture><source media="(max-width: 767px)" srcset="/assets/journey/plates/N3.svg"><img src="/assets/journey/plates/N3.svg" alt="A mid-century house at dusk, its teak front door at the centre of the frame" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
           </div>
         </div></div>
         <div class="j-hud">

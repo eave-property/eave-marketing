@@ -6,26 +6,28 @@
       reduced motion, on a phone and on a short or narrow window.
    2. Flow with the script: the same layout, plus a gentle push-in on each
       still, the chapter rail or pill in sync, and screens pulling into focus.
-   3. Pinned (html.j-on, set by journey.js on wide, tall screens with motion
-      allowed): each chapter holds the screen while its timeline scrubs.
+   3. Pinned (html.j-on, set by the inline script in the page head on wide,
+      tall screens with motion allowed, then run by journey.js): each chapter
+      holds the screen while its timeline scrubs. The screen test is in em
+      (68.75em by 42.5em), so a larger default text size gets the flow layout.
 
    Scroll map: the --j-len values below are the pinned scroll length of each
    chapter in screen-heights. Their sum plus one is the length of the tour. */
 
 #ch-1 { --j-len: 3; }
-#ch-2 { --j-len: 3; }
+#ch-2 { --j-len: 3.6; }
 #ch-3 { --j-len: 1.8; }
 #ch-4 { --j-len: 2.2; }
 #ch-5 { --j-len: 1.5; }
-#ch-6 { --j-len: 1.5; }
+#ch-6 { --j-len: 1.7; }
 #ch-7 { --j-len: 2.8; }
-#ch-8 { --j-len: 2; }
+#ch-8 { --j-len: 1.8; }
 #ch-9 { --j-len: 1.2; }
 
 /* ── Page ── */
 .j-page {
   --j-pad: 64px;
-  --j-rail-w: 250px;
+  --j-rail-w: 15.625rem;
   --j-warm: radial-gradient(circle at 50% 55%, #FFF3D6 0%, #FFE2A8 45%, #F2B45A 100%);
 }
 .j-main { position: relative; display: block; }
@@ -66,10 +68,14 @@
 .j-cue { display: none; }
 
 /* ── Chapter rail and pill ── */
+/* The rail belongs to the pinned tour. Every other layout (no script, reduced
+   motion, phones, short or narrow windows) gets the pill, a native details
+   element with plain links. */
 .j-rail[hidden] { display: none; }
-/* Without the script the rail's buttons do nothing, so the pill (a native
-   details element with plain links) is the chapter menu on every screen. */
-html:not(.j-js) .j-pill { display: block; }
+html:not(.j-on) .j-rail { display: none; }
+html:not(.j-on) .j-pill { display: block; }
+html.j-on .j-rail:not([hidden]) { display: block; }
+html.j-on .j-pill { display: none; }
 .j-pill__now { pointer-events: none; }
 
 /* ── Chapter, flow layout ── */
@@ -170,6 +176,7 @@ html:not(.j-js) .j-pill { display: block; }
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   gap: 20px 32px;
   align-items: start;
   margin-top: -44px;
@@ -319,6 +326,9 @@ html:not(.j-js) .j-pill { display: block; }
 .j-chooser__start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .j-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .j-badges a { display: inline-flex; align-items: center; min-height: 44px; }
+/* stores.css sets the live store links to display: revert. This wins, so they
+   keep a 44px target. */
+.j-page [data-store] a.store-live { display: inline-flex; align-items: center; min-height: 44px; }
 .j-page .store-badge-img { width: auto; height: 40px; }
 .j-page .store-badge-img[src$="google-play-badge.png"] { height: 60px; margin: -10px 0; }
 .j-page .j-fine { max-width: 60ch; font-size: 0.8125rem; line-height: 1.5; color: var(--e-silk); }
@@ -368,6 +378,12 @@ html:not(.j-js) .j-pill { display: block; }
 .j-foot__legal { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
 /* ── Narrow screens ── */
+/* Start free never leaves: the bar keeps a compact one beside the menu button.
+   journey.js points it at the app door of the chapter on screen. */
+@media (max-width: 960px) {
+  .j-page .e-nav .nav-right { gap: 8px; }
+  .j-page .e-nav .nav-right .nav-cta { display: inline-flex; min-height: 44px; padding: 0 16px; }
+}
 @media (max-width: 900px) {
   .j-hud { grid-template-columns: minmax(0, 1fr); margin-top: -32px; padding: 0 12px; }
   .j-hud > .j-side { grid-column: 1; grid-row: auto; padding-top: 0; }
@@ -404,19 +420,29 @@ html:not(.j-js) .j-pill { display: block; }
    chapter starts one screen early, so a frame takes over the instant the one
    before lets go. A frame stays clear until its chapter starts (.is-in). */
 .j-on .j-main { margin-top: calc(-1 * var(--e-nav-h) - 1px); }
+/* The opening sits over the first plate and fades as the camera starts to
+   move (journey.js). Its scrim is dense enough under the whole text block to
+   hold 4.5:1 whatever the plate does, and clears before the front door. */
 .j-on .j-open {
-  position: absolute;
+  position: fixed;
   top: calc(var(--e-nav-h) + 1px);
   right: 0;
+  bottom: 0;
   left: 0;
   z-index: 3;
+  align-content: start;
   padding: 56px var(--j-rail-w) 96px var(--j-pad);
-  background: radial-gradient(ellipse at 22% 42%, rgba(7, 17, 28, 0.78) 0%, rgba(7, 17, 28, 0) 68%);
+  background: linear-gradient(90deg,
+    rgba(7, 17, 28, 0.9) 0,
+    rgba(7, 17, 28, 0.9) calc(var(--j-pad) + 39rem),
+    rgba(7, 17, 28, 0) calc(var(--j-pad) + 52rem));
   pointer-events: none;
 }
 .j-on .j-open > * { pointer-events: auto; }
-.j-on .j-open .e-display { text-shadow: 0 2px 24px rgba(7, 17, 28, 0.6); }
-.j-on .j-open .e-lede { max-width: 52ch; text-shadow: 0 1px 12px rgba(7, 17, 28, 0.8); }
+.j-on.j-open-off .j-open > * { pointer-events: none; }
+.j-on .j-open .e-display { max-width: min(18ch, 38rem); }
+.j-on .j-open .e-lede { max-width: min(52ch, 36rem); }
+.j-on .j-open__links { max-width: 36rem; }
 .j-on .j-cue {
   display: block;
   font-family: var(--e-font-silk);
@@ -427,6 +453,10 @@ html:not(.j-js) .j-pill { display: block; }
 }
 .j-on .j-cue::after { content: " \2193"; }
 
+/* Chapters overlap by one screen, so the next chapter's empty track slides over
+   the frame on screen. Tracks take no clicks; the frame and its links opt back in. */
+.j-on .j-chapter,
+.j-on .j-track { pointer-events: none; }
 .j-on .j-chapter { padding: 0; margin-top: -100vh; }
 .j-on #ch-1 { margin-top: 0; }
 .j-on .j-track { height: calc((var(--j-len, 2) + 1) * 100vh); }
@@ -464,7 +494,9 @@ html:not(.j-js) .j-pill { display: block; }
   height: max(100vh, 56.25vw);
   transform: translate(-50%, -50%);
 }
-.j-on .j-layer { display: block; opacity: 0; will-change: transform, opacity; }
+.j-on .j-layer { display: block; opacity: 0; }
+/* Only the chapter on screen keeps its layers promoted. */
+.j-on .j-chapter.is-in .j-layer { will-change: transform, opacity; }
 .j-on .j-layer[data-shot="1"] { opacity: 1; }
 .j-on .j-layer[data-move="approach"] { transform-origin: 50% 74.2%; }
 .j-on .j-layer[data-move="rush"] { transform-origin: 50% 78%; }
@@ -531,6 +563,8 @@ html:not(.j-js) .j-pill { display: block; }
   pointer-events: none;
 }
 .j-on .j-chapter.is-hud .j-hud > * { pointer-events: auto; }
+/* Until the timelines exist, the first screen is the plate and the opening. */
+html.j-on:not(.j-ready) .j-hud { visibility: hidden; }
 .j-on .j-hud > .e-caption { grid-row: 2; align-self: end; }
 .j-on .j-hud > .j-record { grid-row: 1; align-self: start; }
 .j-on .j-hud > .j-side {
@@ -556,14 +590,14 @@ html:not(.j-js) .j-pill { display: block; }
 .j-on #ch-9 .j-hud { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
 .j-on #ch-9 .j-side { width: 100%; }
 .j-on #ch-9 .j-chooser { justify-self: end; }
-@media (max-width: 1320px), (max-height: 820px) {
+@media (max-width: 82.5em), (max-height: 51.25em) {
   .j-on .j-chooser__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .j-on .j-moment span { display: none; }
   .j-on .j-moment,
   .j-on .j-page a.j-moment { min-height: 52px; align-content: center; }
   .j-on .j-chooser { gap: 10px; padding: 16px; }
 }
-@media (max-height: 740px) {
+@media (max-height: 46.25em) {
   .j-on .j-page .j-fine { display: none; }
 }
 

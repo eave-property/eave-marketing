@@ -1,30 +1,41 @@
 /* Journey homepage timeline.
 
-   The page reads top to bottom without this file. With it, and only when the
-   visitor has not asked for reduced motion:
-   - wide, tall screens get the pinned tour (html.j-on): each chapter holds the
-     screen while one scrubbed GSAP timeline moves its plates, swings the door,
-     pulls each screen into focus and hands over to the next chapter;
+   The page reads top to bottom without this file. With it:
+   - on every screen, the chapter rail or pill jumps to a chapter and moves
+     focus to its heading, the pill names the chapter on screen, the nav's
+     Start free link points at that chapter's app door, and GA4 gets one
+     journey_chapter event per chapter seen;
+   - wide, tall screens with motion allowed get the pinned tour (html.j-on):
+     each chapter holds the screen while one scrubbed GSAP timeline moves its
+     plates, swings the door, pulls each screen into focus and hands over to
+     the next chapter;
    - phones and small windows keep the stacked layout, with a gentle push-in on
-     each still and one screen pulling into focus;
-   - the chapter rail and pill follow the scroll, jump to a chapter and move
-     focus to its heading, and the nav's Start free link points at the
-     chapter's app door.
+     each still and one screen pulling into focus.
+
+   With prefers-reduced-motion: reduce nothing moves and nothing is pinned:
+   GSAP is never loaded, and an IntersectionObserver follows the scroll for the
+   pill, the door and GA4. The same plain mode takes over if the libraries
+   fail or have not arrived after three seconds.
 
    GSAP and ScrollTrigger are loaded from assets/vendor/gsap only when needed.
    Chapters hold with position: sticky (see journey.css), so nothing is pinned
    by script and no spacer elements are added.
 
-   window.EaveJourney = { init(root), destroy() }. init() does nothing when
-   prefers-reduced-motion: reduce matches. */
+   The pinned layout class is set before first paint by the inline script in
+   the page head, with the same media query as PIN below.
+
+   window.EaveJourney = { init(root), destroy(), fallback() }. */
 (function () {
   'use strict';
 
   var REDUCE = '(prefers-reduced-motion: reduce)';
-  var PIN = '(min-width: 1100px) and (min-height: 680px)';
-  var FLOW = 'not all and (min-width: 1100px) and (min-height: 680px)';
+  // In em, so a larger default text size falls back to the stacked layout.
+  var PIN = '(min-width: 68.75em) and (min-height: 42.5em)';
+  var FLOW = 'not all and (min-width: 68.75em) and (min-height: 42.5em)';
+  var LIBS_WAIT = 3000;    // ms before giving up on the libraries
   var JUMP = 0.3;          // where in a pinned chapter a jump lands (caption and screens are up)
   var HUD_OUT = 0.9;       // caption, record and screens leave here, before the cut
+  var HUD_IN_FIRST = 0.14; // chapter 1's caption waits for the opening to fade
 
   var script = document.currentScript;
   var assets = script && script.src ? script.src.replace(/journey\/journey\.js(\?.*)?$/, '') : '/assets/';
@@ -45,6 +56,7 @@
   function load(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
+      s.async = false;     // fetched side by side, run in the order added
       s.src = src;
       s.onload = resolve;
       s.onerror = reject;
@@ -53,9 +65,10 @@
   }
   function libs() {
     if (window.gsap && window.ScrollTrigger) return Promise.resolve();
-    return load(assets + 'vendor/gsap/gsap.min.js').then(function () {
-      return load(assets + 'vendor/gsap/ScrollTrigger.min.js');
-    });
+    return Promise.all([
+      load(assets + 'vendor/gsap/gsap.min.js'),
+      load(assets + 'vendor/gsap/ScrollTrigger.min.js')
+    ]);
   }
 
   // ── Current chapter: rail, pill, Start free door, GA4 ───────────────────
@@ -125,7 +138,10 @@
       rail.hidden = false;
       on(rail, 'click', function (e) {
         var b = e.target.closest ? e.target.closest('.e-rail__item') : null;
-        if (b) jump(num(b, 'data-chapter', 1), true);
+        if (!b) return;
+        var n = num(b, 'data-chapter', 1);
+        jump(n, true);
+        try { history.replaceState(null, '', '#ch-' + n); } catch (err) { /* file: pages */ }
       });
     }
     // The pill's links and "Skip the tour" are plain #ch-N links. Land where the
@@ -146,6 +162,11 @@
     // the point in its chapter where it is.
     on(document, 'focusin', function (e) {
       if (!html.classList.contains('j-on') || !e.target.closest) return;
+      // The opening has faded by the time the camera moves: go back to it.
+      if (e.target.closest('.j-open')) {
+        if (window.pageYOffset > 0) window.scrollTo(0, 0);
+        return;
+      }
       var ch = e.target.closest('.j-chapter');
       if (!ch) return;
       var n = num(ch, 'data-chapter', 1);
@@ -156,7 +177,7 @@
       for (var el = e.target; el && el !== ch; el = el.parentNode) {
         if (el._jWindow) { w = el._jWindow; break; }
       }
-      if (!w) w = [n === 1 ? 0.26 : 0.1, last ? 1 : HUD_OUT - 0.02];
+      if (!w) w = [n === 1 ? HUD_IN_FIRST + 0.06 : 0.1, last ? 1 : HUD_OUT - 0.02];
       if (p < w[0] || (p > w[1] && !(last && p > 1))) jump(n, false, (w[0] + w[1]) / 2);
     });
   }
@@ -190,12 +211,15 @@
     var pin = ch.querySelector('.j-pin');
     var stage = ch.querySelector('.j-stage');
     var hud = ch.querySelector('.j-hud');
-    var hudIn = n === 1 ? 0.2 : 0.05;   // chapter 1 waits for the opening to scroll away
+    var hudIn = n === 1 ? HUD_IN_FIRST : 0.05;
     var hudEnd = last ? 1 : HUD_OUT;
 
     function mark(self) {
-      ch.classList.toggle('is-in', n === 1 || self.scroll() >= self.start - 1);
+      // In from its first scroll position until the next chapter has taken over.
+      var y = self.scroll();
+      ch.classList.toggle('is-in', (n === 1 || y >= self.start - 1) && (last || y <= self.end + 2));
       ch.classList.toggle('is-hud', self.progress > hudIn && (last || self.progress < HUD_OUT + 0.03));
+      if (n === 1) html.classList.toggle('j-open-off', self.progress > 0.1);
       if (self.isActive) setCurrent(n);
     }
     var tl = gsap.timeline({
@@ -204,6 +228,10 @@
         onUpdate: mark, onRefresh: mark, onToggle: mark }
     });
     tl.to({}, { duration: 1 }, 0);   // the timeline runs 0 to 1, whatever is added
+
+    // The opening copy holds over the first plate, then fades as the camera moves.
+    var opening = n === 1 ? S.scope.querySelector('.j-open') : null;
+    if (opening) tl.fromTo(opening, { opacity: 1 }, { opacity: 0, duration: 0.08 }, 0.02);
 
     // Cuts: a veil clears at the start and closes at the end. Chapter 1 ends in
     // a warm flash through the doorway, which chapter 2 opens from.
@@ -303,8 +331,15 @@
     }
     if (!last) tl.to([cap, rec, side].filter(Boolean), { opacity: 0, duration: 0.03 }, HUD_OUT);
 
+    // A window on the timeline where a screen or callout is up, for the
+    // keyboard: never empty, never inverted.
+    function windowOf(a0, b0) {
+      var mid = (a0 + b0) / 2;
+      return [Math.min(a0 + 0.03, mid - 0.005), Math.max(b0 - 0.03, mid + 0.005)];
+    }
+
     // Screens: one at a time. Each arrives soft and pulls into focus.
-    var deck = {};
+    var deck = {}, deckStart = {};
     all(hud, '.j-focus').forEach(function (f) {
       var s = num(f, 'data-shot', 1);
       (deck[s] = deck[s] || []).push(f);
@@ -314,25 +349,27 @@
       var items = deck[s].sort(function (x, y) { return num(x, 'data-focus-order', 0) - num(y, 'data-focus-order', 0); });
       var until = s;
       items.forEach(function (f) { until = Math.max(until, num(f, 'data-until', s)); });
-      var from = Math.max(hudIn + 0.03, win[s - 1][0] + 0.04);
-      var to = until >= count ? hudEnd : win[until - 1][1] - 0.01;
+      var from = Math.max(hudIn + 0.03, win[s - 1][0] + 0.01);
+      var to = until >= count ? hudEnd : win[until - 1][1];
       var step = (to - from) / items.length;
+      deckStart[s] = from;
       items.forEach(function (f, j) {
         var f0 = from + step * j, f1 = f0 + step;
         var soft = f.querySelector('.j-focus__soft');
-        f._jWindow = [f0 + 0.03, f1 - 0.03];
+        f._jWindow = windowOf(f0, f1);
         tl.fromTo(f, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.025 }, f0);
         if (soft) tl.fromTo(soft, { opacity: 1 }, { opacity: 0, duration: 0.03 }, f0 + 0.02);
         if (f1 < hudEnd - 0.001) tl.to(f, { opacity: 0, duration: 0.02 }, f1 - 0.02);
       });
     });
 
-    // Price callouts tied to a shot (the device moments).
+    // Price callouts tied to a shot (the device moments). A callout comes up
+    // with the shot's first screen and stays until the shot ends.
     all(hud, '.e-price[data-shot]').forEach(function (p) {
       var s = num(p, 'data-shot', 1);
-      var a0 = Math.max(hudIn + 0.03, win[s - 1][0] + 0.06);
-      var b0 = s >= count ? hudEnd : win[s - 1][1] - 0.01;
-      p._jWindow = [a0 + 0.03, b0 - 0.03];
+      var a0 = deckStart[s] || Math.max(hudIn + 0.03, win[s - 1][0] + 0.01);
+      var b0 = s >= count ? hudEnd : win[s - 1][1];
+      p._jWindow = windowOf(a0, b0);
       tl.fromTo(p, { opacity: 0, y: 16, pointerEvents: 'none' }, { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.03 }, a0);
       if (s < count) tl.to(p, { opacity: 0, pointerEvents: 'none', duration: 0.02 }, b0 - 0.02);
     });
@@ -343,7 +380,7 @@
     html.classList.add('j-on');
     S.chapters.forEach(function (ch, i) { chapterTimeline(ch, i + 1, made); });
     return function () {
-      html.classList.remove('j-on');
+      html.classList.remove('j-on', 'j-open-off');
       made.forEach(remove);
       all(document, '.j-chapter').forEach(function (ch) { ch.classList.remove('is-in', 'is-hud'); });
       all(document, '.j-focus, .e-price').forEach(function (el) { delete el._jWindow; });
@@ -389,12 +426,31 @@
     };
   }
 
+  // ── Plain mode: reduced motion, or no libraries ─────────────────────────
+  // The stacked layout as served. The jump wiring is already on; an
+  // IntersectionObserver follows the scroll for the pill, the door and GA4.
+  function plain() {
+    if (!S || S.mode) return;
+    S.mode = 'plain';
+    window.clearTimeout(S.timer);
+    html.classList.remove('j-on', 'j-open-off');
+    if (!window.IntersectionObserver) return;
+    S.io = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setCurrent(num(entry.target, 'data-chapter', 1));
+      });
+    }, { rootMargin: '-55% 0px -45% 0px' });   // the chapter crossing a line just below the middle
+    S.chapters.forEach(function (ch) { S.io.observe(ch); });
+  }
+
   function build() {
+    if (!S || S.mode) return;
+    S.mode = 'motion';
+    window.clearTimeout(S.timer);
     var gsap = window.gsap;
     gsap.registerPlugin(window.ScrollTrigger);
     window.ScrollTrigger.config({ ignoreMobileResize: true });
     all(S.scope, '.j-focus').forEach(soften);
-    wire();
     S.mm = gsap.matchMedia();
     S.mm.add(PIN, pinned);
     S.mm.add(FLOW, flow);
@@ -404,26 +460,31 @@
     try { target = window.location.hash.length > 1 ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null; } catch (e) { target = null; }
     var home = target && target.closest ? target.closest('.j-chapter') : null;
     if (home) jump(num(home, 'data-chapter', 1), false);
+    html.classList.add('j-ready');
   }
 
   function init(root) {
-    if (S || !window.matchMedia || window.matchMedia(REDUCE).matches) return;
+    if (S || !window.matchMedia) return;
     var scope = root && root.querySelectorAll ? root : document;
     var chapters = all(scope, '.j-chapter');
     if (!chapters.length || !window.Promise) return;
     var now = scope.querySelector('.j-pill__now');
-    S = { scope: scope, chapters: chapters, current: 0, seen: {}, off: [], mm: null,
-      pillText: now ? now.textContent : '' };
+    S = { scope: scope, chapters: chapters, current: 0, seen: {}, off: [], mm: null, io: null,
+      mode: '', timer: 0, pillText: now ? now.textContent : '' };
     html.classList.add('j-js');
-    // Set the layout class before the libraries arrive, so the page does not
-    // jump from stacked to pinned once they load.
+    wire();
+    if (window.matchMedia(REDUCE).matches) { plain(); return; }
+    // The inline script in the page head has usually set this already.
     if (window.matchMedia(PIN).matches) html.classList.add('j-on');
-    libs().then(function () { if (S) build(); }, function () { destroy(); });
+    S.timer = window.setTimeout(plain, LIBS_WAIT);
+    libs().then(build, plain);
   }
 
   function destroy() {
     if (!S) return;
     var s = S;
+    window.clearTimeout(s.timer);
+    if (s.io) s.io.disconnect();
     if (s.mm) s.mm.revert();
     s.off.forEach(function (fn) { fn(); });
     all(s.scope, '.j-focus__soft').forEach(remove);
@@ -433,11 +494,17 @@
     var now = s.scope.querySelector('.j-pill__now');
     if (now) now.textContent = s.pillText;
     setDoor('');
-    html.classList.remove('j-js', 'j-on');
+    html.classList.remove('j-js', 'j-on', 'j-ready', 'j-open-off');
     S = null;
   }
 
-  window.EaveJourney = { init: init, destroy: destroy };
+  // Called by the page's inline script if the tour is not ready in time.
+  function fallback() {
+    if (S) plain();
+    else html.classList.remove('j-js', 'j-on');
+  }
+
+  window.EaveJourney = { init: init, destroy: destroy, fallback: fallback };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { init(document); });
   } else {
