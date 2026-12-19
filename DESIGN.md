@@ -1,0 +1,24 @@
+# Eave design system
+
+This is a stub. The impeccable documenter fills it in at the end of run 2.
+
+Until then the source of truth is the code:
+
+- `assets/eave.css` holds the tokens, materials and components of the Dec 2026 look (the night control panel). Each section opens with a comment that shows the markup it expects.
+- `docs/design/components.html` shows every component on one page. It is local to the run worktree (`../eave-marketing-run`): `docs/` is gitignored, so the file is not in the repo and never deploys. Open it from a local server there (`python3 -m http.server 3456`, then `/docs/design/components.html`).
+- `scripts/nav.html` is the one copy of the top nav and the phone menu. `python3 scripts/nav.py --write` puts it into every page between `<!-- nav:start -->` and `<!-- nav:end -->`; `bash scripts/check-nav.sh` fails if a page has drifted or the block has picked up an inline style or handler.
+- `assets/nav.js` is the nav's behaviour, loaded from that block: `aria-expanded` on the three menu buttons and the hamburger, Escape to close, the phone menu. The menus still open on hover and keyboard focus without it; the phone menu does not.
+- `assets/vendor/gsap/` holds GSAP and ScrollTrigger for the homepage journey, with a licence notice in `LICENSE.txt`.
+
+## What is settled
+
+- Colours: night `#0E1C2B`, navy `#1F3A52`, blue `#6FA8C9`, amber `#F2B45A`, steel `#C9CED3`. Jade `#2E6464` is retired.
+- Type: Archivo for everything (display at `font-stretch: 125%`), Michroma for small silkscreen labels, Sacramento for the wordmark only.
+- Pages opt in with `<body class="e-page">`. Pages still on `assets/support.css` keep the old look and share only the nav markup.
+- The aim is 4.5:1 for every text and surface pair and 44 px for every link and button. The components page was measured against both on 18 Dec 2026, including a readout nested in a steel panel and a heading set on steel. A new nesting of surfaces needs its own check: a dark surface inside a light one has to restore its colours by hand, as `.e-panel .e-readout` does.
+- Blur is never animated. `[data-e-focus]` switches at once and is for small things; scene images use `.e-focus`, which fades between a sharp copy and a blurred copy.
+- The nav shows the hamburger at 960 px and below. The rail, pill and door layouts change at 900 px.
+
+## Classes other work relies on
+
+`.e-nav` (hooks `.nav-cta`, `.nav-signin`, `.nav-all`; states `.is-open`, `.is-dismissed`), `.e-btn` / `.e-btn--primary`, `.e-nameplate` (`__label`, `__entry`), `.e-price` (`__product`, `__readout`, `__link`), `.e-caption` (`__kicker`, `__exit`), `.e-rail` (`__item[aria-current="step"]`), `.e-pill`, `.e-door` (`__hook`, `__screen`, `__proof`, `__price`, `__faq`, `__start`), `.e-slot` (`data-code`), `.e-focus` (`__sharp`, `__soft`, `.is-soft`).

@@ -1,0 +1,1131 @@
+/* Eave visual system (Dec 2026).
+   The night control panel: a dark sky, brushed steel panels, backlit readouts.
+   Materials come from the Main artboard, the caption card and scrub states from
+   the Door artboard. Pages opt in with <body class="e-page">; legacy pages keep
+   assets/support.css and only share the nav markup.
+
+   Fonts (add to the page head):
+   https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Michroma&family=Sacramento&display=swap
+
+   Sections: tokens, base, type, buttons, nav, materials, nameplate, price,
+   caption, focus pull, rail, pill, slot, door template, motion.
+   Nav behaviour (aria-expanded, Escape, the phone menu) is assets/nav.js. */
+
+/* ── Tokens ── */
+:root {
+  --e-night: #0E1C2B;
+  --e-navy: #1F3A52;
+  --e-blue: #6FA8C9;
+  --e-amber: #F2B45A;
+  --e-steel: #C9CED3;
+
+  --e-deep: #07111C;      /* below the horizon, readout wells */
+  --e-ink: #F4F7FA;       /* headings on night */
+  --e-mist: #C9D8E3;      /* body copy on night */
+  --e-silk: #8FB3C8;      /* silkscreen labels on night */
+  --e-link: #CFE2EE;
+  --e-etch: #0E1C2B;      /* silkscreen labels and copy on steel */
+  --e-ring: rgba(111, 168, 201, 0.35);
+  --e-hairline: rgba(201, 216, 227, 0.16);
+
+  --e-font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --e-font-silk: "Michroma", "Archivo", system-ui, sans-serif;
+  --e-font-mark: "Sacramento", cursive;
+
+  --e-nav-h: 76px;
+  --e-gutter: max(24px, calc((100vw - 1120px) / 2));
+  --e-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --e-z-rail: 40;
+  --e-z-pill: 50;
+  --e-z-menu: 90;
+  --e-z-nav: 100;
+
+  --e-steel-face:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.03) 1px 3px),
+    linear-gradient(160deg, #D9DDE1 0%, #B4BBC2 45%, #CBD1D6 62%, #A7AFB6 100%);
+  --e-readout-face: linear-gradient(180deg, #0B1724, #13283C);
+  --e-backlit-face: radial-gradient(circle at 50% 0%, #1C344B 0%, #0B1724 80%);
+}
+
+/* ── Base (opt in with body.e-page) ── */
+.e-page {
+  margin: 0;
+  background: var(--e-night);
+  color: var(--e-mist);
+  font-family: var(--e-font);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.e-page *,
+.e-page *::before,
+.e-page *::after { box-sizing: border-box; }
+.e-page img { max-width: 100%; height: auto; }
+.e-page a { color: var(--e-link); }
+.e-page a:hover { color: #FFFFFF; }
+.e-page h1,
+.e-page h2,
+.e-page h3 { color: var(--e-ink); margin: 0; }
+.e-page p { margin: 0; }
+.e-page :focus-visible,
+.e-nav :focus-visible,
+.e-nav__menu :focus-visible,
+.e-btn:focus-visible,
+.e-rail :focus-visible,
+.e-pill :focus-visible,
+.e-caption :focus-visible {
+  outline: 2px solid var(--e-blue);
+  outline-offset: 3px;
+}
+.e-panel :focus-visible,
+.e-price :focus-visible {
+  outline-color: var(--e-navy);
+}
+.e-panel .e-readout :focus-visible,
+.e-price .e-readout :focus-visible {
+  outline-color: var(--e-blue);
+}
+
+.e-page a.skip-link,
+.e-page a.skip-link:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: var(--e-ink);
+  color: var(--e-night);
+  font-family: var(--e-font);
+  font-weight: 700;
+}
+
+/* ── Type ── */
+.e-display {
+  font-family: var(--e-font);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--e-ink);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.e-title {
+  font-family: var(--e-font);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.15;
+  color: var(--e-ink);
+  text-wrap: balance;
+}
+.e-lede {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.45;
+  color: var(--e-mist);
+  max-width: 62ch;
+}
+/* Silkscreen label: the small printed lettering on the panel. */
+.e-label {
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--e-silk);
+}
+.e-label--amber { color: var(--e-amber); }
+.e-wordmark {
+  font-family: var(--e-font-mark);
+  font-size: 44px;
+  line-height: 1;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+/* ── Buttons ── */
+.e-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(207, 226, 238, 0.55);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--e-ink);
+  font-family: var(--e-font);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.e-page a.e-btn { color: var(--e-ink); }
+.e-btn:hover { background: rgba(111, 168, 201, 0.18); }
+.e-btn--primary,
+.e-page a.e-btn--primary {
+  border-color: transparent;
+  background: var(--e-blue);
+  color: var(--e-deep);
+}
+.e-btn--primary:hover,
+.e-page a.e-btn--primary:hover { background: #8FBEDA; color: var(--e-deep); }
+.e-panel .e-btn,
+.e-page .e-panel a.e-btn {
+  border-color: rgba(14, 28, 43, 0.6);
+  color: var(--e-etch);
+}
+.e-panel .e-btn:hover { background: rgba(14, 28, 43, 0.1); }
+.e-panel .e-btn--primary,
+.e-page .e-panel a.e-btn--primary {
+  border-color: transparent;
+  background: var(--e-night);
+  color: #FFFFFF;
+}
+.e-panel .e-btn--primary:hover,
+.e-page .e-panel a.e-btn--primary:hover { background: var(--e-navy); color: #FFFFFF; }
+/* A readout set into a panel is dark again, so buttons take the night colours back. */
+.e-panel .e-readout .e-btn,
+.e-page .e-panel .e-readout a.e-btn {
+  border-color: rgba(207, 226, 238, 0.55);
+  color: var(--e-ink);
+}
+.e-panel .e-readout .e-btn:hover { background: rgba(111, 168, 201, 0.18); }
+.e-panel .e-readout .e-btn--primary,
+.e-page .e-panel .e-readout a.e-btn--primary {
+  border-color: transparent;
+  background: var(--e-blue);
+  color: var(--e-deep);
+}
+.e-panel .e-readout .e-btn--primary:hover,
+.e-page .e-panel .e-readout a.e-btn--primary:hover { background: #8FBEDA; color: var(--e-deep); }
+
+/* ── Nav ──
+   The shared block lives in scripts/nav.html and is written into every page by
+   scripts/nav.py. It keeps the legacy class names so pages on support.css still
+   work; these rules restyle the same markup for pages on this file. The Products
+   menu (.nav-moments) is grouped by moment: one label, then its products. */
+.e-nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--e-z-nav);
+  background: rgba(11, 23, 36, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--e-hairline);
+}
+.e-nav .nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 36px;
+  max-width: none;
+  height: var(--e-nav-h);
+  margin: 0;
+  padding: 0 48px;
+}
+.e-nav .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--e-font-mark);
+  font-size: 44px;
+  line-height: 1;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.e-nav .nav-links {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e-nav .nav-links > li > a,
+.e-nav .nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--e-link);
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.e-nav .nav-links > li > a:hover,
+.e-nav .nav-dropdown-toggle:hover,
+.e-nav .nav-dropdown:focus-within .nav-dropdown-toggle { color: #FFFFFF; }
+.e-nav .nav-caret { font-size: 0.75rem; opacity: 0.8; }
+.e-nav .nav-dropdown { position: relative; }
+.e-nav .nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  min-width: 240px;
+  max-height: calc(100vh - var(--e-nav-h) - 16px);
+  margin: 8px 0 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--e-deep);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--e-ring), 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+}
+.e-nav .nav-dropdown-right .nav-dropdown-menu { left: auto; right: 0; }
+.e-nav .nav-dropdown:hover .nav-dropdown-menu,
+.e-nav .nav-dropdown:focus-within .nav-dropdown-menu,
+.e-nav .nav-dropdown.is-open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+}
+/* The menu hangs 8px below its button. This strip fills that space while the
+   menu is open, so the pointer never leaves the hover area on the way down. */
+.e-nav .nav-dropdown:hover::after,
+.e-nav .nav-dropdown:focus-within::after,
+.e-nav .nav-dropdown.is-open::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 240px;
+  height: 8px;
+}
+.e-nav .nav-dropdown-right:hover::after,
+.e-nav .nav-dropdown-right:focus-within::after,
+.e-nav .nav-dropdown-right.is-open::after { left: auto; right: 0; }
+/* Set by assets/nav.js after Escape or a second click on the button. */
+.e-nav .nav-dropdown.is-dismissed .nav-dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+}
+.e-nav .nav-dropdown.is-dismissed::after { content: none; }
+.e-nav .nav-dropdown-menu li { margin: 0; padding: 0; border: 0; }
+.e-nav .nav-dropdown-menu li.nav-all {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--e-hairline);
+}
+.e-nav .nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--e-ink);
+  font-family: var(--e-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.e-nav .nav-dropdown-menu a:hover { background: rgba(111, 168, 201, 0.18); color: #FFFFFF; }
+.e-nav .nav-app { color: var(--e-silk); font-weight: 400; white-space: pre; }
+.e-nav .nav-group {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--e-amber);
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Moment on the left, its products on the right, like a legend on a dial. */
+.e-nav .nav-moments {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 4px;
+}
+.e-nav .nav-moments .nav-group { grid-column: 1; }
+.e-nav .nav-moments .nav-item,
+.e-nav .nav-moments .nav-addon { grid-column: 2; }
+.e-nav .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.e-nav .nav-right .btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--e-link);
+  font-family: var(--e-font-silk);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.e-nav .nav-right .btn:hover { color: #FFFFFF; opacity: 1; }
+/* .nav-cta is the hook; .btn-jade stays in the markup for pages on the old CSS. */
+.e-nav .nav-right .nav-cta {
+  padding: 0 22px;
+  background: var(--e-blue);
+  color: var(--e-deep);
+  font-family: var(--e-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.e-nav .nav-right .nav-cta:hover { background: #8FBEDA; color: var(--e-deep); }
+.e-nav .nav-cta-label { font-size: 0.9375rem; font-weight: 700; }
+.e-nav .hamburger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
+.e-nav .hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--e-ink);
+}
+.e-nav__menu {
+  display: none;
+  position: fixed;
+  top: var(--e-nav-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--e-z-menu);
+  padding: 8px 24px calc(32px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--e-deep);
+  border-bottom: 1px solid var(--e-hairline);
+}
+.e-nav__menu.open { display: block; }
+.e-nav__menu a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--e-hairline);
+  color: var(--e-ink);
+  font-family: var(--e-font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.e-nav__menu .nav-app { color: var(--e-silk); font-weight: 400; white-space: pre-wrap; }
+.e-nav__menu .mobile-menu-label {
+  padding: 22px 0 6px;
+  border-bottom: 1px solid var(--e-hairline);
+  color: var(--e-amber);
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.e-nav__menu a.btn {
+  display: inline-flex;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--e-blue);
+  color: var(--e-deep);
+  font-weight: 700;
+}
+@media (max-width: 1080px) {
+  .e-nav .nav-inner { gap: 16px; padding: 0 24px; }
+  .e-nav .nav-links > li > a,
+  .e-nav .nav-dropdown-toggle { padding: 0 8px; letter-spacing: 0.1em; }
+}
+/* The full bar needs about 946px, so the hamburger takes over below 960. */
+@media (max-width: 960px) {
+  :root { --e-nav-h: 60px; }
+  .e-nav .wordmark { font-size: 38px; }
+  .e-nav .nav-links,
+  .e-nav .nav-right .btn { display: none; }
+  .e-nav .hamburger { display: flex; }
+}
+
+/* ── Materials ── */
+/* Brushed steel face plate. Copy on it is etched navy, never white. */
+.e-panel {
+  position: relative;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 28px;
+  background-color: var(--e-steel);
+  background-image: var(--e-steel-face);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: var(--e-etch);
+}
+.e-panel .e-label,
+.e-price .e-label { color: var(--e-etch); }
+.e-page .e-panel a { color: var(--e-etch); }
+.e-page .e-panel h1,
+.e-page .e-panel h2,
+.e-page .e-panel h3,
+.e-panel .e-title,
+.e-panel .e-display,
+.e-panel .e-lede,
+.e-page .e-price h1,
+.e-page .e-price h2,
+.e-page .e-price h3,
+.e-price .e-title,
+.e-price .e-display,
+.e-price .e-lede { color: var(--e-etch); }
+/* Readout well: the dark display set into a panel. */
+.e-readout {
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--e-readout-face);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+  color: var(--e-mist);
+}
+/* A readout inside a panel is a dark surface on a light one: labels, links
+   and headings go back to the night colours. */
+.e-panel .e-readout .e-label,
+.e-price .e-readout .e-label { color: var(--e-silk); }
+.e-panel .e-readout .e-label--amber,
+.e-price .e-readout .e-label--amber { color: var(--e-amber); }
+.e-page .e-panel .e-readout a,
+.e-page .e-price .e-readout a { color: var(--e-link); }
+.e-page .e-panel .e-readout a:hover,
+.e-page .e-price .e-readout a:hover { color: #FFFFFF; }
+.e-page .e-panel .e-readout h1,
+.e-page .e-panel .e-readout h2,
+.e-page .e-panel .e-readout h3,
+.e-panel .e-readout .e-title,
+.e-panel .e-readout .e-display,
+.e-page .e-price .e-readout h1,
+.e-page .e-price .e-readout h2,
+.e-page .e-price .e-readout h3,
+.e-price .e-readout .e-title,
+.e-price .e-readout .e-display { color: var(--e-ink); }
+.e-panel .e-readout .e-lede,
+.e-price .e-readout .e-lede { color: var(--e-mist); }
+
+/* ── Nameplate ──
+   A backlit record plate: one label, then the facts on file.
+   <dl class="e-nameplate"><dt class="e-nameplate__label">Home record</dt>
+   <dd class="e-nameplate__entry"><span>Roof</span><b>2019</b></dd></dl> */
+.e-nameplate {
+  display: grid;
+  gap: 0;
+  width: min(100%, 340px);
+  margin: 0;
+  padding: 22px 24px 14px;
+  border-radius: 18px;
+  background: var(--e-backlit-face);
+  box-shadow: inset 0 0 0 2px var(--e-blue), 0 0 26px rgba(111, 168, 201, 0.5);
+  color: var(--e-ink);
+}
+.e-nameplate__label {
+  margin: 0 0 8px;
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--e-blue);
+  text-shadow: 0 0 12px rgba(111, 168, 201, 0.7);
+}
+.e-nameplate__entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--e-hairline);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--e-mist);
+}
+.e-nameplate__entry b,
+.e-nameplate__entry strong {
+  font-weight: 700;
+  font-stretch: 112%;
+  color: var(--e-ink);
+  text-align: right;
+}
+
+/* ── Price callout ──
+   A steel plate with the price in a readout well.
+   <div class="e-price"><p class="e-price__product">Intelligence</p>
+   <p class="e-price__readout">$2.99<small>/mo</small> <span>or $24/yr</span></p>
+   <a class="e-price__link" href="/pricing">See every price</a></div> */
+.e-price {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 420px);
+  padding: 24px;
+  border-radius: 24px;
+  background-color: var(--e-steel);
+  background-image: var(--e-steel-face);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: var(--e-etch);
+}
+.e-price__product {
+  margin: 0;
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--e-etch);
+}
+.e-price__readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--e-readout-face);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+.e-price__readout small {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--e-mist);
+}
+.e-price__readout span {
+  font-size: 1rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  color: var(--e-mist);
+}
+.e-price__note {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--e-etch);
+}
+.e-price__link,
+.e-page a.e-price__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--e-etch);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.e-price__link:hover,
+.e-page a.e-price__link:hover { color: var(--e-navy); }
+
+/* ── Chapter caption card (Door artboard) ──
+   <div class="e-caption"><p class="e-caption__kicker">01 / 09 · This week</p>
+   <h2>…</h2><p>…</p><a class="e-caption__exit" href="…">…</a></div> */
+.e-caption {
+  width: min(100%, 460px);
+  padding: 24px 26px;
+  border-radius: 18px;
+  background: rgba(7, 17, 28, 0.86);
+  box-shadow: inset 0 0 0 1px var(--e-ring);
+  color: var(--e-mist);
+}
+.e-caption__kicker {
+  margin: 0;
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--e-amber);
+}
+.e-caption h2,
+.e-caption__title {
+  margin: 10px 0 0;
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.15;
+  color: var(--e-ink);
+}
+.e-caption p:not(.e-caption__kicker) {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--e-mist);
+}
+.e-caption__exit,
+.e-page a.e-caption__exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--e-link);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.e-caption__exit:hover,
+.e-page a.e-caption__exit:hover { color: #FFFFFF; }
+
+/* Scrub states for small things the journey script marks (a caption card, a
+   label). They switch at once: blur is never animated. Without the script, and
+   with reduced motion, nothing carries these attributes and everything reads
+   in focus. Do not put data-e-focus on a scene image; use .e-focus for those. */
+[data-e-focus="out"] { filter: blur(5px); }
+[data-e-focus="in"] { filter: none; }
+
+/* Focus pull for images: two copies stacked, one sharp and one blurred ahead
+   of time, and only opacity moves between them.
+   <div class="e-focus"><img class="e-focus__sharp" …><img class="e-focus__soft" … alt="" aria-hidden="true"></div>
+   Add .is-soft (or data-e-focus="out") to the wrapper to show the blurred copy. */
+.e-focus { position: relative; display: block; }
+.e-focus__sharp { display: block; width: 100%; }
+.e-focus__soft {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.e-focus[data-e-focus="out"] { filter: none; }
+.e-focus.is-soft > .e-focus__soft,
+.e-focus[data-e-focus="out"] > .e-focus__soft { opacity: 1; }
+
+/* ── Chapter rail (wide screens) ──
+   <nav class="e-rail" aria-label="Chapters"><ol>
+   <li><button class="e-rail__item" aria-current="step">Looking</button></li></ol></nav>
+   Set --e-progress (0 to 1) on .e-rail to fill the track. */
+.e-rail {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  z-index: var(--e-z-rail);
+  transform: translateY(-50%);
+}
+.e-rail ol,
+.e-rail ul {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 28px;
+  background: rgba(7, 17, 28, 0.86);
+  box-shadow: inset 0 0 0 1px var(--e-ring);
+}
+.e-rail ol::before,
+.e-rail ol::after,
+.e-rail ul::before,
+.e-rail ul::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 26px;
+  bottom: 28px;
+  width: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.e-rail ol::after,
+.e-rail ul::after {
+  background: var(--e-blue);
+  transform: scaleY(var(--e-progress, 0));
+  transform-origin: 50% 0;
+}
+.e-rail__item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--e-mist);
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  text-decoration: none;
+  cursor: pointer;
+}
+.e-rail__item::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7A8B99;
+  box-shadow: 0 0 0 3px var(--e-deep);
+}
+.e-rail__item:hover { color: #FFFFFF; }
+.e-rail__item[aria-current="step"] {
+  background: rgba(111, 168, 201, 0.18);
+  color: #FFFFFF;
+}
+.e-rail__item[aria-current="step"]::before {
+  background: var(--e-blue);
+  box-shadow: 0 0 0 3px var(--e-deep), 0 0 12px 3px var(--e-blue);
+}
+
+/* ── Chapter pill (phones) ──
+   A native <details>, so it opens and closes without script.
+   <details class="e-pill"><summary>03 / 09 · Under contract</summary>
+   <ol class="e-pill__list"><li><a class="e-pill__item" href="#ch-1">Looking</a></li></ol></details> */
+.e-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--e-z-pill);
+  display: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+}
+.e-pill > summary,
+.e-pill__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 24px;
+  background: rgba(7, 17, 28, 0.94);
+  box-shadow: inset 0 0 0 1px var(--e-ring), 0 12px 30px rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+.e-pill > summary::-webkit-details-marker { display: none; }
+.e-pill > summary::after,
+.e-pill__toggle::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--e-blue);
+  border-top: 2px solid var(--e-blue);
+  transform: translateY(2px) rotate(-45deg);
+}
+.e-pill[open] > summary::after { transform: translateY(-2px) rotate(135deg); }
+.e-pill__list {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(60vh, 460px);
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: 18px;
+  background: var(--e-deep);
+  box-shadow: inset 0 0 0 1px var(--e-ring), 0 24px 60px rgba(0, 0, 0, 0.6);
+  transform: translateX(-50%);
+}
+.e-pill__item,
+.e-page a.e-pill__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--e-ink);
+  font-family: var(--e-font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.e-pill__item[aria-current="step"] {
+  background: rgba(111, 168, 201, 0.18);
+  color: #FFFFFF;
+}
+@media (max-width: 900px) {
+  .e-rail { display: none; }
+  .e-pill { display: block; }
+}
+
+/* ── Image slot ──
+   A named place for a scene image. Empty, it shows its code from the image
+   briefs; an <img> or <picture> inside covers the code.
+   <figure class="e-slot" data-code="A1"></figure> */
+.e-slot {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--e-slot-ratio, 16 / 9);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #07111C 0%, #14304A 55%, #2F5878 100%);
+  box-shadow: inset 0 0 0 1px var(--e-ring);
+}
+.e-slot::before {
+  content: attr(data-code);
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(7, 17, 28, 0.86);
+  color: var(--e-amber);
+  font-family: var(--e-font-silk);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+}
+.e-slot > img,
+.e-slot > picture,
+.e-slot > picture > img,
+.e-slot > video {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.e-slot--tall { --e-slot-ratio: 4 / 5; }
+.e-slot--square { --e-slot-ratio: 1 / 1; }
+/* Safari 14 and earlier have no aspect-ratio: hold the height with padding. */
+@supports not (aspect-ratio: 1 / 1) {
+  .e-slot { height: 0; padding-top: 56.25%; }
+  .e-slot--tall { padding-top: 125%; }
+  .e-slot--square { padding-top: 100%; }
+}
+
+/* ── Door page template ──
+   <main class="e-door"> with six sections in this order:
+   hook, screen, proof, price, faq, start. */
+.e-door { display: block; }
+.e-door > section {
+  padding: clamp(48px, 7vw, 96px) var(--e-gutter);
+}
+.e-door__hook {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  background: linear-gradient(180deg, #07111C 0%, #14304A 70%, #1F3A52 100%);
+}
+.e-door__hook h1,
+.e-door__hook .e-display {
+  max-width: 18ch;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.e-door__hook p {
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.45;
+}
+.e-door__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+.e-door__screen {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  background: var(--e-navy);
+}
+.e-door__screen figure { width: min(100%, 1040px); margin: 0; }
+.e-door__screen img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 0 0 8px #0B0F14, 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+.e-door__screen .e-slot img { border-radius: 0; box-shadow: none; }
+.e-door__screen figcaption {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  color: var(--e-mist);
+  text-align: center;
+}
+.e-door__proof { display: grid; gap: 32px; }
+.e-door__points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e-door__point {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 2px solid var(--e-blue);
+}
+.e-door__figure {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  color: var(--e-amber);
+}
+.e-door__point h3 { font-size: 1.1875rem; line-height: 1.25; }
+.e-door__source,
+.e-page a.e-door__source {
+  font-size: 0.875rem;
+  color: var(--e-silk);
+}
+.e-page a.e-door__source {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+.e-page a.e-door__source:hover { color: #FFFFFF; }
+.e-door__price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+  background: var(--e-deep);
+}
+.e-door__faq { display: grid; gap: 24px; }
+.e-door__faq details {
+  max-width: 760px;
+  border-top: 1px solid var(--e-hairline);
+}
+.e-door__faq details:last-of-type { border-bottom: 1px solid var(--e-hairline); }
+.e-door__faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 0;
+  color: var(--e-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.e-door__faq summary::-webkit-details-marker { display: none; }
+.e-door__faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-right: 2px solid var(--e-blue);
+  border-bottom: 2px solid var(--e-blue);
+  transform: translateY(-3px) rotate(45deg);
+}
+.e-door__faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.e-door__faq details > :not(summary) { max-width: 68ch; padding: 0 0 20px; }
+.e-door__start {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  background: linear-gradient(180deg, #14304A 0%, #07111C 100%);
+}
+.e-door__badge,
+.e-page a.e-door__badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.e-door__badge img { display: block; width: auto; height: 44px; }
+@media (max-width: 900px) {
+  .e-door__points { grid-template-columns: minmax(0, 1fr); }
+  .e-door__price { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .e-display,
+  .e-door__hook h1 { font-stretch: 112%; }
+  .e-nameplate,
+  .e-price { width: 100%; }
+}
+
+/* ── Motion ──
+   Small state changes only. The journey timeline lives in assets/journey. */
+@media (prefers-reduced-motion: no-preference) {
+  .e-btn,
+  .e-nav .nav-right .btn,
+  .e-nav .nav-dropdown-menu a,
+  .e-rail__item,
+  .e-pill__item { transition: background-color 0.16s ease, color 0.16s ease; }
+  .e-nav .nav-dropdown-menu { transition: opacity 0.16s ease, visibility 0.16s; }
+  .e-rail ol::after,
+  .e-rail ul::after { transition: transform 0.3s var(--e-ease); }
+  .e-focus__soft { transition: opacity 0.5s var(--e-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-e-focus="out"] { filter: none; }
+  .e-focus.is-soft > .e-focus__soft,
+  .e-focus[data-e-focus="out"] > .e-focus__soft { opacity: 0; }
+}
