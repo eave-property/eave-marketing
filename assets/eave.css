@@ -956,11 +956,30 @@
 }
 
 /* ── Door page template ──
-   <main class="e-door"> with six sections in this order:
-   hook, screen, proof, price, faq, start. */
+   <main class="e-door"> with seven sections in this order:
+   hook, screen, proof, price, faq, start, next. A page may put its own
+   .e-door__band sections between proof and price. */
 .e-door { display: block; }
 .e-door > section {
   padding: clamp(48px, 7vw, 96px) var(--e-gutter);
+}
+.e-door [id] { scroll-margin-top: calc(var(--e-nav-h) + 16px); }
+/* A column of copy inside a section: hook text beside a scene, price terms
+   beside the callout, a heading group above a list. */
+.e-door__copy {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+.e-door__copy > p { max-width: 62ch; }
+.e-door__fine,
+.e-door__hook .e-door__fine {
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--e-silk);
 }
 .e-door__hook {
   display: grid;
@@ -984,6 +1003,19 @@
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   line-height: 1.45;
 }
+.e-door__hook .e-label { max-width: none; font-size: 0.6875rem; line-height: 1.5; }
+.e-door__hook .e-door__copy { gap: 20px; }
+/* Hook with something beside the copy: a scene slot or a nameplate.
+   <section class="e-door__hook e-door__hook--split">
+   <div class="e-door__copy">…</div><figure class="e-slot">…</figure></section> */
+.e-door__hook--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 32px 56px;
+}
+.e-door__hook--split h1 { max-width: 22ch; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.125rem); }
+.e-door__hook--split > .e-slot { width: 100%; }
+.e-door__hook--split > .e-nameplate { justify-self: center; }
 .e-door__actions {
   display: flex;
   flex-wrap: wrap;
@@ -997,7 +1029,14 @@
   justify-items: center;
   background: var(--e-navy);
 }
-.e-door__screen figure { width: min(100%, 1040px); margin: 0; }
+/* The captures are 1000 px wide with no 2x source yet, so the figure never
+   grows past the image's own width (a page with a narrower capture sets
+   its own lower cap). On phones each door swaps in a phone capture or a
+   crop of the one card its caption is about, through <picture>. */
+.e-door__screen figure { width: min(100%, 1000px); margin: 0; }
+.e-door__screen picture { display: block; }
+/* A crop of one part of a capture: narrower than a whole screen. */
+.e-door__screen--crop figure { width: min(100%, 686px); }
 .e-door__screen img {
   display: block;
   width: 100%;
@@ -1011,6 +1050,30 @@
   color: var(--e-mist);
   text-align: center;
 }
+.e-door__screen > .e-title,
+.e-door__screen > .e-lede { text-align: center; }
+/* A phone capture beside its copy, in place of one wide screen. */
+.e-door__screen--phone {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 72px;
+  align-items: center;
+  justify-items: start;
+}
+.e-door__screen--phone figure { width: min(100%, 300px); justify-self: center; }
+.e-door__screen--phone img { border-radius: 30px; }
+.e-door__screen--phone figcaption { margin-top: 24px; }
+/* Ruled list of what the record keeps: <li><b>Name</b>One line.</li> */
+.e-door__keeps {
+  display: grid;
+  width: 100%;
+  max-width: 60ch;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.e-door__keeps li { padding: 14px 0; border-top: 1px solid var(--e-hairline); }
+.e-door__keeps li:last-child { border-bottom: 1px solid var(--e-hairline); }
+.e-door__keeps b { display: block; color: var(--e-ink); font-weight: 700; }
 .e-door__proof { display: grid; gap: 32px; }
 .e-door__points {
   display: grid;
@@ -1048,13 +1111,99 @@
   text-underline-offset: 4px;
 }
 .e-page a.e-door__source:hover { color: #FFFFFF; }
+/* A page's own section between proof and price. */
+.e-door__band { display: grid; gap: 32px; }
+.e-door__band--navy { background: var(--e-navy); }
+/* Stages in order beside a nameplate (the buyer's path from looking to closing). */
+.e-door__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 56px;
+  align-items: start;
+}
+.e-door__detail > .e-title { grid-column: 1 / -1; }
+.e-door__stages { display: grid; margin: 0; padding: 0; list-style: none; }
+.e-door__stage {
+  display: grid;
+  gap: 6px;
+  max-width: 68ch;
+  padding: 20px 0;
+  border-top: 1px solid var(--e-hairline);
+}
+.e-door__stage h3 { font-size: 1.1875rem; line-height: 1.25; }
+.e-page .e-door__stage a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+/* A checklist printed on the page: groups of tasks, each with a box to tick by eye. */
+.e-checklist { display: grid; gap: 32px; }
+.e-checklist__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+.e-checklist__group {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 2px solid var(--e-blue);
+}
+.e-checklist__group h3 { font-size: 1.1875rem; line-height: 1.25; }
+.e-checklist__group ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* A plain marker. These are not tick boxes, so they must not look like one. */
+.e-checklist__group li { position: relative; padding-left: 22px; color: var(--e-ink); }
+.e-checklist__group li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 10px;
+  height: 2px;
+  background: var(--e-blue);
+}
 .e-door__price {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 32px;
-  align-items: center;
+  align-items: start;
   background: var(--e-deep);
 }
+.e-door__price .e-door__actions { margin-top: 4px; }
+.e-door__price h3 { font-size: 1.1875rem; line-height: 1.25; }
+.e-door__terms { display: grid; gap: 8px; max-width: 62ch; margin: 0; padding: 0 0 0 20px; }
+/* A quiet block under the price, full width (the six-or-more waitlist). */
+.e-door__waitlist {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  padding-top: 28px;
+  border-top: 1px solid var(--e-hairline);
+}
+/* One-field email form: <form class="e-field"> label, row (input, button), status. */
+.e-field { display: grid; gap: 8px; width: min(100%, 560px); }
+.e-field__label { color: var(--e-ink); font-size: 0.9375rem; font-weight: 700; }
+.e-field__row { display: flex; flex-wrap: wrap; gap: 12px; }
+.e-field__input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(207, 226, 238, 0.55);
+  border-radius: 12px;
+  background: var(--e-deep);
+  color: var(--e-ink);
+  font-family: var(--e-font);
+  font-size: 1rem;
+}
+.e-field__input::placeholder { color: var(--e-silk); opacity: 1; }
+.e-field__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.e-field__status { min-height: 1.5em; color: var(--e-mist); font-size: 0.9375rem; }
 .e-door__faq { display: grid; gap: 24px; }
 .e-door__faq details {
   max-width: 760px;
@@ -1100,9 +1249,90 @@
   min-height: 44px;
 }
 .e-door__badge img { display: block; width: auto; height: 44px; }
+/* Google's PNG carries its own clear space (about 16% each side): size it so
+   the visible badge matches Apple's 44px. */
+.e-door__badge img[src$="google-play-badge.png"] { height: 66px; margin: -11px 0; }
+/* One badge per store, each in its [data-store] slot (assets/stores.css). */
+.e-door__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.e-door__badges > [data-store] { display: flex; }
+/* Seventh section: links down to the checklists and on to the next stage.
+   <section class="e-door__next"><h2 class="e-title">…</h2>
+   <div class="e-door__next-grid"><div><h3>…</h3><ul><li><a>…</a></li></ul></div></div></section> */
+.e-door__next { display: grid; gap: 32px; border-top: 1px solid var(--e-hairline); }
+.e-door__next-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px 48px;
+}
+.e-door__next h3 { font-size: 1.0625rem; line-height: 1.3; }
+.e-door__next ul { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
+.e-door__next-grid p { margin-top: 8px; max-width: 40ch; }
+.e-page .e-door__next li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+/* ── Footer (pages on eave.css; the homepage has the same one as .j-foot) ── */
+.e-foot {
+  padding: 40px var(--e-gutter) 56px;
+  border-top: 1px solid var(--e-hairline);
+  background: var(--e-deep);
+  font-size: 0.9375rem;
+}
+.e-foot__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.e-foot__tag { margin-top: 6px; color: var(--e-silk); }
+.e-foot__links { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; }
+.e-foot__links a,
+.e-foot__links a.store-live,
+.e-foot__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.e-foot__links a:hover,
+.e-foot__legal a:hover { text-decoration: underline; }
+.e-foot__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--e-hairline);
+  color: var(--e-silk);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.e-foot__copy { max-width: 70ch; }
+.e-foot__legal { display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+@media (max-width: 960px) {
+  .e-door__hook--split { grid-template-columns: minmax(0, 1fr); }
+  .e-door__hook--split > .e-nameplate { justify-self: start; }
+}
 @media (max-width: 900px) {
   .e-door__points { grid-template-columns: minmax(0, 1fr); }
   .e-door__price { grid-template-columns: minmax(0, 1fr); }
+  .e-door__screen--phone,
+  .e-door__detail,
+  .e-checklist__groups { grid-template-columns: minmax(0, 1fr); }
+  .e-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .e-foot { padding-top: 28px; }
+  .e-foot__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px 16px; }
+  .e-foot__grid > :first-child,
+  .e-foot__grid > :last-child { grid-column: 1 / -1; }
+  .e-foot__grid > :last-child { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .e-foot__links a { overflow-wrap: anywhere; }
 }
 @media (max-width: 480px) {
   .e-display,

@@ -104,6 +104,23 @@
     });
   });
 
+  // A door page names its app door on <main data-door>. Start free in the bar
+  // and in the phone menu then opens that door, the way the homepage tour
+  // points it at the chapter on screen. A value starting with # (the
+  // Commercial interest form) keeps the visitor on the page instead.
+  var doorMain = document.querySelector('main[data-door]');
+  var door = doorMain ? doorMain.getAttribute('data-door') : '';
+  if (door) {
+    Array.prototype.forEach.call(document.querySelectorAll('a.nav-cta'), function (a) {
+      try {
+        if (door.charAt(0) === '#') { a.setAttribute('href', door); return; }
+        var u = new URL(a.href);
+        u.searchParams.set('next', door);
+        a.href = u.toString();
+      } catch (e) { /* leave the link as it is */ }
+    });
+  }
+
   // Pages written before this file call closeMobile() from their own markup.
   window.closeMobile = function () { setMenu(false); };
 })();

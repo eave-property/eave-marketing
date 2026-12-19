@@ -1,13 +1,13 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>OG gen</title>
-<!-- Edit CARDS below, run scripts/og-save-server.py, open /scripts/og-cards.html on :3457, then `await saveAll()` in the console. -->
+<!-- ?only=home, ?only=launch or ?only=doors renders one set. Edit CARDS below, run scripts/og-save-server.py, open /scripts/og-cards.html on :3457, then `await saveAll()` in the console. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Michroma&family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#ddd;font-family:'Space Grotesk',sans-serif}canvas{display:block;margin:12px auto;box-shadow:0 2px 12px rgba(0,0,0,.2)}#log{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:8px 16px;white-space:pre}
 .warm{position:absolute;left:-9999px;top:-9999px}</style>
 </head><body>
-<div class="warm"><span style="font-family:Sacramento">eave</span><span style="font-family:'Space Grotesk';font-weight:700">Aa</span><span style="font-family:'IBM Plex Mono';font-weight:600">Aa</span></div>
+<div class="warm"><span style="font-family:Sacramento">eave</span><span style="font-family:'Space Grotesk';font-weight:700">Aa</span><span style="font-family:'IBM Plex Mono';font-weight:600">Aa</span><span style="font-family:Archivo;font-weight:700;font-stretch:112%">Aa</span><span style="font-family:Michroma">Aa</span></div>
 <div id="log">loading…</div>
 <div id="cards"></div>
 <script>
@@ -35,6 +35,15 @@ const CARDS = [
   { launch: true, name: 'support-phone-calendar-and-receipts', eyebrow: 'Support · Eave on your phone', headline: 'Google Calendar and receipts, from your phone.' },
   { launch: true, name: 'support-phone-subscriptions', eyebrow: 'Support · Eave on your phone', headline: 'Subscribing in the app.' },
   { launch: true, name: 'support-phone-partners', eyebrow: 'Support · Eave on your phone', headline: 'Eave Partners on your phone.' },
+  // Front-door pages (render with ?only=doors). Night palette, no photo: the
+  // headline is the page's H1 and the eyebrow is its kicker.
+  { night: true, name: 'for-new-homeowners', eyebrow: 'Owning · Just got the keys', headline: 'Drop in the closing folder. Eave works out what you have and what’s due.' },
+  { night: true, name: 'residential', eyebrow: 'Owning · Lived here a while', headline: 'Start with the one thing that’s been nagging you.' },
+  { night: true, name: 'buyers', eyebrow: 'Buying · Looking for a home', headline: 'See what the listing doesn’t say, for every home you’re considering.' },
+  { night: true, name: 'sellers', eyebrow: 'Selling', headline: 'Start the prep list early. Hand the buyer the record at closing.' },
+  { night: true, name: 'for-landlords', eyebrow: 'Rentals · I own rentals', headline: 'Rental property maintenance for every home you rent out.' },
+  { night: true, name: 'partners-real-estate-agents', eyebrow: 'Partners · For real estate agents', headline: 'A closing gift your client keeps using.' },
+  { night: true, name: 'commercial', eyebrow: 'Buildings · Opening by invitation', headline: 'The building’s memory, for the people who run buildings.' },
 ];
 
 function wrap(ctx, text, maxW) {
@@ -88,19 +97,66 @@ function draw(ctx, bg, card) {
   lines.forEach((l, i) => ctx.fillText(l, X, firstBase + i * lh));
 }
 
+// Night card: the door pages' look (assets/eave.css tokens), drawn with no photo.
+function drawNight(ctx, card) {
+  const NIGHT = '#0E1C2B', DEEP = '#07111C', INK = '#F4F7FA', SILK = '#8FB3C8', BLUE = '#6FA8C9', AMBER = '#F2B45A';
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, NIGHT); g.addColorStop(1, DEEP);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // a soft glow behind the text, top left, like the backlit readouts
+  const r = ctx.createRadialGradient(W * 0.2, 0, 0, W * 0.2, 0, W * 0.75);
+  r.addColorStop(0, 'rgba(111,168,201,0.20)'); r.addColorStop(1, 'rgba(111,168,201,0)');
+  ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  // horizon line and the amber marker
+  ctx.fillStyle = 'rgba(201,216,227,0.16)'; ctx.fillRect(X, H - 84, W - 2 * X, 1);
+  ctx.fillStyle = AMBER; ctx.fillRect(X, H - 85, 72, 3);
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = INK; ctx.font = '400 72px Sacramento';
+  ctx.fillText('eave', X - 2, 128);
+  ctx.fillStyle = SILK; ctx.font = '400 15px Michroma';
+  ctx.letterSpacing = '2px';
+  const site = 'EAVEPROPERTY.COM';
+  ctx.fillText(site, W - X - ctx.measureText(site).width, H - 44);
+  ctx.letterSpacing = '0px';
+
+  // headline: fit to three lines
+  let size = 66, lines;
+  ctx.fontStretch = 'expanded';
+  for (;;) {
+    ctx.font = `700 ${size}px Archivo`;
+    lines = wrap(ctx, card.headline, 1040);
+    if (lines.length <= 3 || size <= 44) break;
+    size -= 2;
+  }
+  const lh = Math.round(size * 1.08);
+  const lastBase = H - 132;
+  const firstBase = lastBase - (lines.length - 1) * lh;
+  ctx.fillStyle = INK;
+  lines.forEach((l, i) => ctx.fillText(l, X, firstBase + i * lh));
+  ctx.fontStretch = 'normal';
+  ctx.font = '400 17px Michroma';
+  ctx.fillStyle = BLUE;
+  ctx.letterSpacing = '2.5px';
+  ctx.fillText(card.eyebrow.toUpperCase(), X, firstBase - size - 14);
+  ctx.letterSpacing = '0px';
+}
+
 async function main() {
   const log = document.getElementById('log');
   await document.fonts.load('400 56px Sacramento');
   await document.fonts.load('700 68px "Space Grotesk"');
   await document.fonts.load('500 20px "IBM Plex Mono"');
+  await document.fonts.load('700 66px Archivo');
+  await document.fonts.load('400 17px Michroma');
   await document.fonts.ready;
   const bg = new Image();
   await new Promise((res, rej) => { bg.onload = res; bg.onerror = () => rej(new Error('bg load failed')); bg.src = '/images/opt/hero-bg-blur-1200.webp'; });
   const out = [];
-  for (const card of (((o) => o==="new" ? CARDS.slice(-7) : o==="home" ? CARDS.filter(c => c.name === "home") : o==="launch" ? CARDS.filter(c => c.launch) : CARDS)(new URLSearchParams(location.search).get("only")))) {
+  for (const card of (((o) => o==="doors" ? CARDS.filter(c => c.night) : o==="home" ? CARDS.filter(c => c.name === "home") : o==="launch" ? CARDS.filter(c => c.launch) : CARDS)(new URLSearchParams(location.search).get("only")))) {
     const c = document.createElement('canvas'); c.width = W; c.height = H; c.dataset.name = card.name;
     document.getElementById('cards').appendChild(c);
-    draw(c.getContext('2d'), bg, card);
+    if (card.night) drawNight(c.getContext('2d'), card); else draw(c.getContext('2d'), bg, card);
     out.push(card.name);
   }
   window.__ready = true;

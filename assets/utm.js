@@ -23,6 +23,18 @@
     try {
       var u = new URL(href, location.origin);
       var changed = false;
+      // A store badge can carry the page's own tags (a door page marks its
+      // badges utm_source=site, utm_campaign=<door>). When the visit came in
+      // with a source of its own (an ad, an email, a partner link), the
+      // visit wins: its source, medium and campaign replace the badge's, so
+      // the install is credited to the channel that brought the visitor. The
+      // door is kept in utm_content when the visit did not set one.
+      if (isStore && tags.utm_source && u.searchParams.has('utm_source')) {
+        var own = u.searchParams.get('utm_campaign');
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { u.searchParams.delete(k); });
+        if (own && OK.test(own) && !tags.utm_content && !u.searchParams.has('utm_content')) u.searchParams.set('utm_content', own);
+        changed = true;
+      }
       KEYS.forEach(function (k) {
         if (tags[k] && OK.test(tags[k]) && !u.searchParams.has(k)) { u.searchParams.set(k, tags[k]); changed = true; }
       });
