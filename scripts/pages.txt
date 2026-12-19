@@ -23,11 +23,13 @@
 /for/new-homeowners
 /get
 /guides
+/guides/cant-i-just-use-chatgpt
 /guides/capturing-a-project-by-voice-or-text
 /guides/comparing-two-houses-on-what-they-really-cost
 /guides/first-10-minutes-in-eave
 /guides/getting-your-home-ready-to-sell
 /guides/home-inspection-to-upkeep-plan
+/guides/home-maintenance-checklist
 /guides/how-to-read-a-seller-disclosure-packet
 /guides/passing-your-home-record-to-the-buyer
 /guides/scanning-a-room-with-photos

@@ -19,8 +19,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6824785848">
-  <title>Turn a Home Inspection Into an Upkeep Plan — Eave</title>
-  <meta name="description" content="A home inspection is a snapshot of problems. Turn the report into an upkeep plan: urgent vs. soon vs. someday, with rough costs attached.">
+  <title>What to do with your home inspection report — Eave</title>
+  <meta name="description" content="A home inspection report is the fullest list of what your house needs. Sort the findings by urgency and follow the checklist to turn them into a plan.">
   <link rel="canonical" href="https://eaveproperty.com/guides/home-inspection-to-upkeep-plan">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -29,16 +29,16 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://eaveproperty.com/guides/home-inspection-to-upkeep-plan">
   <meta property="og:site_name" content="Eave">
-  <meta property="og:title" content="Turn a Home Inspection Into an Upkeep Plan — Eave">
-  <meta property="og:description" content="A home inspection is a snapshot of problems. Turn the report into an upkeep plan: urgent vs. soon vs. someday, with rough costs attached.">
+  <meta property="og:title" content="What to do with your home inspection report — Eave">
+  <meta property="og:description" content="A home inspection report is the fullest list of what your house needs. Sort the findings by urgency and follow the checklist to turn them into a plan.">
   <meta property="og:image" content="https://eaveproperty.com/og/guides-home-inspection-to-upkeep-plan.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Turn a Home Inspection Into an Upkeep Plan — Eave">
+  <meta property="og:image:alt" content="What to do with your home inspection report — Eave">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Turn a Home Inspection Into an Upkeep Plan — Eave">
-  <meta name="twitter:description" content="A home inspection is a snapshot of problems. Turn the report into an upkeep plan: urgent vs. soon vs. someday, with rough costs attached.">
+  <meta name="twitter:title" content="What to do with your home inspection report — Eave">
+  <meta name="twitter:description" content="A home inspection report is the fullest list of what your house needs. Sort the findings by urgency and follow the checklist to turn them into a plan.">
   <meta name="twitter:image" content="https://eaveproperty.com/og/guides-home-inspection-to-upkeep-plan.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +50,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Turn a Home Inspection Into an Upkeep Plan",
-    "description": "A home inspection is a snapshot of problems. Turn the report into an upkeep plan: urgent vs. soon vs. someday, with rough costs attached.",
+    "headline": "What to do with your home inspection report",
+    "description": "A home inspection report is the fullest list of what your house needs. Sort the findings by urgency and follow the checklist to turn them into a plan.",
     "url": "https://eaveproperty.com/guides/home-inspection-to-upkeep-plan",
     "author": { "@type": "Organization", "name": "Eave" },
     "publisher": { "@type": "Organization", "name": "Eave" },
@@ -65,13 +65,37 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
       { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://eaveproperty.com/guides" },
-      { "@type": "ListItem", "position": 3, "name": "Turn a home inspection into an upkeep plan", "item": "https://eaveproperty.com/guides/home-inspection-to-upkeep-plan" }
+      { "@type": "ListItem", "position": 3, "name": "What to do with your home inspection report", "item": "https://eaveproperty.com/guides/home-inspection-to-upkeep-plan" }
     ]
   }
   </script>
+  <style>
+    /* This page's own: the report checklist. Without JavaScript it is two plain
+       lists. assets/checklist.js adds the tick boxes, the count and the clear button. */
+    .ir-checklist { background: var(--surface); border-radius: 12px; padding: 18px 20px 8px; margin: 0 0 20px; }
+    .ir-checklist h3 { margin: 0 0 8px; }
+    .ir-checklist ul + h3 { margin-top: 18px; }
+    .ir-checklist ul { margin: 0 0 12px; padding: 0 0 0 20px; }
+    .ir-checklist li { margin: 0 0 8px; color: var(--ink); }
+    .ir-checklist.hm-ticks ul { list-style: none; padding: 0; }
+    .ir-checklist.hm-ticks li { margin: 0; }
+    .ir-checklist .hm-task { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--ink); }
+    .ir-checklist .hm-task input { flex: 0 0 auto; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #1F3A52; }
+    .ir-checklist .hm-task input:focus-visible { outline: 2px solid #1F3A52; outline-offset: 3px; }
+    .ir-checklist .hm-task.is-done span { color: var(--muted); text-decoration: line-through; }
+    .ir-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 0 12px; border-top: 1px solid var(--line, rgba(31, 58, 82, 0.15)); }
+    .ir-tools[hidden] { display: none; }
+    .ir-tools p { margin: 0; }
+    .ir-tools [data-checklist-status] { font-weight: 600; color: var(--ink); }
+    .ir-tools button { min-height: 44px; cursor: pointer; }
+    .ir-tools button:disabled { opacity: 0.5; cursor: default; }
+    .ir-fine { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+    @media print { .ir-checklist { background: none; padding: 0; } .ir-tools { display: none; } }
+  </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
   <script src="/assets/utm.js" defer></script>
+  <script src="/assets/checklist.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -125,6 +149,7 @@
           <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-resources">Resources <span class="nav-caret">&#9662;</span></button>
           <ul id="nav-menu-resources" class="nav-dropdown-menu">
             <li><a href="/guides">Guides</a></li>
+            <li><a href="/guides#checklists">Checklists</a></li>
             <li><a href="/support">Support</a></li>
             <li><a href="/support/getting-started">Getting started</a></li>
             <li><a href="/get">Get the app</a></li>
@@ -174,6 +199,7 @@
     <a href="/pricing">Pricing</a>
     <div class="mobile-menu-label">Resources</div>
     <a href="/guides">Guides</a>
+    <a href="/guides#checklists">Checklists</a>
     <a href="/support">Support</a>
     <a href="/support/getting-started">Getting started</a>
     <a href="/get">Get the app</a>
@@ -184,14 +210,14 @@
   </div>
   <script src="/assets/nav.js" defer></script>
   <!-- nav:end -->
-  <div id="content" tabindex="-1"></div>
+  <main id="content" tabindex="-1" data-door="/welcome/moved-in">
 
   <!-- ── SUB-NAV ── -->
   <div class="sub-nav">
     <div class="sub-nav-inner">
       <a href="/guides">All Guides</a>
       <a href="/guides/getting-your-home-ready-to-sell">Ready to Sell</a>
-      <a href="/guides/home-inspection-to-upkeep-plan" class="active">Inspection to Plan</a>
+      <a href="/guides/home-inspection-to-upkeep-plan" class="active">Inspection Report</a>
       <a href="/guides/passing-your-home-record-to-the-buyer">Passing the Record</a>
       <a href="/support">Support</a>
     </div>
@@ -203,7 +229,7 @@
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/guides">Guides</a></li>
-        <li><span aria-current="page">Turn a home inspection into an upkeep plan</span></li>
+        <li><span aria-current="page">What to do with your home inspection report</span></li>
       </ol>
     </div>
   </div>
@@ -211,9 +237,9 @@
   <!-- ── HERO ── -->
   <div class="page-hero">
     <div class="container">
-      <p class="label">Home moments · Buying</p>
-      <h1>Turn a home inspection into an upkeep plan</h1>
-      <p>A home inspection is a snapshot of problems. An upkeep plan is what to do about them. Here's how to turn one into the other.</p>
+      <p class="label">Home moments · Owning</p>
+      <h1>What to do with your home inspection report</h1>
+      <p>Your inspection report is the fullest list anyone will write about your house. This guide shows how to sort the findings and turn them into a list you&rsquo;ll work through.</p>
     </div>
   </div>
 
@@ -221,33 +247,60 @@
   <section class="support-section">
     <div class="container">
       <div class="doc">
-      <h2>What an inspection report is really telling you</h2>
-      <p>Still choosing between houses? <a href="/buyers">Eave for Buyers</a> reads a pre-inspection into findings while you are still deciding, and compares the houses on what they will really cost. This guide picks up once you have one under contract. A home inspection report reads like a list of everything wrong with the house, and that's how most buyers experience it — as a wall of anxiety delivered at the worst possible moment, mid-deal. But re-read at your own pace, it's something more useful: the most complete condition assessment your home will ever get, written by a professional who spent hours looking at things you'll never climb up to see.</p>
-      <figure class="device"><div class="device-crop"><div class="tag">House-hunting · 812 Larkspur Ln</div><img src="/images/opt/crop-inspection-read.webp" width="770" height="152" loading="lazy" decoding="async" alt="Inspection read: 5 findings, 1 urgent"></div><figcaption class="shot-caption">Eave reads the report into findings, urgent ones first.</figcaption></figure>
-      <p>The report isn't a verdict. It's an inventory — of systems, ages, and conditions — that becomes a to-do list the moment you decide to treat it as one. The problem is that it usually gets skimmed once and filed, and two years later you're rediscovering, at full price, everything it already told you.</p>
+      <h2>What the report is telling you</h2>
+      <p>A home inspection report reads like a list of everything wrong with the house, and it usually arrives in the middle of a purchase, when there is no time to take it in. Read again at your own pace, it is more useful than that. An inspector spent hours going through the house, from the roof to the crawl space, and wrote down the age and condition of each system.</p>
+      <p>Most reports get skimmed once and filed. Two years later the water heater fails, and the report had its age on page 14 all along. The work in this guide takes an evening, and it keeps that from happening.</p>
+      <p>Still under contract? <a href="/buyers">Eave for Buyers</a> reads an inspection into findings while you are deciding. This guide is for the report you already have on a home you own.</p>
+      <figure class="device"><div class="device-crop"><div class="tag">Sources · Inspection report</div><img src="/images/opt/crop-inspection-read.webp" width="770" height="152" loading="lazy" decoding="async" alt="Inspection read: 5 findings, 1 urgent"></div><figcaption class="shot-caption">Eave reads the report into findings and counts the urgent ones.</figcaption></figure>
 
-      <h2>Urgent vs. soon vs. someday</h2>
-      <p>Not every finding deserves the same reaction. The skill is triage. Three buckets do most of the work:</p>
+      <h2>Sort every finding by how soon it needs you</h2>
+      <p>The findings do not all need the same reaction. Sort each one into a bucket:</p>
       <ul>
-        <li><strong>Urgent</strong> — safety and active damage: the double-tapped breaker, the water actively getting in, the gas issue. These are the ones you handle first, sometimes before you even move in.</li>
-        <li><strong>Soon</strong> — aging systems with real remaining life but a visible clock: the 14-year-old water heater, the roof with a few seasons left. Not emergencies, but not "ignore," either. These get planned and budgeted.</li>
-        <li><strong>Someday</strong> — cosmetic and low-consequence items: the sticking window, the cracked driveway. Real, worth noting, but they don't drive decisions.</li>
+        <li><strong>Urgent.</strong> Safety problems and damage that is still happening, such as a gas smell or water getting in. Deal with these first.</li>
+        <li><strong>Soon.</strong> Systems that still work and are getting old, such as a 14-year-old water heater or a roof with a few seasons left. Plan and budget for these.</li>
+        <li><strong>Someday.</strong> Small or cosmetic items, such as a sticking window or a cracked driveway. Write them down and move on.</li>
       </ul>
-      <p>Sorting the report this way turns forty scattered findings into three manageable lists — and tells you where your attention (and money) should go first.</p>
+      <p>Forty scattered findings become a short urgent list and a longer one you can schedule.</p>
 
-      <h2>Putting rough costs to it</h2>
-      <p>A finding without a number is hard to act on. "The furnace is near end of life" means one thing at a $400 repair and another at a $6,000 replacement. Attaching a rough cost to each item — even a wide range — is what turns the report from a source of dread into a plan you can budget against. It's also how you understand the real cost of ownership <em>before</em> you sign, so the surprises don't become regrets.</p>
-      <p>When you import your report into Eave, it sorts findings into urgent, soon, and someday and attaches rough costs automatically — the triage and the budgeting, done for you. See <a href="/support/inspection-import">importing an inspection report</a> for the steps.</p>
+      <h2>Put a rough number on each one</h2>
+      <p>A finding with no number is hard to act on. &ldquo;The furnace is near the end of its life&rdquo; means one thing if the fix is a $400 repair and another if it is a $6,000 replacement. A wide range is enough to start. Get a quote for anything in the soon bucket, so the big items are in your budget before they fail.</p>
 
-      <h2>From report to reminders</h2>
-      <p>The last mile is the one everyone skips: turning a static plan into something that actually resurfaces at the right time. A "soon" water heater does you no good if the note is buried in a PDF you never reopen. The point of an upkeep plan is that it comes back to you — a reminder before the warranty lapses, a nudge when the roof's clock runs down, a task queued for the season it makes sense in.</p>
-      <figure class="device"><div class="device-crop"><div class="tag">Systems · Plumbing</div><img src="/images/opt/crop-suggested-upkeep.webp" width="920" height="400" loading="lazy" decoding="async" alt="Plumbing card with suggested upkeep and Add 2 to plan"></div><figcaption class="shot-caption">Findings become suggested upkeep on the system they belong to, one button from the plan.</figcaption></figure>
-      <p>That's what <a href="/features/intelligence">Eave Intelligence</a> does with your imported report: it becomes a living 12-month plan and a ranked queue, so the inspection keeps working for you long after closing instead of gathering dust. Your new home starts with its systems, ages, and to-dos already in place — day one, not year two.</p>
+      <h2 id="checklist">Inspection report checklist</h2>
+      <p>Work down the list with the report open.</p>
+      <div class="ir-checklist" data-checklist="inspection-report">
+        <h3 id="ir-with">With the report in front of you</h3>
+        <ul aria-labelledby="ir-with">
+          <li data-task="ir-1">Gather the full report and any separate ones, such as a sewer scope or a pest report.</li>
+          <li data-task="ir-2">List each system the report names with its age: roof, furnace, air conditioner, water heater, electrical panel.</li>
+          <li data-task="ir-3">Mark every finding urgent, soon or someday.</li>
+          <li data-task="ir-4">Pull out each finding where the inspector recommends a specialist, and note which trade.</li>
+          <li data-task="ir-5">Compare the repairs the seller agreed to with the receipts you were given.</li>
+          <li data-task="ir-6">Note where the report says the water, gas and main electrical shutoffs are.</li>
+        </ul>
+        <h3 id="ir-after">In the weeks after</h3>
+        <ul aria-labelledby="ir-after">
+          <li data-task="ir-7">Book someone to look at each urgent finding.</li>
+          <li data-task="ir-8">Get a quote for each item in the soon bucket.</li>
+          <li data-task="ir-9">Give each soon item a month and a budget line.</li>
+          <li data-task="ir-10">Keep the report with the closing papers, where you can find it again.</li>
+          <li data-task="ir-11">Upload the report to Eave, so the list keeps itself from here.</li>
+        </ul>
+        <div class="ir-tools" data-checklist-tools hidden>
+          <p role="status" data-checklist-status></p>
+          <button type="button" class="btn btn-outline" data-checklist-reset>Clear my ticks</button>
+          <p class="ir-fine">Ticks are saved in this browser only. Nothing here is sent to Eave.</p>
+        </div>
+      </div>
+
+      <h2>Let Eave read the report</h2>
+      <p>The last step on the list replaces most of the ones above it. Upload the report as a PDF or as photos of the pages, up to 100 MB. Eave reads out the systems with their install year and condition, and the findings with a severity on each. You review what it found and choose what to keep. The findings you keep become projects.</p>
+      <figure class="device"><div class="device-crop"><div class="tag">Systems · Plumbing</div><img src="/images/opt/crop-suggested-upkeep.webp" width="920" height="400" loading="lazy" decoding="async" alt="Plumbing card with suggested upkeep and Add 2 to plan"></div><figcaption class="shot-caption">Findings become suggested upkeep on the system they belong to.</figcaption></figure>
+      <p>A Free account includes 3 photo or document reads in total, and an inspection report counts as one. Each week Eave shows the top three tasks with a reason for each. With <a href="/features/intelligence">Eave Intelligence</a> the plan becomes a 12-month schedule. See <a href="/support/inspection-import">importing a home inspection report</a> for the steps.</p>
       </div>
 
       <div class="contact-strip" style="margin-top:40px;">
-        <p><strong>Start with your inspection report.</strong> Eave is free for one home and runs in any browser — import the report and watch it become a plan. See <a href="/for/home-buyers">Eave for home buyers</a>.</p>
-        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade">Start free →</a>
+        <p><strong>Upload your inspection report.</strong> Eave is free for one home. Sign-up opens the app at &ldquo;Just got the keys&rdquo;. Add the report there and review what Eave reads from it. Already have an account? Open Sources and choose <a href="/support/inspection-import">Inspection Report</a>.</p>
+        <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fmoved-in" class="btn btn-jade">Upload the report →</a>
       </div>
     </div>
   </section>
@@ -260,21 +313,23 @@
         <h2>Where to go next</h2>
       </div>
       <div class="xlink-grid">
-        <a class="xlink-card" href="/for/home-buyers">
-          <div class="xlink-title">Eave for home buyers</div>
-          <div class="xlink-desc">Know what you're taking on before you sign — turn the inspection into a plan and move in already set up.</div>
-        </a>
         <a class="xlink-card" href="/support/inspection-import">
-          <div class="xlink-title">Importing an inspection report</div>
-          <div class="xlink-desc">How Eave reads an inspection PDF and turns it into prioritized, costed projects — for buyers and pre-listing sellers alike.</div>
+          <div class="xlink-title">Importing a home inspection report</div>
+          <div class="xlink-desc">How Eave reads an inspection PDF into systems and findings for you to review.</div>
         </a>
         <a class="xlink-card" href="/for/new-homeowners">
           <div class="xlink-title">For new homeowners</div>
-          <div class="xlink-desc">Just closed? The manual your house didn't come with — set up from your address and know what's next.</div>
+          <div class="xlink-desc">Just got the keys? Set up from the closing folder and see what is due.</div>
+        </a>
+        <a class="xlink-card" href="/for/home-buyers">
+          <div class="xlink-title">Eave for home buyers</div>
+          <div class="xlink-desc">Still buying? Read the inspection before you sign and move in already set up.</div>
         </a>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ── FOOTER ── -->
   <footer>

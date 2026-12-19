@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # Page metadata check. Usage: bash scripts/check-meta.sh [paths...]
-# With no arguments it checks every served index.html (404.html and
-# /delete-account are skipped). Arguments are site paths (/pricing), folders
+# With no arguments it checks every served index.html (404.html is not one). Arguments are site paths (/pricing), folders
 # or index.html files. Exits 1 listing "path: reason".
-# Rules: title <= 60 characters, description 110-160 characters, exactly one
-# <h1>, a rel="canonical" link and an og:image.
+# Rules: title <= 60 characters, description 110-160 characters with no
+# em-dash clause glue (" — "), exactly one <h1>, a rel="canonical" link, an
+# og:image, and no HTML entities inside application/ld+json blocks (script
+# blocks are not entity-decoded, so "&#x27;" or "&amp;" would reach a crawler
+# as those literal characters).
+# Title suffix, one rule: every inner page title ends in " — Eave"; the
+# homepage and /about carry "Eave Property" instead.
 set -u
 cd "$(dirname "$0")/.."
 python3 - "$@" <<'PY'
 import glob, html, os, re, sys
 
-SKIP = {'delete-account/index.html'}
+SKIP = set()
 
 def served():
     out = []
@@ -55,6 +59,11 @@ for f in files:
             reasons.append(f'title is {len(t)} characters (max 60)')
         if not t:
             reasons.append('empty <title>')
+        elif path in ('/', '/about'):
+            if 'Eave Property' not in t:
+                reasons.append('title needs "Eave Property"')
+        elif not t.endswith(' — Eave'):
+            reasons.append('title does not end in " — Eave"')
     desc = None
     for tag in re.findall(r'<meta\b[^>]*>', s, re.I):
         if (attr(tag, 'name') or '').lower() == 'description':
@@ -62,8 +71,15 @@ for f in files:
             break
     if desc is None:
         reasons.append('no meta description')
-    elif not 110 <= len(desc) <= 160:
-        reasons.append(f'description is {len(desc)} characters (110-160)')
+    else:
+        if not 110 <= len(desc) <= 160:
+            reasons.append(f'description is {len(desc)} characters (110-160)')
+        if ' — ' in desc or ' – ' in desc:
+            reasons.append('description joins clauses with a dash')
+    for block in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', s, re.S | re.I):
+        found = sorted(set(re.findall(r'&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);', block)))
+        if found:
+            reasons.append('HTML entities inside JSON-LD: ' + ' '.join(found))
     h1 = len(re.findall(r'<h1[\s>]', s, re.I))
     if h1 != 1:
         reasons.append(f'{h1} <h1> elements (need exactly 1)')
