@@ -1,28 +1,24 @@
 /* Store switch: one place decides whether each phone-app store shows as live.
  *
- * Every store spot on the site is a pair inside a [data-store="ios"|"android"] slot:
- *   .store-soon  plain "soon" text, no store marks
- *   .store-live  the link to /get/<store> (official badge, footer link, trademark line)
+ * Every store spot on the site is a [data-store="ios"|"android"] slot holding a
+ * .store-live element: the link to /get/<store> (official badge, footer link, trademark line).
+ * Both stores are live. The old "soon" text was removed in the Dec 2026 site update.
  *
- * Flip a store ONLY after that store's approval email, in one commit:
- *   1. vercel.json: point every /get/<store> and /get/<store>/ rule (plain and per-channel) at the store listing.
- *   2. Below: uncomment that store's two rules.
+ * To take a store down, in one commit:
+ *   1. vercel.json: point every /get/<store> and /get/<store>/ rule (plain and per-channel) back at the site.
+ *   2. Below: comment out that store's rule.
  * Then run scripts/check-store-links.sh and open eaveproperty.com/get/<store> on a phone.
  */
 [data-store] .store-live { display: none; }
 
 /* iOS (App Store): LIVE since Apple approval. */
-[data-store="ios"] .store-soon { display: none; }
 [data-store="ios"] .store-live { display: revert; }
 
 /* Android (Google Play): LIVE since Google approval. */
-[data-store="android"] .store-soon { display: none; }
 [data-store="android"] .store-live { display: revert; }
 
 /* Badge blocks (home and /residential) */
 .store-badges { align-items: center; gap: 12px 16px; }
-.store-badges .store-soon { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: var(--slate, #5B6B7A); }
-.store-badges-dark .store-soon { color: rgba(244,239,230,.6); }
 .store-badge-img { display: block; height: 40px; width: auto; }
 /* Google's official PNG carries its own clear space (~16% each side); size it so the visible badge matches Apple's 40px (Google: same size or larger). */
 .store-badge-img[src$="google-play-badge.png"] { height: 60px; margin: -10px 0; }
