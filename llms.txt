@@ -19,13 +19,15 @@ same record through a sale.
 
 - Intelligent Home Setup: drop in the closing folder, utility bills, manuals,
   or an inspection report; Eave reads them and files what it finds (a Free
-  account has 3 photo or document reads in total, setup included). Confident
+  account has 3 reads in total, setup included). Confident
   finds are filed with an undo on each; uncertain ones wait for review.
   Eight resumable steps, reachable later from Property settings. New tasks
   don't show as overdue for their first 90 days.
-- Capture: type a note and Eave builds the record (free on every plan). With
-  Eave Intelligence, speak it or snap a photo and Eave drafts the record from
-  what it hears or sees.
+- Capture: type a note and Eave builds the record (free on every plan). Say it
+  or snap a photo and Eave drafts the record from what it hears or sees; each
+  uses one of a Free account's 3 reads, and Eave Intelligence reads everything.
+  Saving a project never starts a web search: with Intelligence, "Look it up"
+  on the project searches for guides, materials and local pros.
 - Home record: Spaces, Structure (roof, foundation, windows, doors, siding,
   chimney, gutters, fences, decks, insulation), Systems (HVAC, water heater,
   electrical panel, plumbing, sewer/septic, solar, generator, security, AV,
@@ -57,8 +59,8 @@ same record through a sale.
   go to the Eave team with the text and where it was seen.
 - Phone app "Eave Property" (iPhone and Android phones, US; same account as
   the web): Quick Capture voice with the phone's own speech recognition
-  (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
-  on iPhone on every plan (typing is free, speaking needs Intelligence, photos use a
+  (one of a Free account's 3 reads); Siri "Add a project to Eave Property" opens Quick Capture
+  on iPhone on every plan (typing is free, talking and photos use a
   Free account's 3 reads); scans of a data plate, maintenance sticker, receipt, business
   card, document or room; push reminders (a week before a task is due, two
   weeks before a warranty ends or a task needs a part that's out); Google
@@ -80,10 +82,10 @@ same record through a sale.
   https://app.eaveproperty.com — capture by typing, projects, tasks, spaces,
   structure, systems and appliances, budget tracking, contractors,
   documents (1 GB), Upkeep Score, household sharing (every role, including tenant and home manager),
-  3 photo or document reads in total (setup included), and an export of the home's records as one
+  3 reads in total (a photo, a document or something said each counts as one; setup included), and an export of the home's records as one
   JSON file (photos and document files not included).
-- Eave Intelligence: $2.99/month ($24/year) — Quick Capture voice and
-  photo reading, AI project queue, 12-month upkeep plan, guided project plans,
+- Eave Intelligence: $2.99/month ($24/year) — every photo, document and
+  spoken note read, AI project queue, 12-month upkeep plan, guided project plans,
   Equipment Watch and manufacturer lookups, materials estimates and vendor
   research, reading every photo and document, 10 GB document storage.
 - Eave Guardian: coming soon (planned at $24.99/month or $199/year; not yet
@@ -129,7 +131,7 @@ One engine runs under Residential, Commercial, Buyers, Sellers, and Partners. Ea
 - https://eaveproperty.com/features — the capability hub: which capability powers which product, and one receipt followed through the whole engine
 Bring it in:
 - https://eaveproperty.com/features/connected-sources — Sources: receipt photos, Amazon order-history import, pro profiles from Thumbtack/Angi/Yelp/Houzz, SmartThings device import, upkeep tasks to Google Calendar or .ics; things you hand over (inspection, manuals, policies, business cards, room photos); public property data pulled automatically
-- https://eaveproperty.com/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, then builds a plan; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
+- https://eaveproperty.com/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, and looks up guides, materials and local pros when asked; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
 - https://eaveproperty.com/features/documents — Document intelligence: 46 kinds of property document recognized on upload, 10 readers, facts filed where they belong, every version kept with what changed, "Needs a decision" when two sources disagree
 - https://eaveproperty.com/features/setup — Intelligent Home Setup: set up a home from its paperwork (closing folder, bills, manuals, inspection)
 Know the home:
