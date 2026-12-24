@@ -128,6 +128,22 @@ PATTERNS=(
   # "portfolio" as a common noun in owner copy (the product name "Eave Portfolio" and the waitlist stay).
   '[a-z] portfolio[ s.,]'
   'app-demo.mp4'
+  # 24 Dec (EAVE-756): talking uses the 3 free reads, and saving never starts a web search.
+  '3 photo or document reads'
+  'Parse with AI'
+  'Speak it</strong>'
+  'Speak it, Snap a photo'
+  'Smart Plan'
+  'smart plan'
+  'auto-research'
+  'uietly enriches'
+  'plan builds itself'
+  'Review before adding'
+  'nagging you?'
+  'peaking needs'
+  'alk comes with'
+  'oice comes with'
+  "voice is part of Eave Intelligence"
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
