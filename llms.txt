@@ -1,20 +1,33 @@
-# Eave — Home upkeep without the overwhelm
+# Eave Property
 
-> Eave (eaveproperty.com) is a personal home management app. It is the home's
-> memory: owners set up from the paperwork they already have, capture anything
-> by text, voice, or photo, and Eave keeps the record, schedules the upkeep,
-> and says what needs doing this week and why.
+> Eave keeps the maintenance plan and the records for the property you own,
+> whether that's your home, a rental or a building, starting before you buy it.
 
-## What Eave does (as of December 2026)
+Eave (eaveproperty.com) works for three kinds of property:
+
+- A home: Residential Upkeep, free for one home, for the owner who lives there.
+- A rental: the same record for a landlord, with tenant and home manager access.
+- A building: Commercial Upkeep for a business, an HOA, a church or a small
+  multifamily building, by invitation.
+
+Owners set up from the paperwork they already have and capture anything by
+text, voice, or photo. Eave keeps the record, schedules the upkeep, and says
+what needs doing this week and why. Buyers, sellers and their agents use the
+same record through a sale.
+
+## What Eave does
 
 - Intelligent Home Setup: drop in the closing folder, utility bills, manuals,
-  or an inspection report; Eave reads them and files what it finds. Confident
+  or an inspection report; Eave reads them and files what it finds (a Free
+  account has 3 reads in total, setup included). Confident
   finds are filed with an undo on each; uncertain ones wait for review.
   Eight resumable steps, reachable later from Property settings. New tasks
   don't show as overdue for their first 90 days.
-- Capture: type a note and Eave builds the record (free on every plan). With
-  Eave Intelligence, speak it or snap a photo and Eave drafts the record from
-  what it hears or sees.
+- Capture: type a note and Eave builds the record (free on every plan). Say it
+  or snap a photo and Eave drafts the record from what it hears or sees; each
+  uses one of a Free account's 3 reads, and Eave Intelligence reads everything.
+  Saving a project never starts a web search: with Intelligence, "Look it up"
+  on the project searches for guides, materials and local pros.
 - Home record: Spaces, Structure (roof, foundation, windows, doors, siding,
   chimney, gutters, fences, decks, insulation), Systems (HVAC, water heater,
   electrical panel, plumbing, sewer/septic, solar, generator, security, AV,
@@ -46,17 +59,18 @@
   go to the Eave team with the text and where it was seen.
 - Phone app "Eave Property" (iPhone and Android phones, US; same account as
   the web): Quick Capture voice with the phone's own speech recognition
-  (Intelligence); Siri "Add a project to Eave Property" opens Quick Capture
-  on iPhone on every plan (typing is free, speaking and photo reading need
-  Intelligence); scans of a data plate, maintenance sticker, receipt, business
+  (one of a Free account's 3 reads); Siri "Add a project to Eave Property" opens Quick Capture
+  on iPhone on every plan (typing is free, talking and photos use a
+  Free account's 3 reads); scans of a data plate, maintenance sticker, receipt, business
   card, document or room; push reminders (a week before a task is due, two
   weeks before a warranty ends or a task needs a part that's out); Google
   Calendar connect; Sign in with Apple on iPhone; Intelligence and the
   $3.99/month search bought in the app through Apple or Google. On an iPad or a computer, use app.eaveproperty.com.
 - Connected sources: receipt photos, Amazon order-history file, Google
   Calendar and .ics, SmartThings device import, pro profiles from Thumbtack,
-  Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Everything
-  found is reviewed by the owner before it saves.
+  Angi, Yelp and Houzz; Outlook, Google Home/Nest and Alexa coming. Most
+  sources wait for the owner's review; an Amazon order file and a room scan
+  save directly and can be edited or removed.
 - Partners: real-estate agents keep a client book, fund a client's
   Intelligence seat ($2.99/seat/month), and stay named in the client's app.
   When funding ends the client keeps Intelligence for 30 days, then chooses.
@@ -68,12 +82,12 @@
   https://app.eaveproperty.com — capture by typing, projects, tasks, spaces,
   structure, systems and appliances, budget tracking, contractors,
   documents (1 GB), Upkeep Score, household sharing (every role, including tenant and home manager),
-  Talk and Snap in the add forms, and an export of the home's records as one
+  3 reads in total (a photo, a document or something said each counts as one; setup included), and an export of the home's records as one
   JSON file (photos and document files not included).
-- Eave Intelligence: $2.99/month ($24/year) — Quick Capture voice and
-  photo reading, AI project queue, 12-month upkeep plan, guided project plans,
+- Eave Intelligence: $2.99/month ($24/year) — every photo, document and
+  spoken note read, AI project queue, 12-month upkeep plan, guided project plans,
   Equipment Watch and manufacturer lookups, materials estimates and vendor
-  research, reading any document, 10 GB document storage.
+  research, reading every photo and document, 10 GB document storage.
 - Eave Guardian: coming soon (planned at $24.99/month or $199/year; not yet
   for sale) — active protection with an evidence vault, one-tap insurance and
   warranty claim packets, a 10-year capex forecast, and an annual virtual
@@ -92,8 +106,9 @@
   "Eave Property" for iPhone on the US App Store and for Android phones on
   Google Play in the US: https://eaveproperty.com/get. One account across web
   and phone.
-- Data policy: connected-source imports are reviewed by the owner before
-  anything saves. Documents and photos are private. Export of the home's records
+- Data policy: most connected-source imports wait for the owner's review; an
+  Amazon order file and a room scan save directly and can be edited or
+  removed. Documents and photos are private. Export of the home's records
   (one JSON file) on every plan.
 - Company: Eave Property LLC. Support: support@eaveproperty.com.
 
@@ -116,7 +131,7 @@ One engine runs under Residential, Commercial, Buyers, Sellers, and Partners. Ea
 - https://eaveproperty.com/features — the capability hub: which capability powers which product, and one receipt followed through the whole engine
 Bring it in:
 - https://eaveproperty.com/features/connected-sources — Sources: receipt photos, Amazon order-history import, pro profiles from Thumbtack/Angi/Yelp/Houzz, SmartThings device import, upkeep tasks to Google Calendar or .ics; things you hand over (inspection, manuals, policies, business cards, room photos); public property data pulled automatically
-- https://eaveproperty.com/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, then builds a plan; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
+- https://eaveproperty.com/features/capture — Capture and automatic project building: say it, snap it, or type it; Eave fills room, category, priority, and cost, and looks up guides, materials and local pros when asked; guided plans for five kinds of project (fix, install, maintain, hire, plan) on Intelligence
 - https://eaveproperty.com/features/documents — Document intelligence: 46 kinds of property document recognized on upload, 10 readers, facts filed where they belong, every version kept with what changed, "Needs a decision" when two sources disagree
 - https://eaveproperty.com/features/setup — Intelligent Home Setup: set up a home from its paperwork (closing folder, bills, manuals, inspection)
 Know the home:

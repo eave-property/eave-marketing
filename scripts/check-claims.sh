@@ -55,7 +55,6 @@ PATTERNS=(
   'person reads every message'
   'Limbic Ventures'
   # Commit D (after both store approvals): the "app is coming" wording is retired.
-  # The footer slot text "iPhone app — soon" stays: stores.css hides it once each store flips.
   'apps are coming soon'
   'Mobile apps are coming soon'
   'which are coming soon'
@@ -89,8 +88,78 @@ PATTERNS=(
   'No card.'
   'no card'
   'five seconds'
-
-
+  # 17 Dec site update run: retired launch words and stale claims (plan Task 1).
+  # 'store-soon' is the hidden "iPhone app — soon" / "Android app — soon" footer slot.
+  'store-soon'
+  'Nothing saves'
+  'before it breaks'
+  'Home upkeep without the overwhelm'
+  'Home Upkeep Without the Overwhelm'
+  'UPKEEP WITHOUT THE OVERWHELM'
+  'your home’s memory, and the thinking'
+  'your home&rsquo;s memory, and the thinking'
+  "your home's memory, and the thinking"
+  'app.eavehome.app/login'
+  'reading is free on every plan'
+  # Wave 0 (PR A): Free is 3 photo or document reads in total (eave lib/read-gate.ts FREE_READS = 3).
+  'add forms work on'
+  'add forms work too'
+  'scans, work on every plan'
+  'scans, work too'
+  'scans work on every plan'
+  'document reading work on every plan'
+  'reads the photo on every plan'
+  # PR A review: wider wordings of the same retired free-reading and free-Talk claims.
+  'Talk and Snap in the add forms'
+  'tools works on every plan'
+  'inspection report is free'
+  'is available on the free plan'
+  'all work on the free plan'
+  'Every source works on the Free plan'
+  'This works on every plan, Free included'
+  'so do Talk and typing'
+  'photo reading need'
+  'reading a bill work on every plan'
+  'On the free plan the photo is saved'
+  'voice and photo reading'
+  'reading any document'
+  'reviewed by the owner before'
+  'Nothing is saved until you say so. Read the draft'
+  # "portfolio" as a common noun in owner copy (the product name "Eave Portfolio" and the waitlist stay).
+  '[a-z] portfolio[ s.,]'
+  'app-demo.mp4'
+  # 24 Dec (EAVE-756): talking uses the 3 free reads, and saving never starts a web search.
+  '3 photo or document reads'
+  'Parse with AI'
+  'Speak it</strong>'
+  'Speak it, Snap a photo'
+  'Smart Plan'
+  'smart plan'
+  'auto-research'
+  'uietly enriches'
+  'plan builds itself'
+  'Review before adding'
+  'nagging you?'
+  'peaking needs'
+  'alk comes with'
+  'oice comes with'
+  "voice is part of Eave Intelligence"
+  # 24 Dec (EAVE-756): talking uses the 3 free reads, and saving never starts a web search.
+  '3 photo or document reads'
+  'Parse with AI'
+  'Speak it</strong>'
+  'Speak it, Snap a photo'
+  'Smart Plan'
+  'smart plan'
+  'auto-research'
+  'uietly enriches'
+  'plan builds itself'
+  'Review before adding'
+  'nagging you?'
+  'peaking needs'
+  'alk comes with'
+  'oice comes with'
+  "voice is part of Eave Intelligence"
 )
 fail=0
 for p in "${PATTERNS[@]}"; do
