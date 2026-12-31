@@ -130,6 +130,42 @@ html.j-on .j-pill { display: none; }
 .j-layer[data-depth="2"] > .e-slot::before { content: none; }
 .j-door { display: none; }
 
+/* App screens on the screens in the photos. journey.js maps this box onto the
+   screen's four corners (data-quad); until then it stays hidden, so without
+   scripts the photo's own blank screen shows. */
+.j-display {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1000px;
+  height: 625px;
+  overflow: hidden;
+  visibility: hidden;
+  transform-origin: 0 0;
+  pointer-events: none;
+  background: #F3EEE4;
+}
+.j-display.is-mapped { visibility: visible; }
+.j-display img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  filter: brightness(0.9) saturate(0.95);
+}
+/* A faint glass sheen so the screen sits in the room rather than on top of it. */
+.j-display::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 38%, rgba(7, 17, 28, 0.18) 100%);
+}
+
 /* The yard sign in chapter 7. The wording is set here, so the plate stays blank. */
 .j-sign {
   position: absolute;
