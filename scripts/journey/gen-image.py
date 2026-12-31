@@ -88,6 +88,11 @@ def run(data, shot, n, dry):
         print(f"{shot['code']}: skipped, refs not approved yet: {', '.join(missing)}")
         return
     prompt = prompt_for(data, shot)
+    if shot.get("style_ref"):
+        sp = approved(shot["style_ref"])
+        if sp:
+            refs.append(sp)
+            prompt = data["style_ref_rule"] + " " + prompt
     if dry:
         print(f"--- {shot['code']} ({shot['aspect']}, {shot['size']}) refs={[p.name for p in refs]}\n{prompt}\n")
         return

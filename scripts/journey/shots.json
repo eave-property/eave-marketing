@@ -199,7 +199,8 @@
         "C2"
       ],
       "prompt": "The backyard of the same bungalow at midnight: the rectangular pool glowing turquoise from its underwater lights, a stone patio, the lit back porch of the house at the far left, and at the far right end of the garden the dark shape of a small timber studio. Eye height, 35 mm lens, the pool running left to right across the middle of the frame.",
-      "layers": "Drift layer (moves left to right). P4 crosses in front of it."
+      "layers": "Drift layer (moves left to right). P4 crosses in front of it.",
+      "style_ref": "src:L-ranch"
     },
     {
       "code": "P2",
@@ -251,7 +252,8 @@
         "P1"
       ],
       "prompt": "At the far end of the same garden just before dawn: a small modern timber studio with a full glass front, a desk lamp glowing warm inside, a stepping-stone path leading straight to its glass door on the centre line. Pre-dawn navy sky. Eye height, 35 mm lens.",
-      "layers": "The camera walks up the path and through the glass into O2."
+      "layers": "The camera walks up the path and through the glass into O2.",
+      "style_ref": "src:L-modern"
     },
     {
       "code": "O2",
@@ -290,7 +292,8 @@
         "A1"
       ],
       "prompt": "Inside a small street-level real-estate office in early morning light: a desk with a monitor in the foreground ({screen}), and through the large front window, across a quiet street, the same house as the reference image in soft morning light. No signage, no lettering on the window. Eye height, 24 mm lens, the house through the window on the centre line.",
-      "layers": "Chapter 7 starts by moving through the window to the house."
+      "layers": "Chapter 7 starts by moving through the window to the house.",
+      "style_ref": "src:L-cafe"
     },
     {
       "code": "A5",
@@ -303,7 +306,8 @@
         "A1"
       ],
       "prompt": "The same house as the reference image, framed identically, now in golden morning light: low warm sun from the left, a clear pale-blue sky, the lantern off, crisp shadows, dew on the lawn. Leave the open lawn on the left of the path clear.",
-      "layers": "Same framing as A1 so the two can be cut between. The For Sale sign (S1) goes on the left lawn in code."
+      "layers": "Same framing as A1 so the two can be cut between. The For Sale sign (S1) goes on the left lawn in code.",
+      "style_ref": "src:L-traditional"
     },
     {
       "code": "H3",
@@ -330,7 +334,7 @@
         "N3"
       ],
       "upscale_to": 6000,
-      "prompt": "A wide panorama of a quiet residential street at midday under a clear sky: on the far left the house of the first reference with its lawn, the street running across the frame, and on the right, across the street, the house of the second reference in midday light, its front door near the right third. Eye height, straight verticals, no cars, no people, no street signs.",
+      "prompt": "One single continuous wide photograph (not a collage, not stacked strips) of of a quiet residential street at midday under a clear sky: on the far left the house of the first reference with its lawn, the street running across the frame, and on the right, across the street, the house of the second reference in midday light, its front door near the right third. Eye height, straight verticals, no cars, no people, no street signs.",
       "layers": "Pan layer (moves left 23.8%). House C must end on the centre line at the end of the pan."
     },
     {
@@ -831,7 +835,21 @@
       ],
       "prompt": "Alt view of the community entrance sign and lawn in the reference. A much wider view of the same place with more sky and the surrounding street, late golden-hour light. No people.",
       "layers": "sky / building / foreground"
+    },
+    {
+      "code": "A1-porch",
+      "wave": 1,
+      "chapter": "front door",
+      "kind": "scene",
+      "aspect": "16:9",
+      "size": "4K",
+      "refs": [
+        "src:A1-v2-base"
+      ],
+      "prompt": "Edit the reference photograph and keep everything else exactly as it is: the same house, siding, windows, lawn, path, shrubs, sky, blue-hour light and camera position. Change only the roof over the front door. Replace the flat entablature above the door with a real front-gabled portico: a shallow, wide gable roof at a 20-degree pitch (about 4.5 in 12), noticeably wider than it is tall, its ridge centred over the door, finished in the same dark asphalt shingles as the main roof, with a white painted rake fascia, a white boxed soffit and a smooth white pediment, carried on the existing white columns. Build it the way a carpenter would: correct overhang, flashing where it meets the wall, the lantern still lit under it.",
+      "layers": "anchor for House A; same layers as A1"
     }
   ],
-  "altview_rule": "The reference photograph shows an existing building. Keep it exactly the same building: same architecture, proportions, roofline, materials, colours, windows, doors and planting style, so the two images read as the same place. Turn any readable lettering into blank, unlettered panels and leave out house numbers, plates and mailboxes with names. Add no watermark, sparkle, star or logo mark in any corner."
+  "altview_rule": "The reference photograph shows an existing building. Keep it exactly the same building: same architecture, proportions, roofline, materials, colours, windows, doors and planting style, so the two images read as the same place. Turn any readable lettering into blank, unlettered panels and leave out house numbers, plates and mailboxes with names. Add no watermark, sparkle, star or logo mark in any corner.",
+  "style_ref_rule": "The last reference image is a look reference only: match its photographic realism, natural lens, crisp everyday detail and lived-in neighbourhood styling, but do not copy its building, signs, numbers or people."
 }
