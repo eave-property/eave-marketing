@@ -7,7 +7,7 @@
 Scenes (images/visual-refresh/approved/<code>.jpg|png) become
 images/opt/journey/<code>-1600.webp and <code>-3840.webp. Cutouts
 (images/visual-refresh/cut/<code>.png, from cutout.swift) keep their alpha and
-become <code>.webp at 2000 px on the long side. images/opt/ is committed.
+become <code>.webp at 2000 px on the long side (2560 for full-width 16:9 bands). images/opt/ is committed.
 """
 import json, sys
 from pathlib import Path
@@ -41,7 +41,8 @@ def main(codes):
             if not src:
                 continue
             img = Image.open(src).convert("RGBA")
-            img.thumbnail((2000, 2000), Image.LANCZOS)
+            side = 2560 if shot["aspect"] == "16:9" else 2000  # full-width bands need more pixels
+            img.thumbnail((side, side), Image.LANCZOS)
             img.save(OUT / f"{code}.webp", "WEBP", quality=88, method=6)
             print(f"{code}: {code}.webp {img.width}x{img.height}")
         else:

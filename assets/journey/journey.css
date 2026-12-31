@@ -508,14 +508,14 @@ html.j-on .j-pill { display: none; }
     calc((1 - var(--j-wipe, 1)) * 18.9%) calc((1 - var(--j-wipe, 1)) * 26.25%)
     calc((1 - var(--j-wipe, 1)) * 25.6%) calc((1 - var(--j-wipe, 1)) * 26.25%));
 }
-/* Chapter 1: the door leaf, a crop of plate A2 laid over A3's doorway. */
+/* Chapter 1: the door leaf, a crop of photo A2 laid over A3's doorway (door measured at 43.75-56.47% across, 26-77% down). */
 .j-on .j-door {
   position: absolute;
-  top: 16.667%;
-  left: 36.875%;
+  top: 26%;
+  left: 43.75%;
   display: block;
-  width: 26.25%;
-  height: 72.222%;
+  width: 12.72%;
+  height: 51%;
   perspective: 1400px;
 }
 .j-on .j-door__leaf {
@@ -530,11 +530,11 @@ html.j-on .j-pill { display: none; }
 }
 .j-on .j-door__leaf img {
   position: absolute;
-  top: -23.077%;
-  left: -140.476%;
-  width: 380.952%;
+  top: -50.98%;
+  left: -343.95%;
+  width: 786.16%;
   max-width: none;
-  height: 138.462%;
+  height: 196.08%;
 }
 .j-veil {
   position: absolute;

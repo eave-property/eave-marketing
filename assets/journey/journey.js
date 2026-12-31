@@ -267,6 +267,9 @@
       var a = win[s - 1][0], d = win[s - 1][1] - a;
       var mv = l.getAttribute('data-move') || 'push';
       var lead = Math.max(0, a - 0.015);
+      // A photo can set its own zoom centre and depth (data-origin="50% 81.6%", data-scale="2.45").
+      var origin = l.getAttribute('data-origin');
+      if (origin) gsap.set(l, { transformOrigin: origin });
 
       // In: a short cross-fade, or the wall wipe.
       if (s > 1 && mv === 'wipe') {
@@ -278,9 +281,9 @@
 
       // Move.
       if (mv === 'approach') {
-        tl.fromTo(l, { scale: 1 }, { scale: 5.25, duration: d, ease: 'power2.inOut' }, a);
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 5.25), duration: d, ease: 'power2.inOut' }, a);
       } else if (mv === 'rush') {
-        tl.fromTo(l, { scale: 1 }, { scale: 6, duration: d, ease: 'power2.in' }, a);
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 6), duration: d, ease: 'power2.in' }, a);
         tl.to(l, { opacity: 0, duration: d * 0.3 }, a + d * 0.5);
       } else if (mv === 'pan') {
         tl.fromTo(l, { xPercent: 0 }, { xPercent: -23.8, duration: d, ease: 'power1.inOut' }, a);
@@ -291,8 +294,12 @@
       } else if (mv === 'door') {
         // The door swings on its hinge, then the doorway grows to fill the screen.
         var leaf = l.querySelector('.j-door__leaf');
-        if (leaf) tl.fromTo(leaf, { rotateY: 0 }, { rotateY: -100, duration: d * 0.42, ease: 'power1.inOut' }, a + d * 0.12);
-        tl.fromTo(l, { scale: 1 }, { scale: 7, duration: d * 0.42, ease: 'power2.in' }, a + d * 0.58);
+        if (leaf) {
+          // Swing inward to where the photo's open door stands, then hand over to the photo.
+          tl.fromTo(leaf, { rotateY: 0, opacity: 1 }, { rotateY: 72, duration: d * 0.42, ease: 'power1.inOut' }, a + d * 0.12);
+          tl.to(leaf, { opacity: 0, duration: d * 0.14, ease: 'none' }, a + d * 0.4);
+        }
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 7), duration: d * 0.42, ease: 'power2.in' }, a + d * 0.58);
       } else {
         tl.fromTo(l, { scale: 1 }, { scale: 1.08, duration: win[s - 1][1] - lead }, lead);
       }
