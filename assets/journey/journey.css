@@ -613,6 +613,12 @@ html.j-on .j-rail {
 }
 /* The opening owns the left until the camera moves. */
 html.j-on:not(.j-open-off) .j-rail { opacity: 0; pointer-events: none; }
+/* After the last chapter the FAQ and footer scroll up under it, so it leaves. */
+html.j-on.j-tour-done .j-rail {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
 .j-on .j-rail ol {
   padding: 2px 0;
   border-radius: 0;

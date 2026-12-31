@@ -239,6 +239,14 @@
       // At the very top no trigger is active yet; the opening belongs to chapter 1,
       // so a jump back up from a later chapter still clears its highlight.
       if (self.isActive || (n === 1 && y <= self.start + 1)) setCurrent(n);
+      // Past the last chapter the tour is over: the rail leaves before the FAQ and
+      // footer scroll under it. A jump to the end never makes chapter 9 active, so
+      // the highlight is set here too.
+      if (last) {
+        var done = y >= self.end - 1;
+        html.classList.toggle('j-tour-done', done);
+        if (done) setCurrent(n);
+      }
     }
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -428,7 +436,7 @@
     html.classList.add('j-on');
     S.chapters.forEach(function (ch, i) { chapterTimeline(ch, i + 1, made); });
     return function () {
-      html.classList.remove('j-on', 'j-open-off');
+      html.classList.remove('j-on', 'j-open-off', 'j-tour-done');
       made.forEach(remove);
       all(document, '.j-chapter').forEach(function (ch) { ch.classList.remove('is-in', 'is-hud'); });
       all(document, '.j-focus, .e-price, .j-devices, .j-chooser').forEach(function (el) { delete el._jWindow; });
@@ -459,7 +467,8 @@
           scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
       }
       ST.create({ trigger: ch, start: 'top 55%', end: 'bottom 55%',
-        onToggle: function (self) { if (self.isActive) setCurrent(n); } });
+        onToggle: function (self) { if (self.isActive) setCurrent(n); },
+        onLeave: function () { if (n === S.chapters.length) setCurrent(n); } });
       all(ch, '.j-focus').forEach(function (f) {
         if (!f.offsetParent || !f.querySelector('.j-focus__soft')) return;
         f.classList.add('is-soft');
@@ -481,7 +490,7 @@
     if (!S || S.mode) return;
     S.mode = 'plain';
     window.clearTimeout(S.timer);
-    html.classList.remove('j-on', 'j-open-off');
+    html.classList.remove('j-on', 'j-open-off', 'j-tour-done');
     if (!window.IntersectionObserver) return;
     S.io = new window.IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -542,7 +551,7 @@
     var now = s.scope.querySelector('.j-pill__now');
     if (now) now.textContent = s.pillText;
     setDoor('');
-    html.classList.remove('j-js', 'j-on', 'j-ready', 'j-open-off');
+    html.classList.remove('j-js', 'j-on', 'j-ready', 'j-open-off', 'j-tour-done');
     S = null;
   }
 

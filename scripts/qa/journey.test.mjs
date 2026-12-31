@@ -16,7 +16,8 @@
 //      30%, 60% and 85% of each chapter; a real click on one navigates.
 //   9. Pinned tour: every screen and price callout is fully opaque for about
 //      300 px of scroll or more.
-//  10. Rail buttons jump, move focus to the chapter's h2 and set the door.
+//  10. Rail buttons jump, move focus to the chapter's h2 and set the door. The
+//      rail hides past the last chapter, over the FAQ and footer.
 //  11. No layout shift on load at 1440, and the opening text holds 4.5:1 over
 //      the first plate at 1100, 1440 and 1920 wide (sampled from pixels).
 //  12. The rail shows only with the pinned tour: at 1024x768 and 1366x650 the
@@ -357,6 +358,22 @@ try {
   check('rail: a chapter button jumps, moves focus to its h2 and sets the Start free door',
     rail.focus === 'ch-7-title' && rail.hash === '#ch-7' && rail.current === '7' && rail.caption > 0.99 &&
     rail.hud && rail.next === '/welcome/selling', JSON.stringify(rail));
+
+  // The rail is fixed, so it has to leave before the FAQ and footer scroll under it.
+  const railAt = () => desktop.evaluate(() => {
+    const c = getComputedStyle(document.querySelector('.j-rail'));
+    return { shown: c.visibility === 'visible' && Number(c.opacity) > 0.9,
+      current: (document.querySelector('.e-rail__item[aria-current="step"]') || { dataset: {} }).dataset.chapter || '' };
+  });
+  await desktop.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await sleep(700);
+  const atFoot = await railAt();
+  await seek(desktop, 9, 0.75);
+  await sleep(700);
+  const atNine = await railAt();
+  check('rail: gone at the footer with chapter 9 current, back when chapter 9 is on screen',
+    !atFoot.shown && atFoot.current === '9' && atNine.shown && atNine.current === '9',
+    JSON.stringify({ atFoot, atNine }));
 
   // A real click, where the next chapter's track used to sit over the link.
   await seek(desktop, 5, 0.7);
