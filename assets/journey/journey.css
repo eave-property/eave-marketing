@@ -936,3 +936,32 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
 .j-page .j-device .e-price__note { font-size: 0.9375rem; line-height: 1.5; }
 .j-page .j-device .e-price { padding-bottom: 12px; }
 .j-page .j-device .e-price__link { margin-top: 4px; }
+
+/* Phones and small windows: the same paper price block, on its own card. The
+   pattern library rules out brushed metal. */
+html:not(.j-on) .j-side > .e-price {
+  gap: 0;
+  padding: 16px 18px 10px;
+  border-radius: 18px;
+  background: #F3EEE6;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  color: var(--e-navy);
+}
+html:not(.j-on) .j-side > .e-price .e-price__product { margin-bottom: 6px; color: #4A5761; }
+html:not(.j-on) .j-side > .e-price .e-price__readout {
+  gap: 0 8px;
+  margin-bottom: 6px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--e-navy);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+html:not(.j-on) .j-side > .j-price--text .e-price__readout { font-size: 1.25rem; }
+html:not(.j-on) .j-side > .e-price .e-price__readout small { margin-left: -6px; }
+html:not(.j-on) .j-side > .e-price .e-price__readout small,
+html:not(.j-on) .j-side > .e-price .e-price__readout span,
+html:not(.j-on) .j-side > .e-price .e-price__note { color: #4A5761; }
+html:not(.j-on) .j-side > .e-price .e-price__note { font-size: 1rem; line-height: 1.5; }
+html:not(.j-on) .j-side > .e-price .e-price__link { margin: 0; color: var(--e-navy); }
