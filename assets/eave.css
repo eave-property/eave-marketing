@@ -207,7 +207,8 @@
    The shared block lives in scripts/nav.html and is written into every page by
    scripts/nav.py. It keeps the legacy class names so pages on support.css still
    work; these rules restyle the same markup for pages on this file. The Products
-   menu (.nav-moments) is grouped by moment: one label, then its products. */
+   and Features menus are wide (.nav-wide): columns of labelled lists. Their
+   layout is in assets/a11y.css, which every page loads; the night look is below. */
 .e-nav {
   position: sticky;
   top: 0;
@@ -350,15 +351,43 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-/* Moment on the left, its products on the right, like a legend on a dial. */
-.e-nav .nav-moments {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 4px;
+/* Wide menus: the night look of the columns laid out in assets/a11y.css.
+   <div class="nav-dropdown-menu nav-worlds nav-wide"><div class="nav-col">
+   <p class="nav-col-title">…</p><p class="nav-group">…</p>
+   <ul class="nav-list"><li><a>Name <span class="nav-app">short line</span></a></li></ul>
+   </div><p class="nav-wide-foot nav-all"><a>…</a></p></div> */
+.e-nav .nav-dropdown-menu.nav-wide {
+  top: calc(100% - 8px);
+  left: 48px;
+  width: min(940px, calc(100% - 96px));
+  padding: 16px 8px 10px;
 }
-.e-nav .nav-moments .nav-group { grid-column: 1; }
-.e-nav .nav-moments .nav-item,
-.e-nav .nav-moments .nav-addon { grid-column: 2; }
+.e-nav .nav-wide .nav-col { padding: 0 8px; border-left-color: var(--e-hairline); }
+.e-nav .nav-wide .nav-col-title {
+  margin: 0 12px 2px;
+  padding: 4px 0 12px;
+  border-bottom-color: var(--e-hairline);
+  color: #FFFFFF;
+  font-family: var(--e-font);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.e-nav .nav-dropdown-menu.nav-wide .nav-group {
+  min-height: 0;
+  padding: 16px 12px 4px;
+  line-height: 1.4;
+}
+.e-nav .nav-dropdown-menu.nav-wide a {
+  display: block;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+.e-nav .nav-wide .nav-app { font-size: 0.8125rem; line-height: 1.35; white-space: normal; }
+.e-nav .nav-dropdown-menu.nav-wide .nav-wide-foot { border-top-color: var(--e-hairline); }
+.e-nav .nav-dropdown-wide:hover::after,
+.e-nav .nav-dropdown-wide:focus-within::after,
+.e-nav .nav-dropdown-wide.is-open::after { content: none; }
 .e-nav .nav-right {
   display: flex;
   align-items: center;
@@ -452,6 +481,14 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.e-nav__menu .mobile-menu-group {
+  padding: 14px 0 6px;
+  border-bottom: 1px solid var(--e-hairline);
+  color: var(--e-silk);
+  font-family: var(--e-font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
 .e-nav__menu a.btn {
   display: inline-flex;
   justify-content: center;
@@ -466,6 +503,7 @@
 }
 @media (max-width: 1080px) {
   .e-nav .nav-inner { gap: 16px; padding: 0 24px; }
+  .e-nav .nav-dropdown-menu.nav-wide { left: 24px; width: min(940px, calc(100% - 48px)); }
   .e-nav .nav-links > li > a,
   .e-nav .nav-dropdown-toggle { padding: 0 8px; letter-spacing: 0.1em; }
 }
