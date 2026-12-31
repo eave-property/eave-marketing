@@ -626,6 +626,169 @@ html.j-on:not(.j-ready) .j-hud { visibility: hidden; }
 .j-on #ch-9 .j-hud { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
 .j-on #ch-9 .j-side { width: 100%; }
 .j-on #ch-9 .j-chooser { justify-self: end; }
+
+/* ── Two zones (31 Dec 2026 critique) ──
+   Left: the story column. The chapter list and the chapter's copy sit on one
+   scrim, so "where you are" and "what this is" read as one thing; the list's
+   active item is the chapter label. Right: the proof panel. The record (navy
+   band), the app screen (paper) and the price (footer line) are one object. */
+html.j-on .j-rail {
+  top: calc(var(--e-nav-h) + 20px);
+  right: auto;
+  left: calc(var(--j-pad) - 10px);
+  transform: none;
+  transition: opacity 0.35s ease;
+}
+/* The opening owns the left until the camera moves. */
+html.j-on:not(.j-open-off) .j-rail { opacity: 0; pointer-events: none; }
+.j-on .j-rail ol {
+  padding: 2px 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.j-on .j-rail ol::before,
+.j-on .j-rail ol::after {
+  top: 18px;
+  right: auto;
+  bottom: 18px;
+  left: 14px;
+  width: 2px;
+}
+.j-on .j-rail .e-rail__item {
+  flex-direction: row;
+  gap: 12px;
+  min-height: 32px;
+  padding: 0 12px 0 10px;
+  color: rgba(201, 216, 227, 0.68);
+  text-align: left;
+  text-shadow: 0 1px 8px rgba(7, 17, 28, 0.8);
+}
+.j-on .j-rail .e-rail__item::before { width: 10px; height: 10px; }
+.j-on .j-rail .e-rail__item:hover { color: #FFFFFF; }
+.j-on .j-rail .e-rail__item[aria-current="step"] { background: none; color: var(--e-amber); }
+
+.j-on .j-pin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: min(64vw, calc(var(--j-pad) + 620px));
+  background: linear-gradient(90deg,
+    rgba(7, 17, 28, 0.86) 0,
+    rgba(7, 17, 28, 0.7) 55%,
+    rgba(7, 17, 28, 0) 100%);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
+.j-on .j-hud {
+  z-index: 2;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  padding-right: 40px;
+}
+.j-on .j-hud > .e-caption {
+  width: min(100%, 400px);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  text-shadow: 0 1px 14px rgba(7, 17, 28, 0.7);
+}
+.j-on .j-hud > .e-caption h2 { margin-top: 0; }
+/* The list names the chapter on screen; screen readers still hear the label. */
+.j-on .j-hud .e-caption__kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.j-on .j-hud > .j-side {
+  justify-self: end;
+  align-self: center;
+  justify-items: stretch;
+  gap: 0;
+  width: min(100%, 340px);
+  border-radius: 18px;
+  background: #F3EEE6;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+/* Placement per chapter, so the panel keeps off the scene's own screen or sign. */
+.j-on .j-hud[data-proof="low"] > .j-side { align-self: end; }
+.j-on .j-hud[data-proof="high"] > .j-side { align-self: start; }
+.j-on .j-side > .j-record {
+  width: auto;
+  margin: 0;
+  padding: 14px 18px 6px;
+  border-radius: 18px 18px 0 0;
+  background: var(--e-navy);
+  box-shadow: none;
+}
+.j-on .j-side > .j-record .e-nameplate__label { margin-bottom: 4px; text-shadow: none; }
+.j-on .j-side > .j-record .e-nameplate__entry { padding: 6px 0; font-size: 0.875rem; }
+/* A row this chapter adds to the record. */
+.j-on .j-side .e-nameplate__entry[data-shot] > span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--e-amber);
+  vertical-align: 1px;
+}
+.j-on .j-side > .j-screens { justify-items: stretch; width: 100%; padding: 14px 16px 16px; }
+.j-on .j-side .j-focus { width: 100%; max-width: none; }
+.j-on .j-side .j-screen { padding: 0; background: none; box-shadow: none; }
+.j-on .j-side .j-screen__paper { padding: 0; background: none; }
+.j-on .j-side .j-focus figcaption {
+  display: block;
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  color: #4A5761;
+  font-size: 0.8125rem;
+}
+.j-on .j-side > .e-price {
+  gap: 2px;
+  width: auto;
+  margin: 0;
+  padding: 12px 16px 6px;
+  border-radius: 0 0 18px 18px;
+  background: #E6DFD2;
+  background-image: none;
+  box-shadow: inset 0 1px 0 rgba(31, 58, 82, 0.12);
+  color: var(--e-navy);
+}
+.j-on .j-side > .e-price .e-price__product { color: #4A5761; }
+.j-on .j-side > .e-price .e-price__readout {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--e-navy);
+  font-size: 1.375rem;
+}
+.j-on .j-side > .j-price--text .e-price__readout { font-size: 1.0625rem; }
+.j-on .j-side > .e-price .e-price__readout small,
+.j-on .j-side > .e-price .e-price__readout span { color: #4A5761; }
+.j-on .j-side > .e-price .e-price__note { font-size: 0.8125rem; color: #4A5761; }
+.j-on .j-side > .e-price .e-price__link {
+  min-height: 36px;
+  margin: 0;
+  color: var(--e-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The finale keeps its own chooser card. */
+.j-on #ch-9 .j-hud > .j-side { background: none; box-shadow: none; width: 100%; }
+@media (max-height: 51.25em) {
+  .j-on .j-rail .e-rail__item { min-height: 26px; }
+  .j-on .j-side > .j-screens { padding: 10px 14px 12px; }
+}
 @media (max-width: 82.5em), (max-height: 51.25em) {
   .j-on .j-chooser__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .j-on .j-moment span { display: none; }

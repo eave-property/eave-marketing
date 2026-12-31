@@ -338,7 +338,9 @@ try {
     dead.slice(0, 8).join('; '));
 
   // ── 10: the rail ───────────────────────────────────────────────────────
-  await desktop.evaluate(() => window.scrollTo(0, 0));
+  // The rail sits on the left and stays hidden under the opening, so click it
+  // once chapter 1 is under way.
+  await seek(desktop, 1, 0.2);
   await sleep(300);
   await desktop.click('.j-rail .e-rail__item[data-chapter="7"]');
   await sleep(700);

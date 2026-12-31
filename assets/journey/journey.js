@@ -302,7 +302,9 @@
       ch.classList.toggle('is-in', (n === 1 || y >= self.start - 1) && (last || y <= self.end + 2));
       ch.classList.toggle('is-hud', self.progress > hudIn && (last || self.progress < HUD_OUT + 0.03));
       if (n === 1) html.classList.toggle('j-open-off', self.progress > 0.1);
-      if (self.isActive) setCurrent(n);
+      // At the very top no trigger is active yet; the opening belongs to chapter 1,
+      // so a jump back up from a later chapter still clears its highlight.
+      if (self.isActive || (n === 1 && y <= self.start + 1)) setCurrent(n);
     }
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -402,14 +404,21 @@
     var rec = hud.querySelector('.j-record');
     var side = hud.querySelector('.j-side');
     if (cap) tl.fromTo(cap, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.04, ease: 'power1.out' }, hudIn);
-    if (side) tl.fromTo(side, { opacity: 0 }, { opacity: 1, duration: 0.04 }, hudIn);
+    // The proof panel arrives whole: with its first screen, not before it.
+    var firstShot = 0;
+    all(hud, '.j-focus').forEach(function (f) {
+      var fs = num(f, 'data-shot', 1);
+      if (!firstShot || fs < firstShot) firstShot = fs;
+    });
+    var sideIn = firstShot ? Math.max(hudIn, win[firstShot - 1][0] - 0.02) : hudIn;
+    if (side) tl.fromTo(side, { opacity: 0 }, { opacity: 1, duration: 0.04 }, sideIn);
     if (rec) {
       var rs = num(rec, 'data-shot', 0);
-      tl.fromTo(rec, { opacity: 0 }, { opacity: 1, duration: 0.03 }, rs ? Math.max(hudIn, win[rs - 1][0] + 0.02) : hudIn);
+      tl.fromTo(rec, { opacity: 0 }, { opacity: 1, duration: 0.03 }, rs ? Math.max(sideIn, win[rs - 1][0] + 0.02) : sideIn);
       all(rec, '.e-nameplate__entry[data-shot]').forEach(function (entry, i) {
         var es = num(entry, 'data-shot', 1);
         tl.fromTo(entry, { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.02 },
-          Math.max(hudIn, win[es - 1][0] + 0.04) + i * 0.015);
+          Math.max(sideIn + 0.03, win[es - 1][0] + 0.04) + i * 0.015);
       });
       if (rec.getAttribute('data-move') === 'handover') {
         // The sale: the record leaves in one gesture, toward the hands.
