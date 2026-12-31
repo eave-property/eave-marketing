@@ -720,6 +720,17 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
 /* Placement per chapter, so the panel keeps off the scene's own screen or sign. */
 .j-on .j-hud[data-proof="low"] > .j-side { align-self: end; }
 .j-on .j-hud[data-proof="high"] > .j-side { align-self: start; }
+/* Wide and shallow: record and price on the left, the screen on the right, for
+   a scene whose subject sits low on the right (chapter 6's monitor). */
+.j-on .j-hud[data-proof="wide"] > .j-side {
+  align-self: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  width: min(100%, 640px);
+}
+.j-on .j-hud[data-proof="wide"] > .j-side > .j-record { grid-column: 1; grid-row: 1; border-radius: 18px 0 0 0; }
+.j-on .j-hud[data-proof="wide"] > .j-side > .e-price { grid-column: 1; grid-row: 2; align-self: stretch; border-radius: 0 0 0 18px; }
+.j-on .j-hud[data-proof="wide"] > .j-side > .j-screens { grid-column: 2; grid-row: 1 / span 2; }
 .j-on .j-side > .j-record {
   width: auto;
   margin: 0;
