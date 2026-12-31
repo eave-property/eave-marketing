@@ -22,7 +22,7 @@
 #ch-6 { --j-len: 1.7; }
 #ch-7 { --j-len: 2.8; }
 #ch-8 { --j-len: 1.8; }
-#ch-9 { --j-len: 1.2; }
+#ch-9 { --j-len: 2.1; }
 
 /* ── Page ── */
 .j-page {
@@ -802,4 +802,122 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .j-focus.is-soft .j-focus__soft { opacity: 0; }
+}
+
+/* ── Chapter 9: the devices, each over its price ── */
+.j-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 1.3fr);
+  width: min(100%, 860px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.j-device { display: grid; grid-template-rows: min(40vh, 350px) 1fr; min-width: 0; }   /* one shelf for all three */
+.j-device img {
+  position: relative;          /* in front of the price, but never in the way of its link */
+  z-index: 1;
+  pointer-events: none;
+  align-self: end;
+  justify-self: center;
+  width: auto;
+  max-width: 92%;
+  height: min(40vh, 350px);
+  transform-origin: 50% 100%;
+  margin-bottom: -26px;       /* each stands on its price */
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.5));
+}
+.j-device--tablet img { height: min(29vh, 252px); }
+.j-page .j-device .e-price {
+  align-content: start;
+  gap: 2px;
+  width: auto;
+  padding: 40px 18px 8px;
+  border-radius: 0;
+  background: #F3EEE6;
+  box-shadow: none;
+  color: var(--e-navy);
+}
+.j-page .j-device + .j-device .e-price { box-shadow: inset 1px 0 0 rgba(31, 58, 82, 0.14); }
+.j-page .j-device:first-child .e-price { border-radius: 18px 0 0 18px; }
+.j-page .j-device:last-child .e-price { border-radius: 0 18px 18px 0; }
+.j-page .j-device .e-price__product { color: #4A5761; }
+.j-page .j-device .e-price__readout { padding: 0; background: none; box-shadow: none; color: var(--e-navy); font-size: 1.375rem; }
+.j-page .j-device .e-price__readout small,
+.j-page .j-device .e-price__readout span { color: #4A5761; }
+.j-page .j-device .e-price__note { color: #4A5761; }
+.j-page .j-device .e-price__link { min-height: 40px; margin: 0; color: var(--e-navy); }
+.j-on #ch-9 .j-side { isolation: isolate; }
+.j-on #ch-9 .j-devices,
+.j-on #ch-9 .j-chooser { grid-area: 1 / 1; justify-self: end; align-self: center; }
+/* A phone has the chooser and one long page already: the devices stay out. */
+@media (max-width: 767px) { .j-devices { display: none; } }
+
+/* ── Type: the Eave pattern library, 31 Dec 2026 ──
+   Space Grotesk bold: big headlines. Barlow: text and buttons. Barlow Semi
+   Condensed: small headings, names and figures. Barlow Condensed: small capital
+   labels, the only capitals. Sacramento: the wordmark. Nothing under 12px.
+   Set here, not in eave.css, so only the homepage changes. */
+:root {
+  --e-font: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --e-font-silk: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --j-font-head: "Space Grotesk", Arial, sans-serif;
+  --j-font-ui: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+}
+.j-page { font-size: 18px; font-variant-numeric: tabular-nums; }
+.j-page .e-display,
+.j-page .e-caption h2,
+.j-page .e-title,
+.j-page .j-chooser__title {
+  font-family: var(--j-font-head);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.j-page .e-display { font-size: clamp(2.375rem, 1.4rem + 3.4vw, 3.75rem); line-height: 1.02; }
+.j-page .e-caption h2 { font-size: clamp(1.625rem, 1.3rem + 0.9vw, 2rem); line-height: 1.08; }
+.j-page .j-chooser__title { font-size: 1.75rem; line-height: 1.1; }
+.j-page .e-lede { font-size: 1.1875rem; line-height: 1.5; }
+.j-page .e-caption p:not(.e-caption__kicker),
+.j-page .e-caption__exit { font-size: 1.0625rem; }
+/* Small headings, names and figures */
+.j-page .j-screen .j-screen__title,
+.j-page .j-moment b,
+.j-page .e-price__readout,
+.j-page .e-nameplate__entry b { font-family: var(--j-font-ui); font-weight: 700; }
+.j-page .j-screen { font-size: 0.875rem; }
+.j-page .j-screen .j-screen__title { font-size: 1.0625rem; }
+.j-page .j-focus figcaption { font-size: 0.875rem; }
+/* Labels */
+.j-page .e-label,
+.j-page .e-caption__kicker,
+.j-page .e-nameplate__label,
+.j-page .e-price__product { font-size: 0.8125rem; font-weight: 500; line-height: 1.2; letter-spacing: 0.08em; }
+.j-page .store-tm { font-size: 0.75rem; }
+.j-page .j-cue { font-size: 0.8125rem; letter-spacing: 0.08em; }
+/* The menu and the chapter list are names, so sentence case */
+.j-page .e-nav .nav-links > li > a,
+.j-page .e-nav .nav-dropdown-toggle,
+.j-page .e-nav .nav-right a:not(.nav-cta) {
+  font-family: var(--e-font);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.j-page .e-nav .nav-cta { font-size: 1rem; font-weight: 600; }
+.j-page .e-rail__item,
+.j-on .j-rail .e-rail__item {
+  font-family: var(--j-font-ui);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.j-page .e-pill summary { font-size: 0.875rem; letter-spacing: 0.06em; }
+@media (max-height: 51.25em) {
+  .j-on .j-rail .e-rail__item { font-size: 1rem; }
+  .j-on .e-caption h2 { font-size: 1.625rem; }
 }

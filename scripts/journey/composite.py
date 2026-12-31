@@ -8,6 +8,8 @@ Photo screens: the capture is cropped, warped onto the device's own screen area,
 lit like the room (exposure, tint, the photo's own reflections and grain) and
 spills a little light around it. Result: images/visual-refresh/composited/<code>.jpg,
 which optimise.py uses in place of the bare photo.
+Device screens: the same for the cut-out phone, tablet and monitor, kept on a
+transparent background: images/opt/journey/dev-<name>.webp.
 Panel screens: one 4:3 crop each, to images/opt/journey/ui-<name>.webp.
 """
 import json, os, sys
@@ -114,9 +116,39 @@ def panel(name, spec):
     OPT.mkdir(parents=True, exist_ok=True); im.save(OPT / f"ui-{name}.webp", "WEBP", quality=86, method=6)
 
 
+def device(name, c):
+    base = ROOT / "images/visual-refresh"
+    photo_ = Image.open(base / f"approved/{c['cut']}.jpg").convert("RGB")
+    alpha = Image.open(base / f"cut/{c['cut']}.png").convert("RGBA").getchannel("A")
+    alpha = alpha.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.4))
+    q = [tuple(c["quad"][i:i + 2]) for i in range(0, 8, 2)]   # measured by hand; the glass has a gradient
+    ui = Image.open(SRC / c["ui"]).convert("RGB"); x0, y0, x1 = c["crop"]
+    if name == "phone":
+        ui = ui.crop((x0, y0, x1, ui.height))
+    else:
+        ui = ui.crop((x0, y0, x1, y0 + round((x1 - x0) / (1.38 if name == "tablet" else 1.62))))
+    glass = Image.new("L", ui.size)                      # the display's own rounded corners
+    ImageDraw.Draw(glass).rounded_rectangle((0, 0, ui.width - 1, ui.height - 1), radius=ui.width * c["radius"], fill=255)
+    W, H = photo_.size; S = 2; dst = [(x * S, y * S) for x, y in q]
+    src = [(0, 0), (ui.width, 0), (ui.width, ui.height), (0, ui.height)]; k = coeffs(dst, src)
+    # Shrink towards size before warping, so small text stays smooth.
+    put = lambda im: im.transform((W * S, H * S), Image.PERSPECTIVE, k, Image.BICUBIC).resize((W, H), Image.LANCZOS)
+    u = np.asarray(put(ui)).astype(float) / 255; m = np.asarray(put(glass)).astype(float)[..., None] / 255
+    t = np.asarray(photo_).astype(float) / 255
+    soft = np.asarray(photo_.filter(ImageFilter.GaussianBlur(20))).astype(float) / 255
+    sheen = np.clip(soft - np.percentile(soft[m[..., 0] > 0.99], 25, axis=0), -0.05, 0.3)
+    out = t * (1 - m) + np.clip(u * c["exposure"] + sheen * 0.55, 0, 1) * m
+    im = Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("uint8")); im.putalpha(alpha)
+    im = im.crop(alpha.point(lambda v: 255 if v > 8 else 0).getbbox()); im.thumbnail((1200, 1200), Image.LANCZOS)
+    im.save(OPT / f"dev-{name}.webp", "WEBP", quality=88, method=6)
+    print(name, im.size, " ".join(f"{x:.0f},{y:.0f}" for x, y in q))
+
+
 if __name__ == "__main__":
     want = sys.argv[1:]
     for code, c in CFG["photo_screens"].items():
         if not want or code in want: photo(code, c)
+    for name, c in CFG["device_screens"].items():
+        if not want or name in want: device(name, c)
     for name, spec in CFG["panel_screens"].items():
         if not want or name in want: panel(name, spec)

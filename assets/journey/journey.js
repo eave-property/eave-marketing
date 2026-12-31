@@ -135,7 +135,7 @@
     var y;
     if (html.classList.contains('j-on')) {
       var t = span(ch);
-      y = t.top + t.len * (typeof at === 'number' ? at : JUMP);
+      y = t.top + t.len * (typeof at === 'number' ? at : num(ch, 'data-jump', JUMP));
     } else {
       var nav = document.querySelector('nav.e-nav');
       y = ch.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0);
@@ -406,6 +406,21 @@
       tl.fromTo(p, { opacity: 0, y: 16, pointerEvents: 'none' }, { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.03 }, a0);
       if (s < count) tl.to(p, { opacity: 0, pointerEvents: 'none', duration: 0.02 }, b0 - 0.02);
     });
+
+    // Chapter 9 has two beats in one place: the devices with their prices, then
+    // the chooser. Jumps to the chapter land on the chooser (data-jump).
+    var devices = hud.querySelector('.j-devices');
+    var chooser = hud.querySelector('.j-chooser');
+    if (devices && chooser) {
+      var turn = 0.5;   // 'inherit': clickable only while this chapter's panel is
+      all(devices, '.j-device img').forEach(function (img, i) {
+        tl.fromTo(img, { y: 56 + i * 22 }, { y: -10, duration: turn, ease: 'power2.out' }, 0);
+      });
+      tl.fromTo(devices, { opacity: 1, pointerEvents: 'inherit' }, { opacity: 0, pointerEvents: 'none', duration: 0.05 }, turn);
+      tl.fromTo(chooser, { opacity: 0, y: 24, pointerEvents: 'none' }, { opacity: 1, y: 0, pointerEvents: 'inherit', duration: 0.05 }, turn + 0.05);
+      devices._jWindow = [hudIn + 0.05, turn - 0.02];
+      chooser._jWindow = [turn + 0.11, 1];
+    }
   }
 
   function pinned() {
@@ -416,7 +431,7 @@
       html.classList.remove('j-on', 'j-open-off');
       made.forEach(remove);
       all(document, '.j-chapter').forEach(function (ch) { ch.classList.remove('is-in', 'is-hud'); });
-      all(document, '.j-focus, .e-price').forEach(function (el) { delete el._jWindow; });
+      all(document, '.j-focus, .e-price, .j-devices, .j-chooser').forEach(function (el) { delete el._jWindow; });
       // A layer carries several opacity tweens, and reverting them can leave one
       // behind. The stacked layout needs every layer clean.
       clearLayers();

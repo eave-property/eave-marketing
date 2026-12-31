@@ -1,28 +1,99 @@
 {
-  "_source": "Katoa demo captures, 31 Dec 2026: 'Eave Store Assets/Katoa screenshots 2026-12-31' beside this repo. Fictional people, homes and organisations.",
-  "photo_screens": {
-    "B3": {"ui": "web/residential-home.png", "crop": [404, 0, 2880], "quad": [81.86, 29.38, 93.42, 29.38, 93.42, 41.36, 81.86, 41.36], "find": false, "exposure": 0.86, "tint": [1.0, 0.95, 0.88], "glow": 0.16, "reflect": 0.9},
-    "P3": {"ui": "web/residential-projects.png", "crop": [440, 800, 2030], "quad": [57.39, 61.78, 78.60, 69.80, 71.31, 79.48, 48.00, 68.08], "find": true, "exposure": 0.84, "tint": [0.95, 0.98, 1.0], "glow": 0.12, "reflect": 0.6},
-    "O2": {"ui": "web/commercial-shop.png", "crop": [404, 0, 2880], "quad": [43.3, 44.07, 56.7, 44.07, 56.7, 57.52, 43.3, 57.52], "find": true, "exposure": 0.90, "tint": [1.0, 0.96, 0.90], "glow": 0.16, "reflect": 0.6},
-    "O3": {"ui": "web/commercial-church.png", "crop": [404, 0, 2880], "quad": [39.73, 27.85, 60.18, 27.85, 60.18, 49.51, 39.73, 49.51], "find": true, "exposure": 0.94, "tint": [1.0, 0.97, 0.92], "glow": 0.12, "reflect": 0.6},
-    "R1": {"ui": "web/partners-escrow-timeline.png", "crop": [470, 0, 2880], "quad": [67.17, 60.80, 84.19, 60.80, 84.19, 77.69, 67.17, 77.69], "find": true, "exposure": 0.98, "tint": [1.0, 0.99, 0.97], "glow": 0.08, "reflect": 0.6}
+ "_source": "Katoa demo captures, 31 Dec 2026: 'Eave Store Assets/Katoa screenshots 2026-12-31' beside this repo. Fictional people, homes and organisations.",
+ "photo_screens": {
+  "B3": {
+   "ui": "web/residential-home.png",
+   "crop": [404, 0, 2880],
+   "quad": [81.86, 29.38, 93.42, 29.38, 93.42, 41.36, 81.86, 41.36],
+   "find": false,
+   "exposure": 0.86,
+   "tint": [1.0, 0.95, 0.88],
+   "glow": 0.16,
+   "reflect": 0.9
   },
-  "panel_screens": {
-    "docs": ["phone/new-owner-documents.png", 0, 345, 1206],
-    "due": ["phone/main-winter.png", 0, 680, 1206],
-    "this-week": ["phone/main-this-week.png", 20, 1417, 1160],
-    "season": ["web/residential-tasks.png", 1374, 380, 604],
-    "score": ["phone/main-score.png", 0, 352, 1206],
-    "people": ["phone/main-sharing.png", 0, 462, 1206],
-    "ask": ["phone/main-this-week.png", 0, 335, 1206],
-    "rental": ["phone/bend-home.png", 0, 180, 1206],
-    "tenant": ["phone/bend-sharing.png", 0, 1200, 1206],
-    "projects": ["phone/main-projects-garage.png", 0, 1050, 1206],
-    "building": ["web/commercial-church-tasks.png", 1374, 380, 604],
-    "clients": ["phone/partner-board.png", 0, 1200, 1206],
-    "dates": ["phone/partner-needs-you.png", 30, 690, 1146],
-    "calendar": ["web/partners-calendar.png", 480, 20, 900],
-    "compare": ["phone/boise-compare.png", 0, 945, 1206],
-    "escrow": ["phone/escrow-search.png", 0, 800, 1206]
+  "P3": {
+   "ui": "web/residential-projects.png",
+   "crop": [440, 800, 2030],
+   "quad": [57.39, 61.78, 78.6, 69.8, 71.31, 79.48, 48.0, 68.08],
+   "find": true,
+   "exposure": 0.84,
+   "tint": [0.95, 0.98, 1.0],
+   "glow": 0.12,
+   "reflect": 0.6
+  },
+  "O2": {
+   "ui": "web/commercial-shop.png",
+   "crop": [404, 0, 2880],
+   "quad": [43.3, 44.07, 56.7, 44.07, 56.7, 57.52, 43.3, 57.52],
+   "find": true,
+   "exposure": 0.9,
+   "tint": [1.0, 0.96, 0.9],
+   "glow": 0.16,
+   "reflect": 0.6
+  },
+  "O3": {
+   "ui": "web/commercial-church.png",
+   "crop": [404, 0, 2880],
+   "quad": [39.73, 27.85, 60.18, 27.85, 60.18, 49.51, 39.73, 49.51],
+   "find": true,
+   "exposure": 0.94,
+   "tint": [1.0, 0.97, 0.92],
+   "glow": 0.12,
+   "reflect": 0.6
+  },
+  "R1": {
+   "ui": "web/partners-escrow-timeline.png",
+   "crop": [470, 0, 2880],
+   "quad": [67.17, 60.8, 84.19, 60.8, 84.19, 77.69, 67.17, 77.69],
+   "find": true,
+   "exposure": 0.98,
+   "tint": [1.0, 0.99, 0.97],
+   "glow": 0.08,
+   "reflect": 0.6
   }
+ },
+ "panel_screens": {
+  "docs": ["phone/new-owner-documents.png", 0, 345, 1206],
+  "due": ["phone/main-winter.png", 0, 680, 1206],
+  "this-week": ["phone/main-this-week.png", 20, 1417, 1160],
+  "season": ["web/residential-tasks.png", 1374, 380, 604],
+  "score": ["phone/main-score.png", 0, 352, 1206],
+  "people": ["phone/main-sharing.png", 0, 462, 1206],
+  "ask": ["phone/main-this-week.png", 0, 335, 1206],
+  "rental": ["phone/bend-home.png", 0, 180, 1206],
+  "tenant": ["phone/bend-sharing.png", 0, 1200, 1206],
+  "projects": ["phone/main-projects-garage.png", 0, 1050, 1206],
+  "building": ["web/commercial-church-tasks.png", 1374, 380, 604],
+  "clients": ["phone/partner-board.png", 0, 1200, 1206],
+  "dates": ["phone/partner-needs-you.png", 30, 690, 1146],
+  "calendar": ["web/partners-calendar.png", 480, 20, 900],
+  "compare": ["phone/boise-compare.png", 0, 945, 1206],
+  "escrow": ["phone/escrow-search.png", 0, 800, 1206]
+ },
+ "device_screens": {
+  "phone": {
+   "cut": "D1",
+   "ui": "phone/main-this-week.png",
+   "crop": [0, 0, 1206],
+   "quad": [807.5, 346.1, 1279.5, 402.7, 1279.5, 1660.7, 807.5, 1720.3],
+   "radius": 0.13,
+   "exposure": 0.97
+  },
+  "tablet": {
+   "cut": "D2",
+   "ui": "web/buyers-escrow-timeline.png",
+   "crop": [440, 30, 2440],
+   "quad": [504.1, 538.3, 1477.5, 622.2, 1697.0, 1421.0, 705.9, 1529.2],
+   "radius": 0.03,
+   "exposure": 0.95
+  },
+  "desk": {
+   "cut": "D3",
+   "ui": "web/partners-escrow-client.png",
+   "crop": [430, 0, 2880],
+   "quad": [382.2, 342.2, 1550.5, 511.1, 1656.0, 1318.7, 486.7, 1419.1],
+   "radius": 0.022,
+   "exposure": 0.95
+  }
+ }
 }
