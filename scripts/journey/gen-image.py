@@ -4,6 +4,7 @@
   python3 scripts/journey/gen-image.py --code A1 --n 3      # three candidates for A1
   python3 scripts/journey/gen-image.py --wave 2              # every wave-2 shot whose refs are approved
   python3 scripts/journey/gen-image.py --code A2 --dry-run   # show the prompt and refs, call nothing
+  python3 scripts/journey/gen-image.py --wave 4              # alt views of the site's existing lifestyle photos
 
 Reads GEMINI_API_KEY from the environment (never printed). Candidates go to
 images/visual-refresh/gen/<code>/<code>-v<n>.<ext>, each with a .json sidecar
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SHOTS = Path(__file__).with_name("shots.json")
 GEN = ROOT / "images/visual-refresh/gen"
 APPROVED = ROOT / "images/visual-refresh/approved"
+SOURCES = ROOT / "images/visual-refresh/sources"
 MODEL = os.environ.get("EAVE_IMAGE_MODEL", "gemini-3-pro-image-preview")
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
@@ -33,11 +35,15 @@ def prompt_for(data, shot):
         text = text.replace("{%s}" % k, v)
     text = text.replace("{screen}", data["screen_rule"])
     tail = data["style_cutout"] if shot["kind"] == "cutout" else data["style_scene"]
+    if shot["kind"] == "altview":
+        text = data["altview_rule"] + " " + text
     return text + " " + tail
 
 
 def approved(code):
-    for p in sorted(APPROVED.glob(code + ".*")):
+    # "src:L-ranch" points at images/visual-refresh/sources/L-ranch.* (existing site photos)
+    folder, code = (SOURCES, code[4:]) if code.startswith("src:") else (APPROVED, code)
+    for p in sorted(folder.glob(code + ".*")):
         if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
             return p
     return None
