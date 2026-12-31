@@ -982,3 +982,6 @@ html:not(.j-on) .j-side > .j-record .e-nameplate__entry[data-shot] > span::befor
   background: var(--e-amber);
   vertical-align: 1px;
 }
+/* Menu group labels: the label style, at a readable size. */
+.j-page .e-nav .nav-dropdown-menu .nav-group,
+.j-page .e-nav__menu .mobile-menu-label { font-size: 0.8125rem; letter-spacing: 0.08em; }
