@@ -965,3 +965,20 @@ html:not(.j-on) .j-side > .e-price .e-price__readout span,
 html:not(.j-on) .j-side > .e-price .e-price__note { color: #4A5761; }
 html:not(.j-on) .j-side > .e-price .e-price__note { font-size: 1rem; line-height: 1.5; }
 html:not(.j-on) .j-side > .e-price .e-price__link { margin: 0; color: var(--e-navy); }
+/* The record card where it stands alone (tablets): flat navy, no glow. */
+html:not(.j-on) .j-side > .j-record {
+  border-radius: 18px;
+  background: var(--e-navy);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+html:not(.j-on) .j-side > .j-record .e-nameplate__label { text-shadow: none; }
+html:not(.j-on) .j-side > .j-record .e-nameplate__entry[data-shot] > span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--e-amber);
+  vertical-align: 1px;
+}
