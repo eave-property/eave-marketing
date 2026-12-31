@@ -3,6 +3,8 @@
 # matching index.html (or file, or redirect source in vercel.json), on any
 # #fragment that matches no id (or <a name>) on the page it points at, and on
 # any link to app.eavehome.app (the app lives at app.eaveproperty.com).
+# Warns, without failing, on a link to an address that vercel.json redirects to
+# another page of this site: the link works, but it should name the page itself.
 set -u
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
@@ -18,10 +20,14 @@ def served_html():
         yield f
 
 redirects = set()
+moved = {}   # always-on redirects to another page of this site: source -> destination
 for r in json.load(open('vercel.json')).get('redirects', []):
     src = r.get('source', '')
     if ':' not in src and '(' not in src and '*' not in src:
         redirects.add(src.rstrip('/') or '/')
+        dest = r.get('destination', '')
+        if not r.get('has') and not r.get('missing') and dest.startswith('/') and not dest.startswith('/get/'):
+            moved[src.rstrip('/') or '/'] = dest
 
 def target(path):
     """The file a path is served from, True for a redirect, None if nothing."""
@@ -58,6 +64,7 @@ def fragment_ok(f, frag):
     return frag in ids_of(f)
 
 fails = []
+warns = []
 for f in served_html():
     s = open(f, encoding='utf-8').read()
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
@@ -89,14 +96,20 @@ for f in served_html():
             if not path.startswith('/'):
                 path = posixpath.normpath(posixpath.join(base, path)) + ('/' if path.endswith('/') else '')
         t = target(path)
+        key = unquote(path).rstrip('/') or '/'
+        if t is True and key in moved:
+            warns.append(f'{f}: {href} is redirected to {moved[key]}; link to that page instead')
         if t is None:
             fails.append(f'{f}: no page for {href}')
         elif t is not True and u.fragment and not fragment_ok(t, u.fragment):
             fails.append(f'{f}: no id for #{u.fragment} in {t} ({href})')
 
+for w in warns:
+    print('WARN ' + w)
 if fails:
     print('\n'.join(fails))
     print(f'FAIL: {len(fails)} broken internal links.')
     sys.exit(1)
-print('OK: every internal link and fragment resolves.')
+print('OK: every internal link and fragment resolves.'
+      + (f' {len(warns)} links go through a redirect (listed above).' if warns else ''))
 PY
