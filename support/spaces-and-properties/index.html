@@ -79,43 +79,74 @@
     <div class="nav-inner">
       <a href="/" class="wordmark">eave</a>
       <ul class="nav-links">
-        <li class="nav-dropdown">
+        <li class="nav-dropdown nav-dropdown-wide">
           <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-products">Products <span class="nav-caret">&#9662;</span></button>
-          <ul id="nav-menu-products" class="nav-dropdown-menu nav-worlds nav-moments">
-            <li class="nav-group">Buying</li>
-            <li class="nav-item"><a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a></li>
-            <li class="nav-group">Owning</li>
-            <li class="nav-item"><a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a></li>
-            <li class="nav-item"><a href="/for/new-homeowners">New homeowners<span class="nav-app"> &middot; just got the keys</span></a></li>
-            <li class="nav-group">Selling</li>
-            <li class="nav-item"><a href="/sellers">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a></li>
-            <li class="nav-group">Rentals</li>
-            <li class="nav-item"><a href="/for/landlords">Landlords<span class="nav-app"> &middot; the rentals you own</span></a></li>
-            <li class="nav-group">Buildings</li>
-            <li class="nav-item"><a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a></li>
-            <li class="nav-group">Partners</li>
-            <li class="nav-item"><a href="/partners">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a></li>
-            <li class="nav-group">Add-ons</li>
-            <li class="nav-addon"><a href="/features/guardian">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a></li>
-            <li class="nav-addon"><a href="/pro">Pro<span class="nav-app"> &middot; home concierge</span></a></li>
-          </ul>
+          <div id="nav-menu-products" class="nav-dropdown-menu nav-worlds nav-wide">
+            <div class="nav-col" role="group" aria-labelledby="nav-col-home">
+              <p class="nav-col-title" id="nav-col-home">Home maintenance</p>
+              <p class="nav-group" id="nav-group-owning">Owning</p>
+              <ul class="nav-list" aria-labelledby="nav-group-owning">
+                <li><a href="/residential">Residential Upkeep <span class="nav-app">for homeowners</span></a></li>
+                <li><a href="/for/new-homeowners">New homeowners <span class="nav-app">just got the keys</span></a></li>
+              </ul>
+              <p class="nav-group" id="nav-group-renting">Renting</p>
+              <ul class="nav-list" aria-labelledby="nav-group-renting">
+                <li><a href="/for/landlords">Rentals <span class="nav-app">for housing providers</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col" role="group" aria-labelledby="nav-col-moving">
+              <p class="nav-col-title" id="nav-col-moving">Buying and selling</p>
+              <p class="nav-group" id="nav-group-buyers-sellers">For buyers and sellers</p>
+              <ul class="nav-list" aria-labelledby="nav-group-buyers-sellers">
+                <li><a href="/buyers">Buying <span class="nav-app">house hunting and comparing homes</span></a></li>
+                <li><a href="/sellers">Selling <span class="nav-app">getting ready to sell</span></a></li>
+              </ul>
+              <p class="nav-group" id="nav-group-agents">For agents</p>
+              <ul class="nav-list" aria-labelledby="nav-group-agents">
+                <li><a href="/partners">Partners <span class="nav-app">for real estate agents</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col" role="group" aria-labelledby="nav-col-commercial">
+              <p class="nav-col-title" id="nav-col-commercial">Commercial property</p>
+              <p class="nav-group" id="nav-group-editions">Editions</p>
+              <ul class="nav-list" aria-labelledby="nav-group-editions">
+                <li><a href="/commercial#edition-mission">Mission <span class="nav-app">churches and nonprofits</span></a></li>
+                <li><a href="/commercial#edition-associations">Associations <span class="nav-app">HOA and condo boards</span></a></li>
+                <li><a href="/commercial#edition-business">Business <span class="nav-app">a single location</span></a></li>
+                <li><a href="/commercial#edition-multi-site">Business Multi-Site <span class="nav-app">2&ndash;20 locations</span></a></li>
+                <li><a href="/commercial#edition-apartments">Apartments <span class="nav-app">10&ndash;50 doors</span></a></li>
+              </ul>
+            </div>
+          </div>
         </li>
-        <li class="nav-dropdown">
+        <li class="nav-dropdown nav-dropdown-wide">
           <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-features">Features <span class="nav-caret">&#9662;</span></button>
-          <ul id="nav-menu-features" class="nav-dropdown-menu nav-worlds">
-            <li class="nav-group">Bring it in</li>
-            <li class="nav-item"><a href="/features/connected-sources">Sources<span class="nav-app"> &middot; accounts you link, things you hand over</span></a></li>
-            <li class="nav-item"><a href="/features/capture">Capture<span class="nav-app"> &middot; say it, snap it, and the project builds itself</span></a></li>
-            <li class="nav-item"><a href="/features/documents">Document intelligence<span class="nav-app"> &middot; any paper, read into facts</span></a></li>
-            <li class="nav-group">Know the home</li>
-            <li class="nav-item"><a href="/features/home-knowledge-base">Home knowledge graph<span class="nav-app"> &middot; the whole property, connected</span></a></li>
-            <li class="nav-item"><a href="/features/product-knowledge">Product knowledge graph<span class="nav-app"> &middot; what the maker knows about your model</span></a></li>
-            <li class="nav-item"><a href="/features/place">Place intelligence<span class="nav-app"> &middot; the ground and the county</span></a></li>
-            <li class="nav-group">Decide what&rsquo;s next</li>
-            <li class="nav-item"><a href="/features/intelligence">Plans and priorities<span class="nav-app"> &middot; the score, the plan, this week</span></a></li>
-            <li class="nav-item"><a href="/features/diy-or-pro">DIY or pro<span class="nav-app"> &middot; every job planned both ways</span></a></li>
-            <li class="nav-item nav-all"><a href="/features">All features &rarr;</a></li>
-          </ul>
+          <div id="nav-menu-features" class="nav-dropdown-menu nav-worlds nav-wide">
+            <div class="nav-col">
+              <p class="nav-col-title" id="nav-col-bring">Bring it in</p>
+              <ul class="nav-list" aria-labelledby="nav-col-bring">
+                <li><a href="/features/connected-sources">Sources <span class="nav-app">accounts you link, things you hand over</span></a></li>
+                <li><a href="/features/capture">Capture <span class="nav-app">say it, snap it, and the project builds itself</span></a></li>
+                <li><a href="/features/documents">Document intelligence <span class="nav-app">any paper, read into facts</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col">
+              <p class="nav-col-title" id="nav-col-know">Know the home</p>
+              <ul class="nav-list" aria-labelledby="nav-col-know">
+                <li><a href="/features/home-knowledge-base">Home knowledge graph <span class="nav-app">the whole property, connected</span></a></li>
+                <li><a href="/features/product-knowledge">Product knowledge graph <span class="nav-app">what the maker knows about your model</span></a></li>
+                <li><a href="/features/place">Place intelligence <span class="nav-app">the ground and the county</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col">
+              <p class="nav-col-title" id="nav-col-decide">Decide what&rsquo;s next</p>
+              <ul class="nav-list" aria-labelledby="nav-col-decide">
+                <li><a href="/features/intelligence">Plans and priorities <span class="nav-app">the score, the plan, this week</span></a></li>
+                <li><a href="/features/diy-or-pro">DIY or pro <span class="nav-app">every job planned both ways</span></a></li>
+              </ul>
+            </div>
+            <p class="nav-wide-foot nav-all"><a href="/features">All features &rarr;</a></p>
+          </div>
         </li>
         <li><a href="/pricing">Pricing</a></li>
         <li class="nav-dropdown nav-dropdown-right">
@@ -142,29 +173,35 @@
   </nav>
 
   <div class="mobile-menu e-nav__menu" id="mobile-menu">
-    <div class="mobile-menu-label">Buying</div>
-    <a href="/buyers">Buyers<span class="nav-app"> &middot; before you own it</span></a>
-    <div class="mobile-menu-label">Owning</div>
+    <div class="mobile-menu-label">Home maintenance</div>
+    <div class="mobile-menu-group">Owning</div>
     <a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
     <a href="/for/new-homeowners">New homeowners<span class="nav-app"> &middot; just got the keys</span></a>
-    <div class="mobile-menu-label">Selling</div>
-    <a href="/sellers">Sellers<span class="nav-app"> &middot; getting ready to sell</span></a>
-    <div class="mobile-menu-label">Rentals</div>
-    <a href="/for/landlords">Landlords<span class="nav-app"> &middot; the rentals you own</span></a>
-    <div class="mobile-menu-label">Buildings</div>
-    <a href="/commercial">Commercial Upkeep<span class="nav-app"> &middot; for businesses &amp; nonprofits</span></a>
-    <div class="mobile-menu-label">Partners</div>
-    <a href="/partners">Partners<span class="nav-app"> &middot; for agents &amp; inspectors</span></a>
-    <div class="mobile-menu-label">Add-ons</div>
-    <a href="/features/guardian" class="nav-addon">Guardian<span class="nav-app"> &middot; protection for Residential, coming soon</span></a>
-    <a href="/pro" class="nav-addon">Pro<span class="nav-app"> &middot; home concierge</span></a>
+    <div class="mobile-menu-group">Renting</div>
+    <a href="/for/landlords">Rentals<span class="nav-app"> &middot; for housing providers</span></a>
+    <div class="mobile-menu-label">Buying and selling</div>
+    <div class="mobile-menu-group">For buyers and sellers</div>
+    <a href="/buyers">Buying<span class="nav-app"> &middot; house hunting and comparing homes</span></a>
+    <a href="/sellers">Selling<span class="nav-app"> &middot; getting ready to sell</span></a>
+    <div class="mobile-menu-group">For agents</div>
+    <a href="/partners">Partners<span class="nav-app"> &middot; for real estate agents</span></a>
+    <div class="mobile-menu-label">Commercial property</div>
+    <div class="mobile-menu-group">Editions</div>
+    <a href="/commercial#edition-mission">Mission<span class="nav-app"> &middot; churches and nonprofits</span></a>
+    <a href="/commercial#edition-associations">Associations<span class="nav-app"> &middot; HOA and condo boards</span></a>
+    <a href="/commercial#edition-business">Business<span class="nav-app"> &middot; a single location</span></a>
+    <a href="/commercial#edition-multi-site">Business Multi-Site<span class="nav-app"> &middot; 2&ndash;20 locations</span></a>
+    <a href="/commercial#edition-apartments">Apartments<span class="nav-app"> &middot; 10&ndash;50 doors</span></a>
     <div class="mobile-menu-label">Features</div>
+    <div class="mobile-menu-group">Bring it in</div>
     <a href="/features/connected-sources">Sources</a>
     <a href="/features/capture">Capture</a>
     <a href="/features/documents">Document intelligence</a>
+    <div class="mobile-menu-group">Know the home</div>
     <a href="/features/home-knowledge-base">Home knowledge graph</a>
     <a href="/features/product-knowledge">Product knowledge graph</a>
     <a href="/features/place">Place intelligence</a>
+    <div class="mobile-menu-group">Decide what&rsquo;s next</div>
     <a href="/features/intelligence">Plans and priorities</a>
     <a href="/features/diy-or-pro">DIY or pro</a>
     <a href="/features">All features &rarr;</a>

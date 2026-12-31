@@ -24,8 +24,33 @@ footer :focus-visible, .mobile-menu :focus-visible { outline-color: #F4EFE6; }
 .nav-right .nav-signin, .nav-right .nav-cta { padding: 9px 18px; font-size: 12px; }
 .mobile-menu .nav-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-bottom: 0; }
 .nav-dropdown-menu .nav-all { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--stone, #DCD2BD); }
-/* Products menu grouped by moment: the moment on the left, its products on the right, so the menu fits a short laptop screen. */
-.nav-worlds.nav-moments { display: grid; grid-template-columns: auto 1fr; align-items: center; }
-.nav-worlds.nav-moments .nav-group { grid-column: 1; margin: 0; padding: 9px 16px 9px 12px; border-top: 0; }
-.nav-worlds.nav-moments .nav-item, .nav-worlds.nav-moments .nav-addon { grid-column: 2; }
-.nav-worlds.nav-moments .nav-item a, .nav-worlds.nav-moments .nav-addon a { padding-left: 12px; }
+/* Wide menus (Products and Features, .nav-wide in scripts/nav.html): columns of labelled lists.
+   Every page loads this file, so the layout lives here once, in the light look that pages on
+   support.css and pages with their own inline styles share. assets/eave.css restyles the same
+   markup for the night pages. The panel hangs from the bar (.nav-inner), not from its button,
+   so it is the same panel under Products and Features and never runs off a small laptop screen. */
+.nav-inner { position: relative; }
+.nav-links .nav-dropdown.nav-dropdown-wide { position: static; }
+.nav-dropdown-menu.nav-wide {
+  top: calc(100% - 6px); right: auto; left: 32px; margin: 0;
+  width: min(880px, calc(100% - 64px)); min-width: 0; padding: 16px 10px 12px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nav-wide .nav-col { min-width: 0; padding: 0 6px; border-left: 1px solid var(--stone, #DCD2BD); }
+.nav-wide .nav-col:first-child { border-left: 0; }
+.nav-wide .nav-col-title {
+  margin: 0 12px 4px; padding: 2px 0 10px; border-bottom: 1px solid var(--stone, #DCD2BD);
+  font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--ink, #1F3A52);
+}
+.nav-dropdown-menu.nav-wide .nav-group { margin: 0; padding: 10px 12px 4px; border-top: 0; line-height: 1.4; }
+.nav-wide .nav-list { margin: 0; padding: 0; list-style: none; }
+.nav-dropdown-menu.nav-wide a { padding: 7px 12px; line-height: 1.45; white-space: normal; }
+.nav-wide .nav-app { display: block; }
+.nav-dropdown-menu.nav-wide .nav-wide-foot { grid-column: 1 / -1; margin: 10px 6px 0; padding-top: 6px; border-top: 1px solid var(--stone, #DCD2BD); }
+/* The panel sits below its button with a gap. This strip under the open button fills the gap, so the pointer never leaves the hover area on the way down. It replaces the strip above, which hangs from the list item. */
+.nav-dropdown-wide .nav-dropdown-toggle { position: relative; }
+.nav-dropdown-wide:hover::after, .nav-dropdown-wide:focus-within::after, .nav-dropdown-wide.is-open::after { content: none; }
+.nav-dropdown-wide:hover .nav-dropdown-toggle::after, .nav-dropdown-wide:focus-within .nav-dropdown-toggle::after, .nav-dropdown-wide.is-open .nav-dropdown-toggle::after { content: ""; position: absolute; top: 100%; left: -16px; right: -16px; height: 22px; }
+.nav-dropdown-wide.is-dismissed .nav-dropdown-toggle::after { content: none; }
+/* Phone menu: a second, quieter label for the groups inside a section. */
+.mobile-menu-group { padding: 12px 0 5px; border-bottom: 1px solid var(--stone, #DCD2BD); font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted, #5A6770); }
