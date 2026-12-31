@@ -921,3 +921,18 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
   .j-on .j-rail .e-rail__item { font-size: 1rem; }
   .j-on .e-caption h2 { font-size: 1.625rem; }
 }
+
+/* Leading in the paper price blocks: label, figure, note and link each get air,
+   and "/mo" sits against its number. */
+.j-on .j-side > .e-price,
+.j-page .j-device .e-price { gap: 0; }
+.j-on .j-side > .e-price .e-price__product,
+.j-page .j-device .e-price__product { margin-bottom: 6px; }
+.j-on .j-side > .e-price .e-price__readout,
+.j-page .j-device .e-price__readout { gap: 0 8px; margin-bottom: 6px; line-height: 1.25; }
+.j-on .j-side > .e-price .e-price__readout small,
+.j-page .j-device .e-price__readout small { margin-left: -6px; }
+.j-on .j-side > .e-price .e-price__note,
+.j-page .j-device .e-price__note { font-size: 0.9375rem; line-height: 1.5; }
+.j-page .j-device .e-price { padding-bottom: 12px; }
+.j-page .j-device .e-price__link { margin-top: 4px; }
