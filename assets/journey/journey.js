@@ -85,72 +85,6 @@
     });
   }
 
-  // ── Screens: real app screenshots laid onto the screens in the photos ────
-  // <div class="j-display" data-quad="TLx TLy TRx TRy BRx BRy BLx BLy"> inside an
-  // .e-slot, corners in % of the photo. The screenshot box is mapped onto that
-  // quad with a perspective transform, so a tablet lying on a table works too.
-  function solve(A, b) {
-    var n = b.length, i, j, k;
-    for (i = 0; i < n; i++) {
-      var p = i;
-      for (k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[p][i])) p = k;
-      var t = A[i]; A[i] = A[p]; A[p] = t; t = b[i]; b[i] = b[p]; b[p] = t;
-      for (k = i + 1; k < n; k++) {
-        var f = A[k][i] / A[i][i];
-        for (j = i; j < n; j++) A[k][j] -= f * A[i][j];
-        b[k] -= f * b[i];
-      }
-    }
-    var x = [];
-    for (i = n - 1; i >= 0; i--) {
-      var sum = b[i];
-      for (j = i + 1; j < n; j++) sum -= A[i][j] * x[j];
-      x[i] = sum / A[i][i];
-    }
-    return x;
-  }
-  // The matrix3d that takes a w x h box onto four points (TL, TR, BR, BL).
-  function quadMatrix(w, h, q) {
-    var src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [], i;
-    for (i = 0; i < 4; i++) {
-      var x = src[i][0], y = src[i][1], u = q[i][0], v = q[i][1];
-      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
-      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
-    }
-    var m = solve(A, b);
-    return 'matrix3d(' + [m[0], m[3], 0, m[6], m[1], m[4], 0, m[7], 0, 0, 1, 0, m[2], m[5], 0, 1].join(',') + ')';
-  }
-  function placeScreen(el) {
-    var slot = el.closest('.e-slot');
-    var photo = slot && slot.querySelector('picture img, :scope > img');
-    var W = slot ? slot.offsetWidth : 0, H = slot ? slot.offsetHeight : 0;
-    if (!W || !H || !photo) return;
-    // The photo is object-fit: cover, so convert photo % to slot pixels.
-    var nw = photo.naturalWidth || 16, nh = photo.naturalHeight || 9;
-    var k = Math.max(W / nw, H / nh), ox = (W - nw * k) / 2, oy = (H - nh * k) / 2;
-    var v = (el.getAttribute('data-quad') || '').split(/\s+/).map(parseFloat);
-    if (v.length !== 8 || v.some(isNaN)) return;
-    var q = [];
-    for (var i = 0; i < 8; i += 2) q.push([ox + v[i] / 100 * nw * k, oy + v[i + 1] / 100 * nh * k]);
-    el.style.transform = quadMatrix(el.offsetWidth, el.offsetHeight, q);
-    el.classList.add('is-mapped');
-  }
-  function screens(scope) {
-    var els = all(scope, '.j-display[data-quad]');
-    if (!els.length) return function () {};
-    function placeAll() { els.forEach(placeScreen); }
-    var ro = window.ResizeObserver ? new window.ResizeObserver(placeAll) : null;
-    els.forEach(function (el) {
-      var slot = el.closest('.e-slot');
-      if (ro && slot) ro.observe(slot);
-      var photo = slot && slot.querySelector('picture img, :scope > img');
-      if (photo && !photo.complete) photo.addEventListener('load', function () { placeScreen(el); });
-    });
-    window.addEventListener('resize', placeAll);
-    placeAll();
-    return function () { if (ro) ro.disconnect(); window.removeEventListener('resize', placeAll); };
-  }
-
   // ── Current chapter: rail, pill, Start free door, GA4 ───────────────────
   function setCurrent(n) {
     if (!S || S.current === n) return;
@@ -385,7 +319,7 @@
         }
         tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 7), duration: d * 0.42, ease: 'power2.in' }, a + d * 0.58);
       } else {
-        tl.fromTo(l, { scale: 1 }, { scale: 1.08, duration: win[s - 1][1] - lead }, lead);
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 1.08), duration: win[s - 1][1] - lead }, lead);
       }
 
       // Out: once the next shot covers this one, stop drawing it.
@@ -417,7 +351,8 @@
       tl.fromTo(rec, { opacity: 0 }, { opacity: 1, duration: 0.03 }, rs ? Math.max(sideIn, win[rs - 1][0] + 0.02) : sideIn);
       all(rec, '.e-nameplate__entry[data-shot]').forEach(function (entry, i) {
         var es = num(entry, 'data-shot', 1);
-        tl.fromTo(entry, { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.02 },
+        // Waiting rows stay faintly in view, so the band never has a blank line.
+        tl.fromTo(entry, { opacity: 0.32 }, { opacity: 1, duration: 0.02 },
           Math.max(sideIn + 0.03, win[es - 1][0] + 0.04) + i * 0.015);
       });
       if (rec.getAttribute('data-move') === 'handover') {
@@ -571,7 +506,6 @@
       mode: '', timer: 0, pillText: now ? now.textContent : '' };
     html.classList.add('j-js');
     wire();
-    S.off.push(screens(scope));
     if (window.matchMedia(REDUCE).matches) { plain(); return; }
     // The inline script in the page head has usually set this already.
     if (window.matchMedia(PIN).matches) html.classList.add('j-on');

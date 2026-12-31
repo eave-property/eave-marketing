@@ -130,41 +130,13 @@ html.j-on .j-pill { display: none; }
 .j-layer[data-depth="2"] > .e-slot::before { content: none; }
 .j-door { display: none; }
 
-/* App screens on the screens in the photos. journey.js maps this box onto the
-   screen's four corners (data-quad); until then it stays hidden, so without
-   scripts the photo's own blank screen shows. */
-.j-display {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 1000px;
-  height: 625px;
-  overflow: hidden;
-  visibility: hidden;
-  transform-origin: 0 0;
-  pointer-events: none;
-  background: #F3EEE4;
-}
-.j-display.is-mapped { visibility: visible; }
-.j-display img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  filter: brightness(0.9) saturate(0.95);
-}
-/* A faint glass sheen so the screen sits in the room rather than on top of it. */
-.j-display::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 38%, rgba(7, 17, 28, 0.18) 100%);
-}
+/* A 96 px preview behind each photo, so a jump never lands on an empty frame. */
+.j-lq { z-index: 0; }
+.e-slot > .j-lq + picture { z-index: 1; }
+/* A real capture from the demo account (scripts/journey/composite.py), always 4:3. */
+.j-shot { overflow: hidden; border-radius: 14px; background: #F5F0E8; box-shadow: 0 0 0 8px #0B0F14, 0 18px 40px rgba(0, 0, 0, 0.45); }
+.j-shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.j-focus__lens:has(> .j-shot) { padding: 8px; }
 
 /* The yard sign in chapter 7. The wording is set here, so the plate stays blank. */
 .j-sign {
@@ -660,9 +632,10 @@ html.j-on:not(.j-open-off) .j-rail { opacity: 0; pointer-events: none; }
   gap: 12px;
   min-height: 32px;
   padding: 0 12px 0 10px;
-  color: rgba(201, 216, 227, 0.68);
+  color: #E3ECF3;
+  font-size: 0.75rem;
   text-align: left;
-  text-shadow: 0 1px 8px rgba(7, 17, 28, 0.8);
+  text-shadow: 0 0 2px rgba(7, 17, 28, 0.9), 0 1px 10px rgba(7, 17, 28, 0.9);
 }
 .j-on .j-rail .e-rail__item::before { width: 10px; height: 10px; }
 .j-on .j-rail .e-rail__item:hover { color: #FFFFFF; }
@@ -677,8 +650,8 @@ html.j-on:not(.j-open-off) .j-rail { opacity: 0; pointer-events: none; }
   z-index: 1;
   width: min(64vw, calc(var(--j-pad) + 620px));
   background: linear-gradient(90deg,
-    rgba(7, 17, 28, 0.86) 0,
-    rgba(7, 17, 28, 0.7) 55%,
+    rgba(7, 17, 28, 0.9) 0,
+    rgba(7, 17, 28, 0.82) 42%,
     rgba(7, 17, 28, 0) 100%);
   pointer-events: none;
   transition: opacity 0.35s ease;
@@ -712,25 +685,26 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
   align-self: center;
   justify-items: stretch;
   gap: 0;
-  width: min(100%, 340px);
+  width: min(100%, 360px);
   border-radius: 18px;
   background: #F3EEE6;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 /* Placement per chapter, so the panel keeps off the scene's own screen or sign. */
-.j-on .j-hud[data-proof="low"] > .j-side { align-self: end; }
-.j-on .j-hud[data-proof="high"] > .j-side { align-self: start; }
+.j-on .j-hud[data-proof~="low"] > .j-side { align-self: end; }
+.j-on .j-hud[data-proof~="high"] > .j-side { align-self: start; }
 /* Wide and shallow: record and price on the left, the screen on the right, for
    a scene whose subject sits low on the right (chapter 6's monitor). */
-.j-on .j-hud[data-proof="wide"] > .j-side {
+.j-on .j-hud[data-proof~="wide"] > .j-side {
   align-self: start;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  width: min(100%, 640px);
+  width: min(100%, 700px);
 }
-.j-on .j-hud[data-proof="wide"] > .j-side > .j-record { grid-column: 1; grid-row: 1; border-radius: 18px 0 0 0; }
-.j-on .j-hud[data-proof="wide"] > .j-side > .e-price { grid-column: 1; grid-row: 2; align-self: stretch; border-radius: 0 0 0 18px; }
-.j-on .j-hud[data-proof="wide"] > .j-side > .j-screens { grid-column: 2; grid-row: 1 / span 2; }
+.j-on .j-hud[data-proof~="wide"][data-proof~="low"] > .j-side { align-self: end; }
+.j-on .j-hud[data-proof~="wide"] > .j-side > .j-record { grid-column: 1; grid-row: 1; border-radius: 18px 0 0 0; }
+.j-on .j-hud[data-proof~="wide"] > .j-side > .e-price { grid-column: 1; grid-row: 2; align-self: stretch; align-content: start; border-radius: 0 0 0 18px; }
+.j-on .j-hud[data-proof~="wide"] > .j-side > .j-screens { grid-column: 2; grid-row: 1 / span 2; }
 .j-on .j-side > .j-record {
   width: auto;
   margin: 0;
@@ -752,14 +726,22 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
   background: var(--e-amber);
   vertical-align: 1px;
 }
-.j-on .j-side > .j-screens { justify-items: stretch; width: 100%; padding: 14px 16px 16px; }
-.j-on .j-side .j-focus { width: 100%; max-width: none; }
+.j-on .j-side > .j-screens { justify-items: stretch; width: 100%; padding: 0; }
+.j-on .j-side .j-focus { display: flex; flex-direction: column; width: 100%; max-width: none; }
+.j-on .j-side .j-focus__lens { flex: 1 1 auto; }
+.j-on .j-side .j-focus__lens:has(> .j-shot) { padding: 0; }
+.j-on .j-side .j-shot { border-radius: 0; box-shadow: inset 0 -1px 0 rgba(31, 58, 82, 0.14); }
+/* Drawn screens (chapter 7) share the height of the tallest, so none leaves a gap. */
+.j-on .j-side .j-screen { display: grid; height: 100%; }
+.j-on .j-side .j-screen__paper { display: flex; flex-direction: column; }
+.j-on .j-side .j-screen__rows { flex: 1 1 auto; grid-auto-rows: minmax(0, 1fr); }
+.j-on .j-side .j-screen__rows li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.35em; }
 .j-on .j-side .j-screen { padding: 0; background: none; box-shadow: none; }
-.j-on .j-side .j-screen__paper { padding: 0; background: none; }
+.j-on .j-side .j-screen__paper { padding: 14px 16px 0; background: none; }
 .j-on .j-side .j-focus figcaption {
   display: block;
-  margin-top: 10px;
-  padding: 0;
+  margin: 0;
+  padding: 10px 16px 12px;
   background: none;
   color: #4A5761;
   font-size: 0.8125rem;
@@ -798,7 +780,8 @@ html.j-on:not(.j-open-off) #ch-1 .j-pin::before { opacity: 0; }
 .j-on #ch-9 .j-hud > .j-side { background: none; box-shadow: none; width: 100%; }
 @media (max-height: 51.25em) {
   .j-on .j-rail .e-rail__item { min-height: 26px; }
-  .j-on .j-side > .j-screens { padding: 10px 14px 12px; }
+  .j-on .j-side > .j-record { padding-top: 10px; }
+  .j-on .j-hud:not([data-proof~="wide"]) .j-shot img { aspect-ratio: 3 / 2; object-position: 50% 0; }
 }
 @media (max-width: 82.5em), (max-height: 51.25em) {
   .j-on .j-chooser__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

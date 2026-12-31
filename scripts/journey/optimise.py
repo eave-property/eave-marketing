@@ -16,6 +16,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SHOTS = {s["code"]: s for s in json.loads(Path(__file__).with_name("shots.json").read_text())["shots"]}
 APPROVED = ROOT / "images/visual-refresh/approved"
+COMPOSITED = ROOT / "images/visual-refresh/composited"
 CUT = ROOT / "images/visual-refresh/cut"
 OUT = ROOT / "images/opt/journey"
 
@@ -46,13 +47,14 @@ def main(codes):
             img.save(OUT / f"{code}.webp", "WEBP", quality=88, method=6)
             print(f"{code}: {code}.webp {img.width}x{img.height}")
         else:
-            src = find(APPROVED, code)
+            src = find(COMPOSITED, code) or find(APPROVED, code)  # app screens already blended in
             if not src:
                 continue
             img = Image.open(src).convert("RGB")
             for w in (1600, 3840):
                 r = resized(img, w)
                 r.save(OUT / f"{code}-{w}.webp", "WEBP", quality=82 if w == 3840 else 80, method=6)
+            resized(img, 96).save(OUT / f"{code}-lq.webp", "WEBP", quality=50, method=6)  # shows until the photo loads
             print(f"{code}: {code}-1600.webp, {code}-3840.webp (source {img.width}x{img.height})")
 
 

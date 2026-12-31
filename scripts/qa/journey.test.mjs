@@ -292,7 +292,7 @@ try {
       tl.progress(was);
       els.forEach((el, k) => out.push({ id: ch.id,
         what: el.matches('.e-price') ? `price "${el.getAttribute('aria-label')}"` :
-          `screen "${el.querySelector('.j-screen__title').textContent}"`,
+          `screen "${(el.querySelector('.j-screen__title') || {}).textContent || el.querySelector('.j-shot img').alt}"`,
         px: Math.round(best[k] / STEPS * len) }));
     }
     window.ScrollTrigger.update();

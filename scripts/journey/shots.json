@@ -848,6 +848,19 @@
       ],
       "prompt": "Edit the reference photograph and keep everything else exactly as it is: the same house, siding, windows, lawn, path, shrubs, sky, blue-hour light and camera position. Change only the roof over the front door. Replace the flat entablature above the door with a real front-gabled portico: a shallow, wide gable roof at a 20-degree pitch (about 4.5 in 12), noticeably wider than it is tall, its ridge centred over the door, finished in the same dark asphalt shingles as the main roof, with a white painted rake fascia, a white boxed soffit and a smooth white pediment, carried on the existing white columns. Build it the way a carpenter would: correct overhang, flashing where it meets the wall, the lantern still lit under it.",
       "layers": "anchor for House A; same layers as A1"
+    },
+    {
+      "code": "N1-light",
+      "wave": 2,
+      "chapter": 8,
+      "kind": "scene",
+      "aspect": "21:9",
+      "size": "4K",
+      "refs": [
+        "src:N1-v3-base"
+      ],
+      "prompt": "Edit the reference photograph. Keep the camera position, both houses, the road, the lawns, the trees and the gravel garden exactly where they are. Change only the light, so the whole frame is one photograph taken at one moment: a clear, bright morning, about nine o'clock. One continuous blue sky with a few soft clouds, even in colour and brightness from the left edge to the right edge, with no dusk, no purple, no vertical band or glow in the middle. The same soft sunlight comes from the left across both houses. The modern timber house on the right is in full morning daylight: its cedar is honey-coloured, its interior lights and path lights are off, and its glass reflects blue sky.",
+      "layers": "replaces N1"
     }
   ],
   "altview_rule": "The reference photograph shows an existing building. Keep it exactly the same building: same architecture, proportions, roofline, materials, colours, windows, doors and planting style, so the two images read as the same place. Turn any readable lettering into blank, unlettered panels and leave out house numbers, plates and mailboxes with names. Add no watermark, sparkle, star or logo mark in any corner.",

@@ -29,3 +29,11 @@ how it is cut into layers.
   defaults to `gemini-3-pro-image-preview`; override with `EAVE_IMAGE_MODEL`.
 - Originals stay in `images/` (gitignored); only `images/opt/` is committed.
 - Rough cost: about $0.24 per 4K image, so about $25 for anchors and scenes at two or three tries.
+
+## App screens
+
+`screens.json` says which demo capture goes where; `composite.py` does the work.
+
+- **In a photo** (TV, tablet, monitors): the capture is warped onto the device, lit like the room and saved to `images/visual-refresh/composited/`. Run `optimise.py <code>` afterwards. Crop to one area of the app: a whole desktop page is unreadable at this size.
+- **In the side panel**: always a 4:3 crop, so no chapter leaves a gap. Phone captures read best (about 90% of real size).
+- Captures live in `Eave Store Assets/Katoa screenshots 2026-12-31` beside this repo (set `EAVE_CAPTURES` to use another folder). Fictional demo account only.
