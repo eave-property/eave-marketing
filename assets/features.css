@@ -22,7 +22,7 @@
       font-family: var(--font-label);
       font-size: 17px;
       letter-spacing: .01em;
-      color: var(--ink);
+      color: var(--cue);
       
       margin-bottom: 16px;
     }
@@ -171,7 +171,7 @@
       font-family: var(--font-label);
       font-size: 17px;
       letter-spacing: .01em;
-      color: var(--ink);
+      color: var(--cue);
       margin-bottom: 20px;
       
     }

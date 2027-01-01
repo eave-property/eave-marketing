@@ -76,3 +76,10 @@ footer .wordmark { display: inline-flex; align-items: center; min-height: var(--
    the flex box: the link becomes a block the size of the badge, and the ring and the target follow it. */
 .store-badges [data-store] { display: flex; align-items: center; }
 .store-badges a.store-live { padding: 2px 0; border-radius: var(--radius-row); }
+
+/* ── Product cue ──
+   On a product page the first label carries the product's marker beside its name, so the cue is never
+   colour alone: round for Home and Rentals, square for Buildings, a diamond for Partners, Buying and Selling. */
+.cue-mark::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; background: var(--cue); vertical-align: .04em; }
+.cue-home .cue-mark::before { border-radius: 50%; }
+.cue-partners .cue-mark::before { transform: rotate(45deg); }

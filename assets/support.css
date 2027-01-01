@@ -28,7 +28,7 @@ a { color: var(--sky-text); text-underline-offset: .18em; }
   font-family: var(--font-label);
   font-size: 17px;
   letter-spacing: .01em;
-  color: var(--ink);
+  color: var(--cue);
   
   margin-bottom: 16px;
 }
@@ -193,6 +193,7 @@ nav {
 }
 .page-hero h1 { font-size: clamp(26px, 3.6vw, 42px); margin-bottom: 16px; font-family: var(--font-headline); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .page-hero p { font-size: 16px; color: var(--ink); max-width: 620px; }
+.page-hero .label { color: var(--cue); }   /* the label keeps the page's cue; the rule above is for the paragraph */
 
 /* ── SECTIONS ── */
 .support-section {
