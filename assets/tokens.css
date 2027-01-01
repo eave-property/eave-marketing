@@ -1,0 +1,66 @@
+/* Eave design tokens: the one place the site's colours, type roles and shapes are named.
+   Linked first on every page in the Day look, through the shared block that scripts/styles.py
+   writes (source: scripts/styles.html). The homepage and the two guides on assets/eave.css
+   do not load this file; that stylesheet keeps its own names.
+
+   Two sets of names live here.
+   1. The Day names, as the Eave pattern library names them. New rules use these.
+   2. The names the pages were written with (--bg, --jade and so on). For now they hold
+      the values they always had, so this file changes nothing on screen by itself. */
+
+:root {
+  /* ── Day colours ── */
+  --paper:        #F4EFE6;  /* ground of every page */
+  --sheet:        #FDFBF6;  /* cards, panels, fields; sits on paper */
+  --tan:          #EAE2D2;  /* wells, notes, menus; the darkest ground text may sit on */
+  --line:         #DCD2BD;  /* hairline dividers only */
+  --edge:         #857E78;  /* borders of fields and outline buttons; 3:1 on paper, sheet and tan */
+  --ink-2:        #5A6770;  /* supporting text */
+  --sky:          #6FA8C9;  /* brand blue: a fill only, never words */
+  --sky-text:     #346A8A;  /* links and blue words */
+  --sky-strong:   #4288B1;  /* indicators that must be seen */
+  --lamp:         #E0A83D;  /* lamp amber: a fill only */
+  --lamp-strong:  #A8760F;  /* the lit indicator */
+  --button:       #1F3A52;  /* main button fill */
+  --button-text:  #FDFBF6;  /* words on the main button */
+  --overdue:      #A8442F;  /* trouble, as text; never a button */
+  --due-soon:     #835D15;
+  --done:         #3E6F55;
+  --in-progress:  #9E501D;
+
+  /* Product cues: a band, a cue word colour and a focus tint for each frame of mind. */
+  --home-band:        #F3E2BA;  /* Residential, Rentals */
+  --home-cue:         #7A5510;
+  --home-focus:       #F7EBCF;
+  --buildings-band:   #D9DEE1;  /* Commercial */
+  --buildings-cue:    #3D4B55;
+  --buildings-focus:  #E6EAEC;
+  --partners-band:    #CFE3EF;  /* Partners, Buyers, Sellers */
+  --partners-cue:     #2A5F80;
+  --partners-focus:   #E1EEF5;
+
+  /* ── Shape and size ── */
+  --radius-pill:   999px;  /* buttons, search */
+  --radius-sheet:  18px;
+  --radius-card:   12px;   /* cards, notes, fields */
+  --radius-row:    8px;    /* menu items; squared buttons on Commercial */
+  --radius-plate:  4px;
+  --target:        44px;   /* smallest touch target */
+
+  /* ── Names the pages were written with: today's values ── */
+  --bg:           #F4EFE6;
+  --surface:      #EAE2D2;
+  --stone:        #DCD2BD;
+  --jade:         #6FA8C9;
+  --jade-text:    #2B6A8E;
+  --footer-text:  #AEB9C3;
+  --amber:        #E0A83D;
+  --amber-text:   #7F5E10;
+  --palace:       #A8442F;
+  --ink:          #1F3A52;  /* also a Day name: text, the roofline, the main button */
+  --muted:        #5A6770;
+  --dim:          #696461;
+  --chamfer:      8px;
+  --radius:       16px;
+  --scanline:     repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.018) 2px 3px);
+}

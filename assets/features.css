@@ -1,22 +1,7 @@
 /* Eave: the shared kit for the features pages and for /buyers, /sellers and /partners.
    Moved here unchanged from the <style> blocks those twelve pages each carried (Dec 2026).
    Linked where the first block sat, so the order of rules is the same as before. */
-    :root {
-      --bg:      #F4EFE6;
-      --surface: #EAE2D2;
-      --stone:   #DCD2BD;
-      --jade:    #6FA8C9;
-  --jade-text: #2B6A8E;
-  --footer-text: #AEB9C3;
-  --amber-text: #7F5E10;
-      --amber:   #E0A83D;
-      --palace:  #A8442F;
-      --ink:     #1F3A52;
-      --muted:   #5A6770;
-      --dim:     #696461;
-      --radius:  16px;
-      --scanline: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.018) 2px 3px);
-    }
+    /* Colours and sizes come from assets/tokens.css, linked before this file. */
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
