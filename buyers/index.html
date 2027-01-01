@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
 
@@ -66,12 +66,12 @@
     .device-browser { border: 1px solid var(--stone); border-radius: 12px; overflow: hidden; background: #FCFAF5; box-shadow: 0 16px 44px rgba(31,58,82,.14); }
     .device-browser .bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--stone); }
     .device-browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--stone); display: block; }
-    .device-browser .bar .url { margin: 0 auto; font-family: var(--font-text); font-size: 10.5px; color: var(--dim); background: #FCFAF5; border: 1px solid var(--stone); border-radius: 6px; padding: 2px 28px; }
+    .device-browser .bar .url { margin: 0 auto; font-family: var(--font-text); font-size: 12px; color: var(--dim); background: #FCFAF5; border: 1px solid var(--stone); border-radius: 6px; padding: 2px 28px; }
     .device-browser img { display: block; width: 100%; height: auto; }
     .device-crop { display: block; border: 1px solid var(--stone); border-radius: 10px; overflow: hidden; background: #FCFAF5; box-shadow: 0 8px 24px rgba(31,58,82,.10); }
-    .device-crop .tag { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--jade-text); padding: 5px 12px; border-bottom: 1px solid var(--stone); background: var(--bg); }
+    .device-crop .tag { font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--jade-text); padding: 5px 12px; border-bottom: 1px solid var(--stone); background: var(--bg); }
     .device-crop img { display: block; width: 100%; height: auto; }
-    .shot-caption { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 10px; }
+    .shot-caption { font-size: 14px; color: var(--muted); line-height: 1.55; margin-top: 10px; }
     /* hero: browser card back, floating "where this stands" card front */
     #hero .device-group { height: 420px; }
     .hero-float { position: absolute; left: -28px; top: 262px; width: 60%; z-index: 3; }
@@ -80,21 +80,21 @@
     /* facts band: six nodes */
     .bnode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
     .bnode { background: var(--bg); background-image: var(--scanline); padding: 20px 20px 18px; border-left: 3px solid var(--jade); }
-    .bnode-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--jade-text); margin-bottom: 8px; }
-    .bnode h3 { font-family: var(--font-display); font-size: 16px; color: var(--ink); margin: 0 0 8px; }
-    .bnode p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
-    .bnode .src { display: inline-block; margin-top: 10px; font-family: var(--font-text); font-size: 10.5px; letter-spacing: .06em; color: var(--jade-text); border: 1px solid rgba(111,168,201,.4); border-radius: 999px; padding: 2px 8px; }
+    .bnode-num { font-family: var(--font-label); font-size: 12px; letter-spacing: .14em; color: var(--jade-text); margin-bottom: 8px; }
+    .bnode h3 { font-family: var(--font-display); font-size: 18px; color: var(--ink); margin: 0 0 8px; }
+    .bnode p { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }
+    .bnode .src { display: inline-block; margin-top: 10px; font-family: var(--font-text); font-size: 12px; letter-spacing: .06em; color: var(--jade-text); border: 1px solid rgba(111,168,201,.4); border-radius: 999px; padding: 2px 8px; }
     /* two-column proof rows */
     .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     .proof.reverse > :first-child { order: 2; }
-    .proof h3 { font-family: var(--font-headline); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 6px 0 14px; color: var(--ink); }
-    .proof p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+    .proof h3 { font-family: var(--font-headline); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 6px 0 14px; color: var(--ink); font-weight: 700; letter-spacing: -.025em; }
+    .proof p { font-size: 15px; color: var(--muted); line-height: 1.75; }
     .proof + .proof { margin-top: 72px; }
     .crop-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; align-items: start; }
-    .honesty { border-left: 3px solid var(--jade); background: var(--bg); padding: 14px 18px; max-width: 720px; margin: 28px auto 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+    .honesty { border-left: 3px solid var(--jade); background: var(--bg); padding: 14px 18px; max-width: 720px; margin: 28px auto 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
     .honesty strong { color: var(--ink); }
     /* pricing rows inside the dark tier card */
-    .tier-rows { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; margin: 4px 0 18px; font-size: 13px; }
+    .tier-rows { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; margin: 4px 0 18px; font-size: 14px; }
     .tier-rows dt { color: rgba(244,239,230,.75); }
     .tier-rows dd { margin: 0; font-family: var(--font-display); font-weight: 600; color: rgba(244,239,230,.95); text-align: right; white-space: nowrap; }
     #pricing .tier-eyebrow-buyers { color: #A9D2E8; }
@@ -102,7 +102,7 @@
     /* cta band: three crops instead of phones */
     .cta-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px auto 8px; max-width: 900px; text-align: left; }
     .cta-cards .device-crop { border-color: rgba(255,255,255,.14); box-shadow: 0 20px 44px rgba(0,0,0,.40); }
-    .cta-cards .device-crop .tag { background: rgba(244,239,230,.08); color: #A9D2E8; border-color: rgba(255,255,255,.1); }
+    .cta-cards .device-crop .tag { background: rgba(244,239,230,.08); border-color: rgba(255,255,255,.1); }
     @media (max-width: 900px) { .bnode-grid, .crop-row, .cta-cards { grid-template-columns: 1fr; } .proof { grid-template-columns: 1fr; gap: 28px; } .proof.reverse > :first-child { order: 0; } }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
@@ -278,8 +278,8 @@
           <h1 class="hero-headline">Buying a home?<br>Know it before<br>you own it.</h1>
           <p class="hero-sub">The listing tells you the square footage and the kitchen. It doesn&rsquo;t tell you the flood zone, the tax rate, what the disclosures actually say, or what the roof will cost. Eave does, for every house you&rsquo;re considering, side by side. When you close, the one you chose arrives in Eave already known.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a>
-            <a href="/partners#buyers" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">I&rsquo;m a buyer&rsquo;s agent</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Start your search &rarr;</a>
+            <a href="/partners#buyers" class="btn btn-outline" style="font-size:16px;padding:14px 24px;margin-left:8px;">I&rsquo;m a buyer&rsquo;s agent</a>
             <p class="cta-fine">Free for three homes. Runs in any browser.</p>
           </div>
         </div>
@@ -426,7 +426,7 @@
       <div class="fade-in" style="max-width:620px;">
         <p class="label">The ground and the county</p>
         <h2>What the listing<br>never says.</h2>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-top:16px;">Every value shows where it came from and when. Estimates say estimate. A blank shows a dash, never a zero. Eave shows the official zone and links the model; it never presents a vendor&rsquo;s score as a fact, and it never rates a school or a neighbourhood.</p>
+        <p class="section-lede">Every value shows where it came from and when. Estimates say estimate. A blank shows a dash, never a zero. Eave shows the official zone and links the model; it never presents a vendor&rsquo;s score as a fact, and it never rates a school or a neighbourhood.</p>
         <a href="/guides/what-a-listing-never-tells-you" class="deep-link">WHERE EACH FACT LIVES, OFFICIALLY &rarr;</a>
       </div>
       <div class="bnode-grid fade-in" style="transition-delay:.1s;">
@@ -583,8 +583,8 @@
         </div>
 
       </div>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.55);margin-top:28px;line-height:1.7;">A read is one document Eave extracts facts from. Looking up an address is not a read. &middot; Rough ranges from photos and documents. Not an inspection. Not an appraisal. &middot; <a href="/pricing#buyers" style="color:#A9D2E8;">Full pricing &rarr;</a></p>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.55);margin-top:10px;line-height:1.7;">Prices are in US dollars. Taxes may be added depending on where you live and how you pay. In the iPhone and Android apps, the store shows the final price before you confirm.</p>
+      <p style="text-align:center;font-size:13px;color:rgba(244,239,230,.75);margin-top:28px;line-height:1.7;">A read is one document Eave extracts facts from. Looking up an address is not a read. &middot; Rough ranges from photos and documents. Not an inspection. Not an appraisal. &middot; <a href="/pricing#buyers" style="color:#A9D2E8;">Full pricing &rarr;</a></p>
+      <p style="text-align:center;font-size:13px;color:rgba(244,239,230,.75);margin-top:10px;line-height:1.7;">Prices are in US dollars. Taxes may be added depending on where you live and how you pay. In the iPhone and Android apps, the store shows the final price before you confirm.</p>
     </div>
   </section>
 
@@ -594,8 +594,8 @@
     .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
     .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
     .eng-grid a:hover { background:rgba(111,168,201,.16); }
-    .eng-grid strong { display:block; font-family:var(--font-display); font-size:15px; color:var(--ink); margin-bottom:4px; }
-    .eng-grid span { font-size:12.5px; color:var(--muted); line-height:1.5; }
+    .eng-grid strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin-bottom:4px; }
+    .eng-grid span { font-size:14px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:600px) { .eng-grid { grid-template-columns:1fr; } }
   </style>
@@ -639,14 +639,14 @@
       <div class="download-inner fade-in" style="max-width:900px;">
         <p class="label">Get Eave for Buyers</p>
         <h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--bg);">Start with the house<br>you can&rsquo;t stop thinking about.</h2>
-        <p style="margin-top:16px;max-width:640px;margin-left:auto;margin-right:auto;">Add it, and Eave tells you what the listing didn&rsquo;t. Three homes and their facts are free, in any browser. Reads and documents when you are ready.</p>
+        <p style="margin-top:16px;max-width:var(--measure);margin-left:auto;margin-right:auto;">Add it, and Eave tells you what the listing didn&rsquo;t. Three homes and their facts are free, in any browser. Reads and documents when you are ready.</p>
         <div class="cta-cards">
           <figure class="device"><div class="device-crop"><div class="tag">Shortlist</div><img src="/images/opt/crop-buyers-card.webp" width="1200" height="220" loading="lazy" decoding="async" alt="A shortlist card with fact chips and their sources"></div></figure>
           <figure class="device"><div class="device-crop"><div class="tag">Needs a decision</div><img src="/images/opt/crop-buyers-decision.webp" width="1200" height="105" loading="lazy" decoding="async" alt="The roof age row with two sources that disagree"></div></figure>
           <figure class="device"><div class="device-crop"><div class="tag">Ask, answered</div><img src="/images/opt/crop-buyers-ask.webp" width="1200" height="115" loading="lazy" decoding="async" alt="An answered Ask from the agent"></div></figure>
         </div>
         <div style="margin:32px auto 0;">
-          <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your search &rarr;</a>
+          <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%2Fbuying" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Start your search &rarr;</a>
         </div>
         <p class="download-fine">Already under contract? <a href="/for/home-buyers" style="color:#A9D2E8;">Turn the inspection into a plan</a>. Just closed? <a href="/for/new-homeowners" style="color:#A9D2E8;">Set up from the closing folder</a>. Buyer&rsquo;s agent? <a href="/partners#buyers" style="color:#A9D2E8;">Run every buyer in one place</a>.</p>
       </div>

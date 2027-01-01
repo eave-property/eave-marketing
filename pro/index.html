@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
   <link rel="stylesheet" href="/assets/support.css">
@@ -74,16 +74,16 @@
   <style>
     /* Eave Pro waitlist form — pattern copied from for/landlords & pricing */
     .wl-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: var(--chamfer); border: 1px solid var(--stone); background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 14px; }
+    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: var(--chamfer); border: 1px solid var(--stone); background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 15px; }
     .wl-input::placeholder { color: var(--dim); }
-    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
+    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--sky-strong); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
     .wl-btn { flex: 0 0 auto; white-space: nowrap; }
     .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .wl-status { font-size: 12px; color: var(--muted); margin-top: 11px; min-height: 1em; }
+    .wl-status { font-size: 13px; color: var(--muted); margin-top: 11px; min-height: 1em; }
 
     .pro-waitlist-panel { background: var(--surface); border: 1px solid var(--stone); border-radius: 12px; padding: 26px 28px; margin-top: 20px; max-width: 620px; }
     .pro-waitlist-panel h3 { margin-top: 0; }
-    .pro-waitlist-panel p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+    .pro-waitlist-panel p { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
@@ -267,8 +267,8 @@
         <p class="label">Waitlist</p>
         <h2>Home Audit</h2>
       </div>
-      <p style="color:var(--muted);line-height:1.75;font-size:15px;max-width:720px;">A licensed inspector comes to your home and does a full in-person walkthrough — room by room, system by system. The complete report is captured straight into your Eave profile, and Eave builds a 12-month care plan from the findings, so the audit doesn't just sit in a PDF — it becomes the foundation of your home's memory.</p>
-      <p style="color:var(--muted);line-height:1.75;font-size:15px;max-width:720px;margin-bottom:20px;">Home Audits can't be booked yet. Join the waitlist for availability and pricing.</p>
+      <p style="color:var(--muted);line-height:1.75;font-size:16px;max-width:var(--measure);">A licensed inspector comes to your home and does a full in-person walkthrough — room by room, system by system. The complete report is captured straight into your Eave profile, and Eave builds a 12-month care plan from the findings, so the audit doesn't just sit in a PDF — it becomes the foundation of your home's memory.</p>
+      <p style="color:var(--muted);line-height:1.75;font-size:16px;max-width:var(--measure);margin-bottom:20px;">Home Audits can't be booked yet. Join the waitlist for availability and pricing.</p>
       <a href="#waitlist" class="btn btn-jade">Join the waitlist →</a>
     </div>
   </section>
@@ -280,7 +280,7 @@
         <p class="label">Waitlist</p>
         <h2>Seasonal &amp; Home Manager</h2>
       </div>
-      <p style="color:var(--muted);line-height:1.75;font-size:15px;max-width:720px;margin-bottom:20px;">A hands-on manager who keeps your home's upkeep on track season to season — coordinating vendors, scheduling seasonal maintenance, and checking in so nothing gets deferred. Join the waitlist and we'll be in touch as it opens up.</p>
+      <p style="color:var(--muted);line-height:1.75;font-size:16px;max-width:var(--measure);margin-bottom:20px;">A hands-on manager who keeps your home's upkeep on track season to season — coordinating vendors, scheduling seasonal maintenance, and checking in so nothing gets deferred. Join the waitlist and we'll be in touch as it opens up.</p>
       <div class="pro-waitlist-panel" id="waitlist">
         <h3>Get on the list</h3>
         <p>Be first to know when Home Audits and Seasonal &amp; Home Manager services open up.</p>
@@ -303,7 +303,7 @@
         <p class="label">How it works with Eave</p>
         <h2>Everything a Pro produces lands in your memory</h2>
       </div>
-      <p style="color:var(--muted);line-height:1.75;font-size:15px;max-width:720px;">Every Eave Pro service will feed your Eave automatically — the audit report, the photos, the care plan. Nothing gets re-typed or lost in an inbox; it's already there, tied to the room, system, or project it belongs to, the next time you open the app.</p>
+      <p style="color:var(--muted);line-height:1.75;font-size:16px;max-width:var(--measure);">Every Eave Pro service will feed your Eave automatically — the audit report, the photos, the care plan. Nothing gets re-typed or lost in an inbox; it's already there, tied to the room, system, or project it belongs to, the next time you open the app.</p>
       <figure class="device"><div class="device-crop"><div class="tag">Budgets · Plan</div><img src="/images/opt/crop-diy-pro.webp" width="504" height="350" loading="lazy" decoding="async" alt="Budget plan rows with a DIY or PRO toggle and an estimate for each project"></div><figcaption class="shot-caption">Every project is costed both ways. Pro is the other toggle.</figcaption></figure>
     </div>
   </section>

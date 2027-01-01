@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
 
@@ -65,22 +65,22 @@
     /* ── Sellers page ── */
 .ed-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
 .ed-card { background:#FCFAF5; border:1px solid var(--stone); border-radius:14px; padding:20px 22px; }
-.ed-num { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:8px; }
-.ed-card h3 { font-family:var(--font-display); font-size:17px; color:var(--ink); margin:0 0 8px; }
-.ed-card p { font-size:14px; line-height:1.65; color:var(--muted); margin:0; }
+.ed-num { font-family:var(--font-label); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:8px; }
+.ed-card h3 { font-family:var(--font-display); font-size:19px; color:var(--ink); margin:0 0 8px; }
+.ed-card p { font-size:15px; line-height:1.65; color:var(--muted); margin:0; }
 .ed-split { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
 .ed-split > div { border:1px solid var(--stone); border-radius:14px; padding:18px 22px; background:var(--bg); }
-.ed-split h4 { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin:0 0 10px; }
-.ed-split ul { margin:0; padding-left:18px; font-size:14px; line-height:1.7; color:var(--muted); }
-.ed-note { border-left:3px solid var(--jade); background:#FCFAF5; padding:14px 18px; border-radius:0 10px 10px 0; margin-top:24px; max-width:760px; font-size:14px; line-height:1.7; color:var(--muted); }
+.ed-split h4 { font-family:var(--font-label); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin:0 0 10px; }
+.ed-split ul { margin:0; padding-left:18px; font-size:15px; line-height:1.7; color:var(--muted); }
+.ed-note { border-left:3px solid var(--jade); background:#FCFAF5; padding:14px 18px; border-radius:0 10px 10px 0; margin-top:24px; max-width:760px; font-size:15px; line-height:1.7; color:var(--muted); }
 .ed-note strong { color:var(--ink); }
 .ed-ctas { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
 @media (max-width:900px) { .ed-grid, .ed-split { grid-template-columns:1fr; } }
     .ed-card { background:var(--bg); }
     .phone-shot { border-radius:30px; overflow:hidden; aspect-ratio:9/19.5; background:#F4EFE6; }
     .phone-shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
-    .pull { font-family:var(--font-display); font-size:clamp(18px,2vw,22px); line-height:1.45; color:var(--ink); border-left:3px solid var(--jade); padding:4px 0 4px 18px; margin:22px 0 0; max-width:680px; }
-    .soon-chip { display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--jade-text); border:1px solid rgba(111,168,201,.45); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
+    .pull { font-family:var(--font-display); font-size:clamp(20px, 2.2vw, 24px); line-height:1.45; color:var(--ink); border-left:3px solid var(--jade); padding:4px 0 4px 18px; margin:22px 0 0; max-width:680px; }
+    .soon-chip { display:inline-block; font-family:var(--font-label); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--jade-text); border:1px solid rgba(111,168,201,.45); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="/assets/a11y.css">
@@ -249,8 +249,8 @@
           <h1 class="hero-headline">Selling a home?<br>Sell the one<br>you took care of.</h1>
           <p class="hero-sub">The repairs, the touch-ups, the little things your agent and inspector point out: Eave keeps the whole list in one place, ranks it by what moves the price, and keeps the record of every fix. At closing, that record goes with the house, so the buyer sees a home that was cared for, not a disclosure form.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your prep list, free &rarr;</a>
-            <a href="/partners#before" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">I&rsquo;m a listing agent</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Start your prep list, free &rarr;</a>
+            <a href="/partners#before" class="btn btn-outline" style="font-size:16px;padding:14px 24px;margin-left:8px;">I&rsquo;m a listing agent</a>
             <p class="cta-fine">Free for one home. Runs in any browser.</p>
           </div>
         </div>
@@ -355,12 +355,12 @@
       <div class="fade-in" style="margin-top:56px;">
         <p class="label">The pre-listing punch list</p>
         <h3 style="font-family:var(--font-headline);font-size:clamp(22px,2.4vw,30px);margin:6px 0 10px;color:var(--ink);">Starter tasks your agent adds in a tap</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.75;max-width:720px;">Your agent picks from a pre-listing list and each one lands in your home&rsquo;s tasks with a room and a priority. Add your own, drop what doesn&rsquo;t apply, and Eave keeps the rest ranked.</p>
+        <p style="font-size:15px;color:var(--muted);line-height:1.75;max-width:var(--measure);">Your agent picks from a pre-listing list and each one lands in your home&rsquo;s tasks with a room and a priority. Add your own, drop what doesn&rsquo;t apply, and Eave keeps the rest ranked.</p>
       </div>
       <div class="ed-grid fade-in" style="transition-delay:.1s;">
-        <div class="ed-card"><div class="ed-num">Curb appeal</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--muted);"><li>Touch up or repaint the front door</li><li>Refresh landscaping and mulch beds</li><li>Pressure-wash the driveway and walkways</li><li>Clean or replace house numbers and the mailbox</li></ul></div>
-        <div class="ed-card"><div class="ed-num">Quick value</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--muted);"><li>Deep-clean carpets and floors</li><li>Fresh neutral paint in the main rooms</li><li>Replace worn cabinet and door hardware</li><li>Re-caulk tubs, showers, and sinks</li></ul></div>
-        <div class="ed-card"><div class="ed-num">Must-fix before showings</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--muted);"><li>Repair visible water stains or leaks</li><li>Service the HVAC and replace filters</li><li>Test and replace smoke and CO detectors</li><li>Address any pre-inspection findings</li></ul></div>
+        <div class="ed-card"><div class="ed-num">Curb appeal</div><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.75;color:var(--muted);"><li>Touch up or repaint the front door</li><li>Refresh landscaping and mulch beds</li><li>Pressure-wash the driveway and walkways</li><li>Clean or replace house numbers and the mailbox</li></ul></div>
+        <div class="ed-card"><div class="ed-num">Quick value</div><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.75;color:var(--muted);"><li>Deep-clean carpets and floors</li><li>Fresh neutral paint in the main rooms</li><li>Replace worn cabinet and door hardware</li><li>Re-caulk tubs, showers, and sinks</li></ul></div>
+        <div class="ed-card"><div class="ed-num">Must-fix before showings</div><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.75;color:var(--muted);"><li>Repair visible water stains or leaks</li><li>Service the HVAC and replace filters</li><li>Test and replace smoke and CO detectors</li><li>Address any pre-inspection findings</li></ul></div>
       </div>
     </div>
   </section>
@@ -385,7 +385,7 @@
         <div class="ed-card"><div class="ed-num">06</div><h3>Every version, and what changed</h3><p>Counters and addenda keep every version, with the fields that changed between them.</p></div>
       </div>
       <div class="ed-note"><strong>Eave counts days; it doesn&rsquo;t advise.</strong> Every date carries the label &ldquo;Computed reference dates, from the dates as written,&rdquo; with the document it came from. What to do about a date is between you, your agent, and your attorney.</div>
-      <p style="font-size:14px;color:var(--muted);margin-top:18px;max-width:760px;"><strong style="color:var(--ink);">Your own Selling page.</strong> Once your agent opens the listing side, a Selling page appears in your Eave home: what&rsquo;s next, what&rsquo;s coming up, the documents your agent shared, and a calendar feed of your dates.</p>
+      <p style="font-size:15px;color:var(--muted);margin-top:18px;max-width:var(--measure);"><strong style="color:var(--ink);">Your own Selling page.</strong> Once your agent opens the listing side, a Selling page appears in your Eave home: what&rsquo;s next, what&rsquo;s coming up, the documents your agent shared, and a calendar feed of your dates.</p>
       <div class="ed-note"><strong>$10.99 once per home, on your agent&rsquo;s account.</strong> Your agent turns it on for the listing side when an offer is accepted. Your prep list and your home&rsquo;s record don&rsquo;t need it.</div>
     </div>
   </section>
@@ -399,7 +399,7 @@
       <div class="fade-in" style="max-width:640px;">
         <p class="label">What conveys</p>
         <h2>The fridge conveys.<br>So can the house&rsquo;s memory.</h2>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-top:16px;">The most valuable thing a well-kept home can hand its next owner isn&rsquo;t the appliances. It&rsquo;s knowing what&rsquo;s been fixed, how old the roof really is, and which plumber actually shows up. That knowledge usually walks out the door with the seller. With Eave, it goes with the house, and a documented home gives a buyer less to push back on.</p>
+        <p class="section-lede">The most valuable thing a well-kept home can hand its next owner isn&rsquo;t the appliances. It&rsquo;s knowing what&rsquo;s been fixed, how old the roof really is, and which plumber actually shows up. That knowledge usually walks out the door with the seller. With Eave, it goes with the house, and a documented home gives a buyer less to push back on.</p>
         <a href="/guides/passing-your-home-record-to-the-buyer" class="deep-link">PASSING ON YOUR HOME&rsquo;S RECORD &rarr;</a>
       </div>
       <div class="bnode-grid fade-in" style="transition-delay:.1s;">
@@ -453,7 +453,7 @@
           <div style="margin-top:24px;"><a href="/pricing#plans" class="btn btn-outline" style="width:100%;text-align:center;color:var(--bg);border-color:rgba(244,239,230,.35);">Full pricing &rarr;</a></div>
         </div>
       </div>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.7);margin-top:28px;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto;">Under contract, your agent can turn on the listing side of Escrow Desk: $10.99 once per home, paid by your agent.</p>
+      <p style="text-align:center;font-size:13px;color:rgba(244,239,230,.7);margin-top:28px;line-height:1.7;max-width:var(--measure);margin-left:auto;margin-right:auto;">Under contract, your agent can turn on the listing side of Escrow Desk: $10.99 once per home, paid by your agent.</p>
     </div>
   </section>
 
@@ -463,8 +463,8 @@
     .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
     .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
     .eng-grid a:hover { background:rgba(111,168,201,.16); }
-    .eng-grid strong { display:block; font-family:var(--font-display); font-size:15px; color:var(--ink); margin-bottom:4px; }
-    .eng-grid span { font-size:12.5px; color:var(--muted); line-height:1.5; }
+    .eng-grid strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin-bottom:4px; }
+    .eng-grid span { font-size:14px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:600px) { .eng-grid { grid-template-columns:1fr; } }
   </style>
@@ -501,7 +501,7 @@
         <p class="label">Get Eave for Sellers</p>
         <h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--bg);">Start with the one thing<br>you already know needs fixing.</h2>
         <p style="margin-top:16px;">Free for one home, in any browser. The earlier the list starts, the more of it becomes done instead of disclosed.</p>
-        <div style="margin:28px auto 0;"><a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start your prep list, free &rarr;</a></div>
+        <div style="margin:28px auto 0;"><a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Start your prep list, free &rarr;</a></div>
         <p class="download-fine">Buying your next one? <a href="/buyers" style="color:#A9D2E8;">Eave for Buyers</a>. Listing agent? <a href="/partners#before" style="color:#A9D2E8;">Eave Partners</a>. Staying put? <a href="/residential" style="color:#A9D2E8;">Residential Upkeep</a>.</p>
       </div>
     </div>
