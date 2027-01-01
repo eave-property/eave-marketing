@@ -26,10 +26,10 @@ a { color: var(--sky-text); text-underline-offset: .18em; }
 
 .label {
   font-family: var(--font-label);
-  font-size: 12px;
-  letter-spacing: .15em;
+  font-size: 17px;
+  letter-spacing: .01em;
   color: var(--ink);
-  text-transform: uppercase;
+  
   margin-bottom: 16px;
 }
 
@@ -305,8 +305,8 @@ nav {
 .topic-card-more {
   margin-top: auto;
   font-family: var(--font-text);
-  font-size: 13px;
-  letter-spacing: .1em;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--jade-text);
 }
 
@@ -381,9 +381,9 @@ nav {
 }
 .shot-placeholder .ph-tag {
   font-family: var(--font-label);
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .01em;
+  
   color: var(--jade-text);
 }
 .shot-placeholder .ph-note { font-size: 13px; color: var(--dim); line-height: 1.5; }
@@ -442,9 +442,9 @@ nav {
 }
 .anecdote-label {
   font-family: var(--font-label);
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: .01em;
+  
   color: var(--jade-text);
   margin-bottom: 10px;
 }
@@ -515,8 +515,8 @@ nav {
 }
 .nav-dropdown-menu a:hover { background: rgba(111,168,201,.14); color: var(--ink); }
 .mobile-menu-label {
-  font-family: var(--font-label); font-size: 12px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--dim, #9a9384);
+  font-family: var(--font-label); font-size: 14px; letter-spacing: .01em;
+  color: var(--dim, #9a9384);
   padding: 14px 0 6px; border-bottom: 1px solid var(--stone);
 }
 
@@ -527,8 +527,8 @@ nav {
 .nav-app { color: var(--muted); }
 .nav-worlds .nav-group {
   margin-top: 5px; padding: 12px 12px 5px; border-top: 1px solid var(--stone);
-  font-family: var(--font-label); font-size: 12px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--muted);
+  font-family: var(--font-label); font-size: 14px; letter-spacing: .01em;
+  color: var(--muted);
 }
 .nav-addon a, a.nav-addon { padding-left: 26px; color: var(--muted); }
   .nav-worlds .nav-group:first-child { border-top: 0; margin-top: 0; padding-top: 6px; }
@@ -551,7 +551,7 @@ nav {
 .device-phone .screen { border-radius: 30px; overflow: hidden; background: #F4EFE6; }
 .device-phone img { display: block; width: 100%; height: auto; }
 .device-crop { display: inline-block; max-width: 100%; border: 1px solid var(--stone); border-radius: 10px; overflow: hidden; background: #FCFAF5; box-shadow: 0 8px 24px rgba(31,58,82,.10); }
-.device-crop .tag { font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--jade-text); padding: 5px 12px; border-bottom: 1px solid var(--stone); background: var(--bg); }
+.device-crop .tag { font-family: var(--font-label); font-size: 13px; letter-spacing: .01em; color: var(--jade-text); padding: 5px 12px; border-bottom: 1px solid var(--stone); background: var(--bg); }
 .device-crop img { display: block; max-width: 100%; height: auto; }
 .device-crop.wide img { width: 100%; }
 .device .shot-caption { margin-top: 10px; }
