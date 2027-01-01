@@ -15,6 +15,8 @@
 #      Day pages load.
 #   6. No font-size under 12px.
 #   7. Every variable that is read without a fallback is defined in tokens.css.
+#   8. No rule capitalises text (text-transform: uppercase). Labels are sentence
+#      case, typed that way in the page.
 set -u
 cd "$(dirname "$0")/.."
 status=0
@@ -50,6 +52,8 @@ def check_type(where, css, shared=False):
         for px in re.findall(r'(?<![\w.-])(\d*\.?\d+)px', v):
             if float(px) < 12:
                 fails.append(f'{where}: font-size {v.strip()[:30]} is under 12px')
+    if not shared and re.search(r'text-transform\s*:\s*uppercase', css):
+        fails.append(f'{where}: text-transform: uppercase; labels are sentence case, typed that way')
     for name in sorted(set(re.findall(r'var\(\s*(--[A-Za-z][\w-]*)\s*\)', css))):
         if name not in defined:
             fails.append(f'{where}: reads {name}, which {TOKENS} does not define')
