@@ -62,9 +62,9 @@
 
   <link rel="stylesheet" href="/assets/features.css">
   <style>
-    .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
-    .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
-    .eng-grid a:hover { background:rgba(111,168,201,.16); }
+    .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px 28px; margin-top:32px; }
+    .eng-grid a { display:block; text-decoration:none; color:inherit; border-top: 2px solid var(--ink); padding:14px 0 18px; transition:border-color .2s; }
+    .eng-grid a:hover { border-top-color: var(--sky-strong); }
     .eng-grid strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin-bottom:4px; }
     .eng-grid span { font-size:14px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
@@ -88,8 +88,8 @@
     .hero-float .device-crop { box-shadow: 0 30px 60px rgba(31,58,82,.22); }
     @media (max-width: 900px) { #hero .device-group { height: auto; } .hero-float { position: relative; left: auto; top: auto; width: 100%; margin-top: -36px; } }
     /* facts band: six nodes */
-    .bnode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
-    .bnode { background: var(--bg); background-image: var(--scanline); padding: 20px 20px 18px; border-left: 3px solid var(--jade); }
+    .bnode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 32px; margin-top: 36px; }
+    .bnode { border-top: 2px solid var(--ink); border-radius: 0; padding: 16px 0 20px; }
     .bnode-num { font-family: var(--font-label); font-size: 14px; letter-spacing: .01em; color: var(--jade-text); margin-bottom: 8px; }
     .bnode h3 { font-family: var(--font-display); font-size: 18px; color: var(--ink); margin: 0 0 8px; }
     .bnode p { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }

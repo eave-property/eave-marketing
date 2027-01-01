@@ -77,14 +77,8 @@
 
   <style>
     .stat-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; }
-    .stat-chip {
-      background:var(--surface); border:1px solid var(--stone); border-radius:12px;
-      padding:16px 20px; flex:1 1 200px;
-    }
-    .stat-chip .stat-num {
-      font-family:var(--font-display); font-weight:600; font-size:33px;
-      color:var(--ink); line-height:1;
-    }
+    .stat-chip { border-top: 2px solid var(--ink); padding: 14px 0 0; flex: 1 1 200px; }
+    .stat-chip .stat-num { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 3vw, 40px); color: var(--ink); line-height: 1; }
     .stat-chip .stat-label { color:var(--muted); font-size:14px; margin-top:8px; }
     .quote-band {
       border-left:3px solid var(--jade); padding:4px 0 4px 20px; margin:0 0 22px;

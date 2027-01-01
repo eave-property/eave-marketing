@@ -255,22 +255,9 @@ nav {
 .article-block a:not(.btn) { color: var(--jade-text); text-decoration: underline; }
 
 /* ── TOPIC CARDS ── */
-.topic-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-}
-.topic-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--stone);
-  border-radius: var(--chamfer);
-  padding: 26px 28px;
-  text-decoration: none;
-  transition: border-color .2s, transform .2s;
-}
-.topic-card:hover { border-color: var(--sky-strong); transform: translateY(-2px); }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 32px; }
+.topic-card { display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding: 16px 0 24px; text-decoration: none; transition: border-color .2s; }
+.topic-card:hover { border-top-color: var(--sky-strong); }
 .topic-card-title {
   font-family: var(--font-display);
   font-size: 18px;
@@ -408,24 +395,12 @@ nav {
 }
 
 /* ── CROSS-LINK CARDS ── */
-.xlink-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-}
-.xlink-card {
-  display: block;
-  background: var(--surface);
-  border: 1px solid var(--stone);
-  border-radius: var(--chamfer);
-  padding: 20px 22px;
-  text-decoration: none;
-  transition: border-color .2s, transform .2s;
-}
-.xlink-card:hover { border-color: var(--sky-strong); transform: translateY(-2px); }
+.xlink-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 32px; }
+.xlink-card { display: block; border-top: 2px solid var(--ink); padding: 14px 0 20px; text-decoration: none; transition: border-color .2s; }
+.xlink-card:hover { border-top-color: var(--sky-strong); }
 .xlink-card .xlink-title {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 6px;
@@ -574,3 +549,7 @@ nav {
   .nav-right { gap: 8px; }
 }
 .nav-links > li > a, .nav-links > li > .nav-dropdown-toggle { display: inline-flex; align-items: center; min-height: var(--target); line-height: 1.2; }
+
+/* Ruled entries: a link tile is one link under a heavy rule. Under the pointer the rule and the title turn blue. */
+.topic-card:hover .topic-card-title, .xlink-card:hover .xlink-title { color: var(--sky-text); }
+.topic-card-title, .xlink-card .xlink-title { transition: color .2s; }

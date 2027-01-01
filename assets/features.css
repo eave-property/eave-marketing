@@ -316,23 +316,12 @@
       gap: 12px;
       margin-top: 32px;
     }
-    .stat-card {
-      background: var(--bg);
-      background-image: var(--scanline);
-      padding: 14px 16px;
-      border-left: 3px solid var(--jade);
-    }
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 31px;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 5px;
-    }
+    .stat-card { border-top: 2px solid var(--ink); border-radius: 0; padding: 14px 0 0; }
+    .stat-num { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); color: var(--ink); line-height: 1; margin-bottom: 8px; }
     .stat-desc {
       font-family: var(--font-text);
       font-size: 13px;
-      color: var(--muted);
+      color: var(--ink);
       line-height: 1.4;
     }
     .stat-source { font-size: 13px; color: var(--dim); margin-top: 24px; font-style: italic; }
@@ -1008,6 +997,7 @@
     /* ── HOME FAQ ── */
     .home-faq-list { max-width: 780px; margin-top: 8px; }
     .home-faq-item { border-top: 1px solid var(--stone); padding: 22px 0; }
+    .home-faq-list > .home-faq-item:first-child { border-top: 2px solid var(--ink); }   /* a question list opens with the heavy rule */
     .home-faq-item:last-child { border-bottom: 1px solid var(--stone); }
     .home-faq-q { font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--ink); margin-bottom: 8px; }
     .home-faq-a { font-size: 16px; color: var(--muted); line-height: 1.7; }
@@ -1060,9 +1050,8 @@
 
     /* ── HOME MOMENTS (3-phase strip, relocated from the homepage) ── */
     .moments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:44px; }
-    .moment-col { display:block; text-decoration:none; color:inherit; padding-top:22px;
-      border-top:2px solid var(--jade); transition:transform .2s ease; }
-    .moment-col:hover { transform:translateY(-3px); }
+    .moment-col { display: block; text-decoration: none; color: inherit; padding-top: 18px; border-top: 2px solid var(--ink); transition: border-color .2s; }
+    .moment-col:hover { border-top-color: var(--sky-strong); }
     .moment-step { font-family:var(--font-display); font-weight:600; font-size:17px; color:var(--jade-text); line-height:1; }
     .moment-phase { font-family:var(--font-label); font-size: 14px; font-weight:600; letter-spacing:.01em;
       color:var(--muted); margin-top:14px; }
@@ -1074,8 +1063,7 @@
     .moment-link { font-family:var(--font-text); font-size:15px; font-weight:600; letter-spacing:0; color:var(--jade-text); }
     @media (max-width:900px){
       .moments-grid{ grid-template-columns:1fr; gap:0; }
-      .moment-col{ border-top:none; border-left:2px solid var(--jade); padding-top:0; padding-left:22px; margin-bottom:32px; }
-      .moment-col:hover{ transform:none; }
+      .moment-col{ margin-bottom: 28px; }
     }
 
     .agent-nudge{margin-top:40px;background:var(--surface);border:1px solid var(--stone);
