@@ -258,7 +258,6 @@
       padding: 72px 0;
       border-bottom: 1px solid var(--stone);
     }
-    .support-section:last-child { border-bottom: none; }
     .section-header { margin-bottom: 40px; }
     .section-header h2 { font-size: 22px; margin-top: 8px; }
 
@@ -852,10 +851,9 @@
   </div>
   <script src="/assets/nav.js" defer></script>
   <!-- nav:end -->
-  <div id="content" tabindex="-1"></div>
 
   <!-- ── SUB-NAV ── -->
-  <div class="sub-nav">
+  <div class="sub-nav" role="navigation" aria-label="In this section">
     <div class="sub-nav-inner">
       <a href="#getting-started">Getting Started</a>
       <a href="#your-home">Your Home</a>
@@ -866,6 +864,7 @@
       <a href="#submit">Submit an Issue</a>
     </div>
   </div>
+  <main id="content" tabindex="-1">
 
   <!-- ── HERO ── -->
   <div class="support-hero">
@@ -1236,6 +1235,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ── FOOTER ── -->
   <footer>
