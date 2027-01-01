@@ -46,204 +46,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="/assets/support.css">
   <style>
-    :root {
-      --bg:      #F4EFE6;
-      --surface: #EAE2D2;
-      --stone:   #DCD2BD;
-      --jade:    #6FA8C9;
-  --jade-text: #2B6A8E;
-  --footer-text: #AEB9C3;
-  --amber-text: #7F5E10;
-      --amber:   #E0A83D;
-      --ink:     #1F3A52;
-      --muted:   #5A6770;
-      --dim:     #696461;
-      --chamfer: 8px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 15px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      letter-spacing: .15em;
-      color: var(--ink);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .wordmark {
-      font-family: 'Sacramento', cursive;
-      font-size: 34px;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: .02em;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--ink);
-      letter-spacing: -.01em;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      letter-spacing: .1em;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: opacity .2s;
-    }
-    .btn:hover { opacity: .85; }
-    .btn-jade {
-      background: var(--jade);
-      color: var(--ink);
-      border-radius: 16px;
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--stone);
-      border-radius: 16px;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(244,239,230,.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--stone);
-    }
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--ink);
-    }
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 60px; left: 0; right: 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--stone);
-      padding: 24px 32px;
-      z-index: 99;
-    }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--stone);
-    }
-    .mobile-menu a:last-child { border-bottom: none; }
-
-    /* ── SUB-NAV ── */
-    .sub-nav {
-      position: sticky;
-      top: 60px;
-      z-index: 90;
-      background: rgba(244,239,230,.95);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--stone);
-    }
-    .sub-nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .sub-nav-inner::-webkit-scrollbar { display: none; }
-    .sub-nav-inner a {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      letter-spacing: .12em;
-      color: var(--dim);
-      text-decoration: none;
-      white-space: nowrap;
-      padding: 0 20px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      border-right: 1px solid var(--stone);
-      transition: color .2s, background .2s;
-    }
-    .sub-nav-inner a:first-child { padding-left: 0; }
-    .sub-nav-inner a:hover { color: var(--jade-text); }
-    .sub-nav-inner a.active { color: var(--jade-text); }
+    /* Support index only, on top of support.css */
 
     /* ── HERO ── */
     .support-hero {
@@ -258,58 +63,10 @@
       padding: 72px 0;
       border-bottom: 1px solid var(--stone);
     }
+    .support-section:last-of-type { border-bottom: 1px solid var(--stone); } /* this page keeps the line above the footer */
     .section-header { margin-bottom: 40px; }
     .section-header h2 { font-size: 22px; margin-top: 8px; }
 
-    /* ── TOPIC CARDS ── */
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    .topic-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--stone);
-      border-radius: var(--chamfer);
-      padding: 26px 28px;
-      text-decoration: none;
-      transition: border-color .2s, transform .2s;
-    }
-    .topic-card:hover { border-color: var(--jade); transform: translateY(-2px); }
-    .topic-card-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-    .topic-card-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-    .topic-card-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .topic-card-links li {
-      font-size: 12px;
-      color: var(--muted);
-      padding-left: 14px;
-      position: relative;
-    }
-    .topic-card-links li::before {
-      content: "·";
-      position: absolute;
-      left: 2px;
-      color: var(--jade-text);
-    }
     /* ── EAVE ON YOUR PHONE ── */
     .phone-note {
       background: var(--surface);
@@ -322,13 +79,6 @@
     .phone-note .topic-card-links { margin-bottom: 0; gap: 8px; }
     .phone-note .topic-card-links li { font-size: 13px; line-height: 1.6; }
     .phone-note a { color: var(--jade-text); text-decoration: underline; }
-    .topic-card-more {
-      margin-top: auto;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      letter-spacing: .1em;
-      color: var(--jade-text);
-    }
 
     /* ── FAQ ACCORDION ── */
     .faq-group { margin-bottom: 40px; }
@@ -589,110 +339,17 @@
       color: var(--jade-text);
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink);
-      color: var(--bg);
-      padding: 48px 0 32px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto auto auto;
-      gap: 48px;
-      margin-bottom: 40px;
-    }
-    .footer-social { display: flex; flex-direction: column; gap: 12px; }
-    .footer-social-label { font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .12em; color: var(--footer-text); margin-bottom: 4px; }
-    .footer-social a {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--footer-text);
-      text-decoration: none;
-      transition: color .2s;
-    }
-    .footer-social a:hover { color: var(--jade); }
-    .footer-social a:hover svg { stroke: var(--jade); }
-    .footer-tagline { font-size: 12px; color: var(--footer-text); margin-top: 8px; }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a { font-size: 12px; color: var(--footer-text); text-decoration: none; transition: color .2s; }
-    .footer-links a:hover { color: var(--jade); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding-top: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-    }
-    .footer-copy { font-size: 12px; color: var(--footer-text); }
-    .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    .footer-legal a { font-size: 12px; color: var(--footer-text); text-decoration: none; transition: color .2s; }
-    .footer-legal a:hover { color: var(--footer-text); }
-
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
-      .nav-links, .nav-right .btn { display: none; }
-      .hamburger { display: flex; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-      .footer-grid > div:first-child { grid-column: 1 / -1; }
+
       .kb-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .form-field.full { grid-column: 1; }
     }
     @media (max-width: 480px) {
-      .container { padding: 0 20px; }
+      
       .support-hero { padding: 100px 0 48px; }
     }
-  
-/* ── PRODUCTS DROPDOWN ── */
-.nav-dropdown { position: relative; }
-.nav-dropdown-toggle {
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted);
-  background: none; border: none; padding: 0; margin: 0; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 5px; transition: color .2s;
-}
-.nav-dropdown-toggle:hover, .nav-dropdown:focus-within .nav-dropdown-toggle { color: var(--ink); }
-.nav-caret { font-size: 12px; opacity: .7; }
-.nav-dropdown-menu {
-  position: absolute; top: 100%; left: 0; margin: 12px 0 0; padding: 8px;
-  min-width: 214px; list-style: none;
-  background: var(--surface, #fffdf9); border: 1px solid var(--stone);
-  border-radius: 12px; box-shadow: 0 12px 34px rgba(31,58,82,.12);
-  opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity .16s ease, transform .16s ease, visibility .16s; z-index: 200;
-}
-.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu {
-  opacity: 1; visibility: visible; transform: translateY(0);
-}
-.nav-dropdown-menu li { margin: 0; }
-.nav-dropdown-menu a {
-  display: block; padding: 9px 12px; border-radius: 8px;
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted);
-  white-space: nowrap; text-decoration: none;
-}
-.nav-dropdown-menu a:hover { background: rgba(111,168,201,.14); color: var(--ink); }
-.mobile-menu-label {
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--dim, #9a9384);
-  padding: 14px 0 6px; border-bottom: 1px solid var(--stone);
-}
-
-      .nav-dropdown-right .nav-dropdown-menu { left: auto; right: 0; }
-    /* ── PRODUCTS MENU: two families, subordinate add-ons ── */
-  .nav-worlds a { color: var(--ink); }
-  .nav-app { color: var(--muted); }
-  .nav-worlds .nav-group {
-    margin-top: 5px; padding: 12px 12px 5px; border-top: 1px solid var(--stone);
-    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--muted);
-  }
-  .nav-addon a, a.nav-addon { padding-left: 26px; color: var(--muted); }
-  .nav-worlds .nav-group:first-child { border-top: 0; margin-top: 0; padding-top: 6px; }
-  .nav-worlds .nav-item a { padding-left: 26px; }
-
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
