@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
   <link rel="stylesheet" href="/assets/support.css">
@@ -54,35 +54,35 @@
     .toc { position: static; z-index: auto; -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--chamfer); padding: 18px 22px; margin-bottom: 36px; }
     .toc p { font-family: var(--font-label); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
     .toc ol { margin: 0 0 0 20px; }
-    .toc li { font-size: 14px; margin-bottom: 6px; }
+    .toc li { font-size: 15px; margin-bottom: 6px; }
     .callout { background: var(--surface); border: 1px solid var(--stone); border-radius: var(--chamfer); padding: 16px 20px; margin: 12px 0 22px; }
-    .callout p { margin-bottom: 0; }
+    .callout p { margin-bottom: 0; max-width: var(--measure); }
     .table-wrap { overflow-x: auto; margin: 8px 0 18px; }
-    .retention { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
-    .retention caption { text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 8px; }
+    .retention { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+    .retention caption { text-align: left; font-size: 14px; color: var(--muted); padding-bottom: 8px; }
     .retention th, .retention td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--stone); color: var(--muted); line-height: 1.6; }
-    .retention th { font-family: var(--font-display); font-size: 13px; color: var(--ink); background: var(--surface); }
+    .retention th { font-family: var(--font-display); font-size: 15px; color: var(--ink); background: var(--surface); }
     .retention td:first-child { color: var(--ink); font-weight: 600; }
     .retention td:nth-child(2) { white-space: nowrap; }
     .del-form { max-width: 560px; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--chamfer); padding: 24px; margin: 16px 0 8px; }
     .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-    .form-label { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); }
-    .form-hint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
-    .form-input, .form-textarea { background: var(--bg); border: 1px solid #857E78; border-radius: 10px; color: var(--ink); font-family: var(--font-text); font-size: 14px; padding: 12px 14px; width: 100%; min-height: 44px; }
-    .form-input:focus-visible, .form-textarea:focus-visible { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); }
+    .form-label { font-family: var(--font-text); font-size: 15px; font-weight: 600; color: var(--ink); }
+    .form-hint { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0; }
+    .form-input, .form-textarea { background: var(--bg); border: 1px solid #857E78; border-radius: 10px; color: var(--ink); font-family: var(--font-text); font-size: 15px; padding: 12px 14px; width: 100%; min-height: 44px; }
+    .form-input:focus-visible, .form-textarea:focus-visible { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--sky-strong); }
     .form-input[aria-invalid="true"] { border-color: #A8442F; }
     .form-textarea { resize: vertical; min-height: 110px; }
     .form-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .del-form .btn { min-height: 44px; font-size: 14px; letter-spacing: 0; border-radius: 12px; padding: 12px 22px; font-weight: 600; }
+    .del-form .btn { min-height: 44px; font-size: 15px; letter-spacing: 0; border-radius: 12px; padding: 12px 22px; font-weight: 600; }
     .del-form .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .form-error { font-size: 14px; color: #A8442F; margin: 0; line-height: 1.6; }
+    .form-error { font-size: 15px; color: #A8442F; margin: 0; line-height: 1.6; }
     .form-error:not([hidden]) { margin-top: 6px; }
     #d-form-error:not([hidden]) { margin-top: 14px; }
-    .form-success { max-width: 560px; background: var(--surface); border: 1px solid var(--jade); border-radius: var(--chamfer); padding: 18px 20px; font-size: 14px; color: var(--ink); line-height: 1.7; margin: 16px 0 8px; }
+    .form-success { max-width: 560px; background: var(--surface); border: 1px solid var(--sky-strong); border-radius: var(--chamfer); padding: 18px 20px; font-size: 15px; color: var(--ink); line-height: 1.7; margin: 16px 0 8px; }
     [hidden] { display: none !important; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .alt { margin-top: 16px; }
-    .address { font-style: normal; font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .address { font-style: normal; font-size: 15px; color: var(--muted); line-height: 1.8; }
     @media (max-width: 600px) { .del-form { padding: 18px; } }
   </style>
 

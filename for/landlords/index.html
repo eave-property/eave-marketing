@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
   <link rel="stylesheet" href="/assets/support.css">
@@ -100,8 +100,9 @@
       background:var(--surface); border:1px solid var(--stone); border-left:3px solid var(--amber);
       border-radius:12px; padding:26px 28px;
     }
+    .soon-panel p, .pr-multi-waitlist p { max-width: var(--measure); }
     .soon-panel .soon-tag {
-      display:inline-block; font-family:'IBM Plex Mono',monospace; font-weight:500;
+      display:inline-block; font-family:var(--font-label); font-weight:500;
       font-size: 12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber-text);
       margin-bottom:10px;
     }
@@ -109,21 +110,21 @@
     .price-list { margin:16px 0 22px; padding-left:0; list-style:none; }
     .price-list li {
       display:flex; justify-content:space-between; gap:16px; padding:10px 0;
-      border-bottom:1px solid var(--stone); color:var(--muted); font-size:15px;
+      border-bottom:1px solid var(--stone); color:var(--muted); font-size:16px;
     }
     .price-list li:last-child { border-bottom:none; }
     .price-list li strong { color:var(--ink); }
     /* Portfolio (6+) waitlist */
     .pr-multi-waitlist { background: var(--surface); border: 1px solid var(--stone); border-radius: 12px; padding: 26px 28px; margin-top: 20px; max-width: 620px; }
     .pr-multi-waitlist h3 { margin-top: 0; }
-    .pr-multi-waitlist p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+    .pr-multi-waitlist p { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
     .wl-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: 8px; border: 1px solid var(--stone); background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 14px; }
+    .wl-input { flex: 1 1 220px; min-width: 0; padding: 13px 15px; border-radius: 8px; border: 1px solid var(--stone); background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 15px; }
     .wl-input::placeholder { color: var(--dim); }
-    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
+    .wl-input:focus { outline: 2px solid var(--jade-text); outline-offset: 2px; border-color: var(--sky-strong); box-shadow: 0 0 0 3px rgba(111,168,201,.3); }
     .wl-btn { flex: 0 0 auto; white-space: nowrap; }
     .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .wl-status { font-size: 12px; color: var(--muted); margin-top: 11px; min-height: 1em; }
+    .wl-status { font-size: 13px; color: var(--muted); margin-top: 11px; min-height: 1em; }
   </style>
   <link rel="stylesheet" href="/assets/a11y.css">
   <link rel="stylesheet" href="/assets/stores.css">
@@ -342,7 +343,7 @@
         <p class="label">For landlords</p>
         <h2>Managing several properties at once</h2>
       </div>
-      <div class="soon-panel" style="border-left-color:var(--jade);">
+      <div class="soon-panel" style="border-left-color:var(--sky-strong);">
         <span class="soon-tag" style="color:var(--jade-text);">Available now</span>
         <h3>Multi-Property: 2&ndash;5 properties</h3>
         <p>Eave Multi-Property is an add-on to Eave Intelligence that extends capture, memory, and the upkeep plan across up to five homes on one account. Each home keeps its own record, and you can share any of them with a co-owner or a helper at no extra charge. Condition reports are on the roadmap.</p>
@@ -352,7 +353,7 @@
           <li><span>Multi-Property — 2&ndash;5 properties</span> <strong>+$4.99/mo &middot; +$39/yr on Intelligence</strong></li>
         </ul>
         <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fdashboard%3Fsettings%3Dmembership" class="btn btn-jade">Add a home →</a>
-        <p style="font-size:13px;color:var(--muted);margin:12px 0 0;">Needs Eave Intelligence. Add it first, then the homes.</p>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0;">Needs Eave Intelligence. Add it first, then the homes.</p>
       </div>
       <div class="pr-multi-waitlist">
         <h3>Running six or more properties?</h3>

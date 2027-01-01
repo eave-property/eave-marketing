@@ -22,7 +22,7 @@ Run all of these before any merge into `staging` or `main`. Each prints `OK` or 
 | `bash scripts/check-claims.sh` | No retired product claim is on a page. |
 | `bash scripts/check-prices.sh` | No retired price is on a page. |
 | `bash scripts/check-store-links.sh` | Store links go through `/get/<store>`, and the store switch is consistent. |
-| `bash scripts/check-styles.sh` | Every page in the Day look carries the shared style block from `scripts/styles.html`; `assets/tokens.css` is the only place a colour or size variable is defined; fonts load only through the block. Fix drift with `python3 scripts/styles.py --write`. |
+| `bash scripts/check-styles.sh` | Every page in the Day look carries the shared style block from `scripts/styles.html`; `assets/tokens.css` is the only place a colour or size variable is defined; fonts load only through the block; every `font-family` names a type role; nothing is set under 12 px; no variable is read that the token file does not define. Fix drift with `python3 scripts/styles.py --write`. |
 | `node scripts/qa/doors.test.mjs` | The product pages' sign-up doors and store links. |
 | `node scripts/qa/search-pages.test.mjs` | The search pages (guides and checklists). |
 | `node scripts/qa/journey.test.mjs` | The homepage journey. |

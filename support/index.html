@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
 
@@ -58,8 +58,8 @@
       padding: 120px 0 60px;
       border-bottom: 1px solid var(--stone);
     }
-    .support-hero h1 { font-size: clamp(28px, 4vw, 48px); margin-bottom: 16px; }
-    .support-hero p { font-size: 14px; color: var(--muted); max-width: 560px; }
+    .support-hero h1 { font-size: clamp(28px, 4vw, 48px); margin-bottom: 16px; font-family: var(--font-headline); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+    .support-hero p { font-size: 16px; color: var(--muted); max-width: 560px; }
 
     /* ── SECTIONS ── */
     .support-section {
@@ -78,9 +78,9 @@
       padding: 26px 28px;
       max-width: 760px;
     }
-    .phone-note p { font-size: 13px; color: var(--ink); line-height: 1.7; margin-bottom: 14px; }
+    .phone-note p { font-size: 14px; color: var(--ink); line-height: 1.7; margin-bottom: 14px; }
     .phone-note .topic-card-links { margin-bottom: 0; gap: 8px; }
-    .phone-note .topic-card-links li { font-size: 13px; line-height: 1.6; }
+    .phone-note .topic-card-links li { font-size: 14px; line-height: 1.6; }
     .phone-note a { color: var(--jade-text); text-decoration: underline; }
 
     /* ── FAQ ACCORDION ── */
@@ -109,8 +109,8 @@
       gap: 16px;
       cursor: pointer;
       text-align: left;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
+      font-family: var(--font-display);
+      font-size: 18px;
       font-weight: 500;
       color: var(--ink);
     }
@@ -126,7 +126,7 @@
     .faq-body {
       display: none;
       padding: 0 0 16px;
-      font-size: 13px;
+      font-size: 16px;
       color: var(--muted);
       line-height: 1.7;
       max-width: 720px;
@@ -167,7 +167,7 @@
     }
     .kb-card-title {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       flex: 1;
@@ -192,13 +192,13 @@
     .kb-article:last-child { border-bottom: none; }
     .kb-article-title {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 4px;
     }
     .kb-article-body {
-      font-size: 12px;
+      font-size: 15px;
       color: var(--muted);
       line-height: 1.6;
     }
@@ -229,7 +229,7 @@
     }
     .tutorial-title {
       font-family: var(--font-display);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--ink);
       flex: 1;
@@ -276,14 +276,14 @@
       counter-increment: steps;
       display: flex;
       gap: 14px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
       line-height: 1.6;
     }
     .tutorial-steps li::before {
       content: counter(steps);
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--jade-text);
       min-width: 20px;
       padding-top: 3px;
@@ -291,7 +291,7 @@
 
     /* ── SUPPORT FORM ── */
     .support-form-wrap { max-width: 640px; }
-    .form-intro { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+    .form-intro { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -300,8 +300,8 @@
     .form-field { display: flex; flex-direction: column; gap: 6px; }
     .form-field.full { grid-column: 1 / -1; }
     .form-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
+      font-family: var(--font-text);
+      font-size: 13px;
       letter-spacing: .14em;
       color: var(--dim);
       text-transform: uppercase;
@@ -312,13 +312,13 @@
       border-radius: 10px;
       color: var(--ink);
       font-family: var(--font-text);
-      font-size: 13px;
+      font-size: 14px;
       padding: 10px 14px;
       width: 100%;
       transition: border-color .2s;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--jade);
+      border-color: var(--sky-strong);
     }
     .form-select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8480' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
     .form-textarea { resize: vertical; min-height: 120px; }
@@ -326,19 +326,19 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
       cursor: pointer;
     }
-    .form-consent input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--jade); }
+    .form-consent input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--sky-strong); }
     .form-actions { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
-    .form-error { font-size: 12px; color: #c0392b; display: none; }
+    .form-error { font-size: 13px; color: #c0392b; display: none; }
     .form-success {
       display: none;
       background: var(--surface);
-      border: 1px solid var(--jade);
+      border: 1px solid var(--sky-strong);
       padding: 20px 24px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--jade-text);
     }
 

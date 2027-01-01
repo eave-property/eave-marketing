@@ -8,6 +8,13 @@
 #      load may define a custom property (--name: value).
 #   3. Fonts are loaded only through the shared block: no second Google Fonts
 #      link and no @import in a page or stylesheet.
+#   4. Every font-family names a type role (var(--font-headline|display|label|
+#      text|wordmark)), never a font. assets/a11y.css and assets/stores.css also
+#      load on the homepage, so there a role may carry a fallback.
+#   5. No retired font (IBM Plex) is named on a Day page or in a stylesheet only
+#      Day pages load.
+#   6. No font-size under 12px.
+#   7. Every variable that is read without a fallback is defined in tokens.css.
 set -u
 cd "$(dirname "$0")/.."
 status=0
@@ -24,7 +31,31 @@ sheets = set()
 def strip_comments(css):
     return re.sub(r'/\*.*?\*/', '', css, flags=re.S)
 
+SHARED = {'assets/a11y.css', 'assets/stores.css'}   # the homepage loads these too
+defined = set(re.findall(r'(--[A-Za-z][\w-]*)\s*:', strip_comments(open(TOKENS, encoding='utf-8').read())))
+
+def check_type(where, css, shared=False):
+    css = strip_comments(css)
+    for v in re.findall(r'font-family\s*:\s*([^;}"]+)', css):
+        v = v.strip()
+        ok = re.fullmatch(r'var\(--font-(headline|display|label|text|wordmark)\)', v) or \
+            (shared and re.fullmatch(r'var\(--font-(headline|display|label|text|wordmark),.*\)', v)) or v == 'inherit'
+        if not ok:
+            fails.append(f'{where}: font-family "{v[:40]}" names a font; use a type role from {TOKENS}')
+    if not shared and re.search(r'IBM Plex', css):
+        fails.append(f'{where}: names the retired IBM Plex')
+    for v in re.findall(r'font-size\s*:\s*([^;}"]+)', css):
+        if shared and v.strip().startswith('var('):
+            continue
+        for px in re.findall(r'(?<![\w.-])(\d*\.?\d+)px', v):
+            if float(px) < 12:
+                fails.append(f'{where}: font-size {v.strip()[:30]} is under 12px')
+    for name in sorted(set(re.findall(r'var\(\s*(--[A-Za-z][\w-]*)\s*\)', css))):
+        if name not in defined:
+            fails.append(f'{where}: reads {name}, which {TOKENS} does not define')
+
 def check_css(where, css):
+    check_type(where, css, where in SHARED)
     css = strip_comments(css)
     for name in sorted(set(re.findall(r'(?:^|[{;\s])(--[A-Za-z][\w-]*)\s*:', css))):
         fails.append(f'{where}: defines {name}; variables belong in {TOKENS}')
@@ -45,6 +76,7 @@ for f in pages:
     for attr in re.findall(r'\sstyle="([^"]*)"', s):
         if re.search(r'(?:^|;)\s*--[A-Za-z]', attr):
             fails.append(f'{f}: a style attribute defines a variable ({attr[:50]})')
+        check_type(f'{f} (style attribute)', attr)
 
 sheets.discard(TOKENS)
 for f in sorted(sheets):
@@ -58,7 +90,7 @@ if fails:
     print('\n'.join(fails))
     print(f'FAIL: {len(fails)} style problems.')
     sys.exit(1)
-print(f'OK: {len(pages)} pages in the Day look: shared style block, one token file, '
-      f'no variables defined in {len(sheets)} other stylesheets or in any page.')
+print(f'OK: {len(pages)} pages in the Day look: shared style block, one token file, every font a type role, '
+      f'nothing under 12px, no variable defined or left undefined in {len(sheets)} other stylesheets or in any page.')
 PY
 exit $status

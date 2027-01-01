@@ -45,7 +45,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
 
@@ -65,14 +65,14 @@
     /* ── Partners page ── */
 .ed-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
 .ed-card { background:#FCFAF5; border:1px solid var(--stone); border-radius:14px; padding:20px 22px; }
-.ed-num { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:8px; }
-.ed-card h3 { font-family:var(--font-display); font-size:17px; color:var(--ink); margin:0 0 8px; }
-.ed-card p { font-size:14px; line-height:1.65; color:var(--muted); margin:0; }
+.ed-num { font-family:var(--font-label); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:8px; }
+.ed-card h3 { font-family:var(--font-display); font-size:19px; color:var(--ink); margin:0 0 8px; }
+.ed-card p { font-size:15px; line-height:1.65; color:var(--muted); margin:0; }
 .ed-split { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
 .ed-split > div { border:1px solid var(--stone); border-radius:14px; padding:18px 22px; background:var(--bg); }
-.ed-split h4 { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin:0 0 10px; }
-.ed-split ul { margin:0; padding-left:18px; font-size:14px; line-height:1.7; color:var(--muted); }
-.ed-note { border-left:3px solid var(--jade); background:#FCFAF5; padding:14px 18px; border-radius:0 10px 10px 0; margin-top:24px; max-width:760px; font-size:14px; line-height:1.7; color:var(--muted); }
+.ed-split h4 { font-family:var(--font-label); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin:0 0 10px; }
+.ed-split ul { margin:0; padding-left:18px; font-size:15px; line-height:1.7; color:var(--muted); }
+.ed-note { border-left:3px solid var(--jade); background:#FCFAF5; padding:14px 18px; border-radius:0 10px 10px 0; margin-top:24px; max-width:760px; font-size:15px; line-height:1.7; color:var(--muted); }
 .ed-note strong { color:var(--ink); }
 .ed-ctas { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
 @media (max-width:900px) { .ed-grid, .ed-split { grid-template-columns:1fr; } }
@@ -80,16 +80,16 @@
     .phone-shot { border-radius:30px; overflow:hidden; aspect-ratio:9/19.5; background:#F4EFE6; }
     .phone-shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
     #escrow-desk .ed-split > div { background:var(--bg); }
-    .fine { font-size:12px; color:var(--dim); margin-top:16px; line-height:1.6; }
-    .pull { font-family:var(--font-display); font-size:clamp(18px,2vw,22px); line-height:1.45; color:var(--ink); border-left:3px solid var(--jade); padding:4px 0 4px 18px; margin:22px 0 0; max-width:680px; }
+    .fine { font-size:13px; color:var(--dim); margin-top:16px; line-height:1.6; }
+    .pull { font-family:var(--font-display); font-size:clamp(20px, 2.2vw, 24px); line-height:1.45; color:var(--ink); border-left:3px solid var(--jade); padding:4px 0 4px 18px; margin:22px 0 0; max-width:680px; }
     #client-book .steps { grid-template-columns:repeat(5,1fr); }
     @media (max-width:1024px) { #client-book .steps { grid-template-columns:repeat(3,1fr); } }
     @media (max-width:768px) { #client-book .steps { grid-template-columns:1fr; } }
     .addon-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:32px; }
     .addon { background:var(--bg); border:1px solid var(--stone); padding:26px 26px 22px; }
-    .addon .tag { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:10px; }
-    .addon h3 { font-family:var(--font-display); font-size:20px; margin:0 0 10px; color:var(--ink); }
-    .addon p { font-size:14px; line-height:1.7; color:var(--muted); margin:0 0 10px; }
+    .addon .tag { font-family:var(--font-label); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:10px; }
+    .addon h3 { font-family:var(--font-display); font-size:22px; margin:0 0 10px; color:var(--ink); }
+    .addon p { font-size:15px; line-height:1.7; color:var(--muted); margin:0 0 10px; }
     @media (max-width:900px) { .addon-grid { grid-template-columns:1fr; } }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
@@ -263,8 +263,8 @@
           <h1 class="hero-headline">Give your clients<br>a home that<br>runs itself.</h1>
           <p class="hero-sub">And a reason to remember who sold it to them. Start free with Eave Partners, one console for your whole client book, selling and buying. Run every buyer&rsquo;s search in one place, add Escrow Desk when a client goes under contract, and stay their go-to for years. Flat pricing, never a cut of your commission.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Set up your firm, free &rarr;</a>
-            <a href="#escrow-desk" class="btn btn-outline" style="font-size:14px;padding:14px 24px;margin-left:8px;">See Escrow Desk</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Set up your firm, free &rarr;</a>
+            <a href="#escrow-desk" class="btn btn-outline" style="font-size:16px;padding:14px 24px;margin-left:8px;">See Escrow Desk</a>
             <p class="cta-fine">For real estate agents. Home inspectors, <a href="#inspectors">coming soon</a>.</p>
           </div>
         </div>
@@ -394,7 +394,7 @@
         <div class="ed-card"><div class="ed-num">05</div><h3>Versions, and what changed</h3><p>Every document filed to the transaction, packets split into their forms, duplicates recognised. When a new version arrives, see the fields that changed: close of escrow Oct 14 &rarr; Oct 21.</p></div>
         <div class="ed-card"><div class="ed-num">06</div><h3>Send it, and know it was read</h3><p>Send a document for review and see when it was opened and which pages were seen, in Eave rather than guessed from an email. Your client can leave a note on the page it&rsquo;s about.</p></div>
       </div>
-      <p style="font-size:14px;color:var(--muted);margin-top:18px;max-width:760px;"><strong style="color:var(--ink);">Coming to Escrow Desk:</strong> the repair-request view on the listing side, forward-to email capture, replies by text, and a close packet with the final timeline and every shift.</p>
+      <p style="font-size:15px;color:var(--muted);margin-top:18px;max-width:var(--measure);"><strong style="color:var(--ink);">Coming to Escrow Desk:</strong> the repair-request view on the listing side, forward-to email capture, replies by text, and a close packet with the final timeline and every shift.</p>
       <div class="ed-split fade-in">
         <div><h4>Free, with Eave Partners</h4><ul><li>Your client book, every stage, selling and buying</li><li>Needs you, Searches, and your team</li><li>Seller prep lists and buyer searches</li><li>Documents filed and classified</li><li>Handoff at close, with everything intact</li></ul></div>
         <div><h4>Added when you turn on escrow &middot; $10.99 per home</h4><ul><li>The escrow timeline, moving with every extension</li><li>Original dates beside actual, with each shift explained</li><li>Your client&rsquo;s timeline, calendar feed, and email notices</li><li>Every version of every document, and what changed</li><li>Send for review, with pages seen and notes on the page</li><li>A digest of what the documents say, with the decisions to make</li></ul></div>
@@ -486,8 +486,8 @@
           <div style="margin-top:24px;"><a href="/pricing#partners" class="btn btn-outline" style="width:100%;text-align:center;color:var(--bg);border-color:rgba(244,239,230,.35);">Full partner pricing &rarr;</a></div>
         </div>
       </div>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.7);margin-top:28px;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto;">Eave never pays referral fees or shares commissions. Any lead is the homeowner&rsquo;s to send; Eave is the conduit, never the broker. If you have a financial interest in Eave, disclose it to your clients in writing.</p>
-      <p style="text-align:center;font-size:12px;color:rgba(244,239,230,.7);margin-top:10px;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto;">Prices are in US dollars. Taxes may be added depending on where you live and how you pay.</p>
+      <p style="text-align:center;font-size:13px;color:rgba(244,239,230,.7);margin-top:28px;line-height:1.7;max-width:var(--measure);margin-left:auto;margin-right:auto;">Eave never pays referral fees or shares commissions. Any lead is the homeowner&rsquo;s to send; Eave is the conduit, never the broker. If you have a financial interest in Eave, disclose it to your clients in writing.</p>
+      <p style="text-align:center;font-size:13px;color:rgba(244,239,230,.7);margin-top:10px;line-height:1.7;max-width:var(--measure);margin-left:auto;margin-right:auto;">Prices are in US dollars. Taxes may be added depending on where you live and how you pay.</p>
     </div>
   </section>
 
@@ -497,8 +497,8 @@
     .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
     .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
     .eng-grid a:hover { background:rgba(111,168,201,.16); }
-    .eng-grid strong { display:block; font-family:var(--font-display); font-size:15px; color:var(--ink); margin-bottom:4px; }
-    .eng-grid span { font-size:12.5px; color:var(--muted); line-height:1.5; }
+    .eng-grid strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin-bottom:4px; }
+    .eng-grid span { font-size:14px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:600px) { .eng-grid { grid-template-columns:1fr; } }
   </style>
@@ -567,8 +567,8 @@
         <h2 style="font-size:clamp(30px,3.4vw,44px);color:var(--bg);">Give your clients a home<br>that runs itself.</h2>
         <p style="margin-top:16px;">Set up your firm in a few minutes, free. Or tell us about your practice, your market and how you work with clients, and we&rsquo;ll be in touch.</p>
         <div style="margin:28px auto 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Set up your firm, free &rarr;</a>
-          <a href="mailto:support@eaveproperty.com" class="btn btn-outline" style="font-size:14px;padding:14px 24px;color:var(--bg);border-color:rgba(244,239,230,.35);">Email the team</a>
+          <a href="https://app.eaveproperty.com/login?mode=signup&amp;next=%2Fwelcome%3Fentry%3Dself%26actor%3Dagent" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Set up your firm, free &rarr;</a>
+          <a href="mailto:support@eaveproperty.com" class="btn btn-outline" style="font-size:16px;padding:14px 24px;color:var(--bg);border-color:rgba(244,239,230,.35);">Email the team</a>
         </div>
         <p class="download-fine">Flat pricing, never a cut of your commission. <a href="/pricing#partners" style="color:#A9D2E8;">Partner pricing</a> &middot; <a href="/buyers" style="color:#A9D2E8;">Eave for Buyers</a> &middot; <a href="/sellers" style="color:#A9D2E8;">For home sellers</a> &middot; <a href="/fair-housing" style="color:#A9D2E8;">Fair housing</a></p>
       </div>

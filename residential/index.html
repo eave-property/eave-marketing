@@ -49,7 +49,7 @@
   <!-- styles:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/tokens.css">
   <!-- styles:end -->
   <link rel="preload" as="image" href="/images/opt/hero-bg-blur-1920.webp" imagesrcset="/images/opt/hero-bg-blur-1200.webp 1200w, /images/opt/hero-bg-blur-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
@@ -126,15 +126,15 @@
     /* Store slots (see /assets/stores.css) + browser-first CTA */
     .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
     /* Add-ons row: Guardian and Pro, one quiet line under the plans */
-    #pricing .pricing-addons { margin-top: 32px; text-align: center; font-family: var(--font-text); font-size: 13px; line-height: 1.7; color: rgba(244,239,230,.75); }
-    #pricing .pricing-addons-label { margin-right: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(244,239,230,.65); }
+    #pricing .pricing-addons { margin-top: 32px; text-align: center; font-family: var(--font-text); font-size: 14px; line-height: 1.7; color: rgba(244,239,230,.75); }
+    #pricing .pricing-addons-label { margin-right: 8px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: rgba(244,239,230,.65); }
     #pricing .pricing-addons a { color: #A9D2E8; text-decoration: none; border-bottom: 1px solid rgba(169,210,232,.4); }
     /* Eave on your phone (the phone app) */
     .phone-list{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;max-width:960px}
-    .phone-list li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.6;color:var(--muted)}
-    .phone-list li::before{content:'\2713';position:absolute;left:0;top:0;color:var(--jade-text);font-weight:700}
-    .phone-list strong{color:var(--ink);font-weight:700}
-    .phone-fine{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.7}
+    .phone-list li{position:relative;padding-left:22px;font-size:16px;line-height:1.6;color:var(--muted)}
+    .phone-list li::before{content:'\2713';position:absolute;left:0;top:0;color:var(--jade-text);font-weight:600}
+    .phone-list strong{color:var(--ink);font-weight:600}
+    .phone-fine{font-size:14px;color:var(--muted);margin-top:28px;line-height:1.7}
     .phone-fine a{color:var(--jade-text)}
     @media(max-width:760px){.phone-list{grid-template-columns:1fr}}
   </style>
@@ -312,7 +312,7 @@
           <h1 class="hero-headline">The easy way<br>to keep up<br>with your home.</h1>
           <p class="hero-sub">Eave is your home upkeep assistant. It makes it easy to capture and remember the details behind every maintenance job and improvement project — and it always knows what needs doing next. Start with one home, and add more properties as your life changes.</p>
           <div style="margin-top:28px;">
-            <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
+            <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Start free in your browser →</a>
             <div class="store-badges">
               <span data-store="ios"><a class="store-live" href="/get/ios"><img class="store-badge-img" loading="lazy" src="/assets/badges/app-store-badge.svg" height="40" alt="Download on the App Store"></a></span>
               <span data-store="android"><a class="store-live" href="/get/android"><img class="store-badge-img" loading="lazy" src="/assets/badges/google-play-badge.png" height="40" alt="Get it on Google Play"></a></span>
@@ -455,7 +455,7 @@
       <div class="fade-in" style="text-align:center;max-width:640px;margin:0 auto 40px;">
         <p class="label">Capture</p>
         <h2>Noticed something? Get a plan, not just a reminder.</h2>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-top:16px;">Say it, snap it, or type a half-sentence. In seconds Eave drafts the project: the room, the category, the priority, and a rough cost. When you want the rest, tap Look it up and Eave searches the web for tools, materials with prices, and guides or local pros. Typing works on every plan. Free accounts include 3 reads: a photo, a document or something you say each counts as one. Intelligence reads everything and adds Look it up.</p>
+        <p class="section-lede is-centered">Say it, snap it, or type a half-sentence. In seconds Eave drafts the project: the room, the category, the priority, and a rough cost. When you want the rest, tap Look it up and Eave searches the web for tools, materials with prices, and guides or local pros. Typing works on every plan. Free accounts include 3 reads: a photo, a document or something you say each counts as one. Intelligence reads everything and adds Look it up.</p>
         <a href="/features/capture" class="deep-link">LEARN MORE ABOUT CAPTURE →</a>
       </div>
 
@@ -575,7 +575,7 @@
       <div class="fade-in" style="margin-bottom:48px;max-width:620px;">
         <p class="label">Memory</p>
         <h2>Every record about<br>your home — in one place<br>you'll actually find later.</h2>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-top:16px;">Two years from now, when you can't remember the last time the HVAC was serviced or which plumber you liked — Eave has it. Everything you capture stays attached to your property, not lost in a notes app.</p>
+        <p class="section-lede">Two years from now, when you can't remember the last time the HVAC was serviced or which plumber you liked — Eave has it. Everything you capture stays attached to your property, not lost in a notes app.</p>
         <a href="/features/home-knowledge-base" class="deep-link">EXPLORE THE HOME KNOWLEDGE BASE →</a>
       </div>
 
@@ -653,11 +653,11 @@
 
       </div>
 
-      <p class="fade-in" style="margin-top:28px;font-size:14px;color:var(--muted);line-height:1.7;max-width:720px;">The record also holds your documents (private, up to 100 MB each) and the people with access to the home: a co-owner, a helper, a house sitter, at no extra charge. <a href="/features/home-knowledge-base" style="color:var(--jade-text);">See the whole record &rarr;</a></p>
+      <p class="fade-in" style="margin-top:28px;font-size:15px;color:var(--muted);line-height:1.7;max-width:var(--measure);">The record also holds your documents (private, up to 100 MB each) and the people with access to the home: a co-owner, a helper, a house sitter, at no extra charge. <a href="/features/home-knowledge-base" style="color:var(--jade-text);">See the whole record &rarr;</a></p>
 
       <a class="fade-in" href="/sellers" style="display:block;margin-top:44px;background:var(--surface);border:1px solid var(--stone);border-radius:14px;padding:24px 28px;text-decoration:none;color:inherit;transition-delay:.15s;">
         <h3 style="margin:0 0 6px;">Selling someday? Your home&rsquo;s whole memory can go with it.</h3>
-        <p style="margin:0;font-size:14px;color:var(--muted);line-height:1.7;">Hand the next owner a documented, cared-for home &mdash; and give yourself an edge at the table. <span style="color:var(--jade-text);white-space:nowrap;">For home sellers &rarr;</span></p>
+        <p style="margin:0;font-size:15px;color:var(--muted);line-height:1.7;">Hand the next owner a documented, cared-for home &mdash; and give yourself an edge at the table. <span style="color:var(--jade-text);white-space:nowrap;">For home sellers &rarr;</span></p>
       </a>
 
     </div>
@@ -669,7 +669,7 @@
       <div class="fade-in" style="text-align:center;max-width:640px;margin:0 auto 44px;">
         <p class="label">What's Next</p>
         <h2>Eave tells you what to do next, and why it matters now.</h2>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-top:16px;">A live Upkeep Score tracks how your home is really doing across maintenance, backlog, and readiness. Adding tasks can never lower it. Underneath it, a ranked queue gives you the one thing to handle this week — with the reason attached, so you're never guessing whether it can wait.</p>
+        <p class="section-lede is-centered">A live Upkeep Score tracks how your home is really doing across maintenance, backlog, and readiness. Adding tasks can never lower it. Underneath it, a ranked queue gives you the one thing to handle this week — with the reason attached, so you're never guessing whether it can wait.</p>
         <a href="/features/intelligence" class="deep-link">SEE HOW INTELLIGENCE WORKS →</a>
       </div>
 
@@ -931,7 +931,7 @@
                 <div class="intel-option-label">MONTHLY</div>
                 <div class="intel-option-note">cancel anytime</div>
               </div>
-              <div class="intel-option-price">$2.99<span style="font-size: 12px;color:rgba(244,239,230,.55);font-family:var(--font-text);">/mo</span></div>
+              <div class="intel-option-price">$2.99<span style="font-size: 13px;color:rgba(244,239,230,.75);font-family:var(--font-text);">/mo</span></div>
             </div>
             <div class="intel-option intel-option-best">
               <div class="intel-option-flag intel-option-flag-jade">BEST VALUE</div>
@@ -939,7 +939,7 @@
                 <div class="intel-option-label">ANNUAL</div>
                 <div class="intel-option-note">~$2/month</div>
               </div>
-              <div class="intel-option-price">$24<span style="font-size: 12px;color:rgba(244,239,230,.55);font-family:var(--font-text);">/yr</span></div>
+              <div class="intel-option-price">$24<span style="font-size: 13px;color:rgba(244,239,230,.75);font-family:var(--font-text);">/yr</span></div>
             </div>
           </div>
           <div class="tier-checklist">
@@ -987,8 +987,8 @@
     .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
     .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
     .eng-grid a:hover { background:rgba(111,168,201,.16); }
-    .eng-grid strong { display:block; font-family:var(--font-display); font-size:15px; color:var(--ink); margin-bottom:4px; }
-    .eng-grid span { font-size:12.5px; color:var(--muted); line-height:1.5; }
+    .eng-grid strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin-bottom:4px; }
+    .eng-grid span { font-size:14px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:600px) { .eng-grid { grid-template-columns:1fr; } }
   </style>
@@ -1052,7 +1052,7 @@
         </div>
 
         <div style="margin:32px auto 0;">
-          <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:14px;padding:14px 28px;">Start free in your browser →</a>
+          <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade" style="font-size:16px;padding:14px 28px;">Start free in your browser →</a>
           <div class="store-badges store-badges-dark" style="justify-content:center;">
             <span data-store="ios"><a class="store-live" href="/get/ios"><img class="store-badge-img" loading="lazy" src="/assets/badges/app-store-badge.svg" height="40" alt="Download on the App Store"></a></span>
             <span data-store="android"><a class="store-live" href="/get/android"><img class="store-badge-img" loading="lazy" src="/assets/badges/google-play-badge.png" height="40" alt="Get it on Google Play"></a></span>

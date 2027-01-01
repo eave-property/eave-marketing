@@ -5,8 +5,8 @@
 
    Two sets of names live here.
    1. The Day names, as the Eave pattern library names them. New rules use these.
-   2. The names the pages were written with (--bg, --jade and so on). For now they hold
-      the values they always had, so this file changes nothing on screen by itself. */
+   2. The names the pages were written with (--bg, --jade and so on). Each is an alias
+      of a Day name. */
 
 :root {
   /* ── Day colours ── */
@@ -48,28 +48,47 @@
   --target:        44px;   /* smallest touch target */
 
   /* ── Type roles ──
-     Four jobs, one family each. For now each role still points at the font the pages
-     have always used, so naming the roles changes nothing on screen. */
-  --font-headline:  'Space Grotesk', sans-serif;   /* big headlines */
-  --font-display:   'Space Grotesk', sans-serif;   /* smaller headings and figures */
-  --font-label:     'Space Grotesk', sans-serif;   /* small labels */
-  --font-text:      'IBM Plex Mono', monospace;    /* text, buttons, forms, tables */
-  --font-wordmark:  'Sacramento', cursive;         /* the wordmark and the two signatures; not a type role */
+     Four jobs, one family each, the same on every product page. */
+  --font-headline:  'Space Grotesk', Arial, sans-serif;                       /* big headlines, bold */
+  --font-display:   'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;  /* smaller headings and figures */
+  --font-label:     'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;       /* small labels */
+  --font-text:      'Barlow', 'Helvetica Neue', Arial, sans-serif;               /* text, buttons, forms, tables */
+  --font-wordmark:  'Sacramento', cursive;                                       /* the wordmark and the two signatures; not a type role */
 
-  /* ── Names the pages were written with: today's values ── */
-  --bg:           #F4EFE6;
-  --surface:      #EAE2D2;
-  --stone:        #DCD2BD;
-  --jade:         #6FA8C9;
-  --jade-text:    #2B6A8E;
-  --footer-text:  #AEB9C3;
-  --amber:        #E0A83D;
-  --amber-text:   #7F5E10;
-  --palace:       #A8442F;
-  --ink:          #1F3A52;  /* also a Day name: text, the roofline, the main button */
-  --muted:        #5A6770;
-  --dim:          #696461;
-  --chamfer:      8px;
-  --radius:       16px;
-  --scanline:     repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.018) 2px 3px);
+  /* ── Type sizes that have a name ── Nothing on the site is set under 12px. */
+  --text-body:      16px;   /* running text */
+  --text-lede:      18px;   /* the paragraph under a headline */
+  --text-small:     14px;   /* second lines and captions */
+  --text-min:       12px;   /* the smallest text allowed */
+  --heading-small:  22px;   /* section headings on support, guide and legal pages */
+  --measure:        30em;   /* the widest a column of running text may be: about 70 characters */
+
+  /* ── Sizes read by assets/a11y.css and assets/stores.css ──
+     The homepage loads those two files without this one, and there each rule falls back
+     to the size it has always had. */
+  --skip-size:          15px;
+  --nav-action-size:    15px;
+  --nav-col-title-size: 17px;
+  --menu-group-size:    13px;
+  --store-fine-size:    13px;
+  --store-tm-size:      12px;
+  --store-slots-size:   14px;
+
+  /* ── Names the pages were written with ──
+     Each now points at its Day colour. New rules use the Day names above. */
+  --bg:           var(--paper);
+  --surface:      var(--tan);
+  --stone:        var(--line);
+  --jade:         var(--sky);         /* a fill or a decoration only; an edge that must be seen uses --sky-strong */
+  --jade-text:    var(--sky-text);
+  --footer-text:  #B7C4CE;            /* supporting text on the navy footer */
+  --amber:        var(--lamp);
+  --amber-text:   var(--due-soon);
+  --palace:       var(--overdue);
+  --ink:          #1F3A52;            /* also a Day name: text, the roofline, the main button */
+  --muted:        var(--ink-2);
+  --dim:          var(--ink-2);
+  --chamfer:      var(--radius-card);
+  --radius:       var(--radius-card);
+  --scanline:     none;               /* the faint line texture is retired */
 }

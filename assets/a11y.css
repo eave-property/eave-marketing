@@ -1,5 +1,5 @@
 /* Shared accessibility floor — loaded on every page after the page's own styles. */
-.skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; background: var(--ink, #1F3A52); color: #F4EFE6; font-family: var(--font-text, 'IBM Plex Mono', monospace); font-size: 13px; border-radius: 8px; text-decoration: none; transition: top .15s; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; background: var(--ink, #1F3A52); color: #F4EFE6; font-family: var(--font-text, 'IBM Plex Mono', monospace); font-size: var(--skip-size, 13px); border-radius: 8px; text-decoration: none; transition: top .15s; }
 .skip-link:focus { top: 12px; outline: 2px solid #F4EFE6; outline-offset: 2px; }
 #content:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--jade-text, #2B6A8E); outline-offset: 3px; }
@@ -21,7 +21,7 @@ footer :focus-visible, .mobile-menu :focus-visible { outline-color: #F4EFE6; }
 .nav-dropdown.is-dismissed .nav-dropdown-menu { opacity: 0 !important; visibility: hidden !important; }
 .nav-dropdown.is-dismissed::after { content: none !important; }
 /* Hooks in the shared nav block (scripts/nav.html) that replace its old inline styles. */
-.nav-right .nav-signin, .nav-right .nav-cta { padding: 9px 18px; font-size: 12px; }
+.nav-right .nav-signin, .nav-right .nav-cta { padding: 9px 18px; font-size: var(--nav-action-size, 12px); }
 .mobile-menu .nav-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-bottom: 0; }
 .nav-dropdown-menu .nav-all { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--stone, #DCD2BD); }
 /* Wide menus (Products and Features, .nav-wide in scripts/nav.html): columns of labelled lists.
@@ -40,7 +40,7 @@ footer :focus-visible, .mobile-menu :focus-visible { outline-color: #F4EFE6; }
 .nav-wide .nav-col:first-child { border-left: 0; }
 .nav-wide .nav-col-title {
   margin: 0 12px 4px; padding: 2px 0 10px; border-bottom: 1px solid var(--stone, #DCD2BD);
-  font-family: var(--font-display, 'Space Grotesk', sans-serif); font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--ink, #1F3A52);
+  font-family: var(--font-display, 'Space Grotesk', sans-serif); font-size: var(--nav-col-title-size, 15px); font-weight: 600; line-height: 1.25; color: var(--ink, #1F3A52);
 }
 .nav-dropdown-menu.nav-wide .nav-group { margin: 0; padding: 10px 12px 4px; border-top: 0; line-height: 1.4; }
 .nav-wide .nav-list { margin: 0; padding: 0; list-style: none; }
@@ -53,4 +53,4 @@ footer :focus-visible, .mobile-menu :focus-visible { outline-color: #F4EFE6; }
 .nav-dropdown-wide:hover .nav-dropdown-toggle::after, .nav-dropdown-wide:focus-within .nav-dropdown-toggle::after, .nav-dropdown-wide.is-open .nav-dropdown-toggle::after { content: ""; position: absolute; top: 100%; left: -16px; right: -16px; height: 22px; }
 .nav-dropdown-wide.is-dismissed .nav-dropdown-toggle::after { content: none; }
 /* Phone menu: a second, quieter label for the groups inside a section. */
-.mobile-menu-group { padding: 12px 0 5px; border-bottom: 1px solid var(--stone, #DCD2BD); font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted, #5A6770); }
+.mobile-menu-group { padding: 12px 0 5px; border-bottom: 1px solid var(--stone, #DCD2BD); font-family: var(--font-label, 'IBM Plex Mono', monospace); font-size: var(--menu-group-size, 12px); color: var(--muted, #5A6770); }
