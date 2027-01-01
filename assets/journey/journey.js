@@ -71,10 +71,26 @@
     ]);
   }
 
+  // ── Warm-up: fetch and decode a chapter's photos before it scrolls in ────
+  // The layers are loading="lazy" for first paint. Once a chapter is current,
+  // its own photos and the next chapter's are fetched and decoded, so the big
+  // WebPs are ready before the camera reaches them.
+  function warm(n) {
+    var ch = S && S.chapters[n - 1];
+    if (!ch || S.warm[n]) return;
+    S.warm[n] = true;
+    all(ch, 'img').forEach(function (img) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+      if (img.decode) img.decode().catch(function () {});
+    });
+  }
+
   // ── Current chapter: rail, pill, Start free door, GA4 ───────────────────
   function setCurrent(n) {
     if (!S || S.current === n) return;
     S.current = n;
+    warm(n);
+    warm(n + 1);
     var total = S.chapters.length;
     var ch = S.chapters[n - 1];
     all(S.scope, '.e-rail__item').forEach(function (b) {
@@ -119,7 +135,7 @@
     var y;
     if (html.classList.contains('j-on')) {
       var t = span(ch);
-      y = t.top + t.len * (typeof at === 'number' ? at : JUMP);
+      y = t.top + t.len * (typeof at === 'number' ? at : num(ch, 'data-jump', JUMP));
     } else {
       var nav = document.querySelector('nav.e-nav');
       y = ch.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0);
@@ -220,7 +236,17 @@
       ch.classList.toggle('is-in', (n === 1 || y >= self.start - 1) && (last || y <= self.end + 2));
       ch.classList.toggle('is-hud', self.progress > hudIn && (last || self.progress < HUD_OUT + 0.03));
       if (n === 1) html.classList.toggle('j-open-off', self.progress > 0.1);
-      if (self.isActive) setCurrent(n);
+      // At the very top no trigger is active yet; the opening belongs to chapter 1,
+      // so a jump back up from a later chapter still clears its highlight.
+      if (self.isActive || (n === 1 && y <= self.start + 1)) setCurrent(n);
+      // Past the last chapter the tour is over: the rail leaves before the FAQ and
+      // footer scroll under it. A jump to the end never makes chapter 9 active, so
+      // the highlight is set here too.
+      if (last) {
+        var done = y >= self.end - 1;
+        html.classList.toggle('j-tour-done', done);
+        if (done) setCurrent(n);
+      }
     }
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -267,6 +293,9 @@
       var a = win[s - 1][0], d = win[s - 1][1] - a;
       var mv = l.getAttribute('data-move') || 'push';
       var lead = Math.max(0, a - 0.015);
+      // A photo can set its own zoom centre and depth (data-origin="50% 81.6%", data-scale="2.45").
+      var origin = l.getAttribute('data-origin');
+      if (origin) gsap.set(l, { transformOrigin: origin });
 
       // In: a short cross-fade, or the wall wipe.
       if (s > 1 && mv === 'wipe') {
@@ -278,9 +307,9 @@
 
       // Move.
       if (mv === 'approach') {
-        tl.fromTo(l, { scale: 1 }, { scale: 5.25, duration: d, ease: 'power2.inOut' }, a);
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 5.25), duration: d, ease: 'power2.inOut' }, a);
       } else if (mv === 'rush') {
-        tl.fromTo(l, { scale: 1 }, { scale: 6, duration: d, ease: 'power2.in' }, a);
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 6), duration: d, ease: 'power2.in' }, a);
         tl.to(l, { opacity: 0, duration: d * 0.3 }, a + d * 0.5);
       } else if (mv === 'pan') {
         tl.fromTo(l, { xPercent: 0 }, { xPercent: -23.8, duration: d, ease: 'power1.inOut' }, a);
@@ -291,10 +320,14 @@
       } else if (mv === 'door') {
         // The door swings on its hinge, then the doorway grows to fill the screen.
         var leaf = l.querySelector('.j-door__leaf');
-        if (leaf) tl.fromTo(leaf, { rotateY: 0 }, { rotateY: -100, duration: d * 0.42, ease: 'power1.inOut' }, a + d * 0.12);
-        tl.fromTo(l, { scale: 1 }, { scale: 7, duration: d * 0.42, ease: 'power2.in' }, a + d * 0.58);
+        if (leaf) {
+          // Swing inward to where the photo's open door stands, then hand over to the photo.
+          tl.fromTo(leaf, { rotateY: 0, opacity: 1 }, { rotateY: 72, duration: d * 0.42, ease: 'power1.inOut' }, a + d * 0.12);
+          tl.to(leaf, { opacity: 0, duration: d * 0.14, ease: 'none' }, a + d * 0.4);
+        }
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 7), duration: d * 0.42, ease: 'power2.in' }, a + d * 0.58);
       } else {
-        tl.fromTo(l, { scale: 1 }, { scale: 1.08, duration: win[s - 1][1] - lead }, lead);
+        tl.fromTo(l, { scale: 1 }, { scale: num(l, 'data-scale', 1.08), duration: win[s - 1][1] - lead }, lead);
       }
 
       // Out: once the next shot covers this one, stop drawing it.
@@ -313,14 +346,22 @@
     var rec = hud.querySelector('.j-record');
     var side = hud.querySelector('.j-side');
     if (cap) tl.fromTo(cap, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.04, ease: 'power1.out' }, hudIn);
-    if (side) tl.fromTo(side, { opacity: 0 }, { opacity: 1, duration: 0.04 }, hudIn);
+    // The proof panel arrives whole: with its first screen, not before it.
+    var firstShot = 0;
+    all(hud, '.j-focus').forEach(function (f) {
+      var fs = num(f, 'data-shot', 1);
+      if (!firstShot || fs < firstShot) firstShot = fs;
+    });
+    var sideIn = firstShot ? Math.max(hudIn, win[firstShot - 1][0] - 0.02) : hudIn;
+    if (side) tl.fromTo(side, { opacity: 0 }, { opacity: 1, duration: 0.04 }, sideIn);
     if (rec) {
       var rs = num(rec, 'data-shot', 0);
-      tl.fromTo(rec, { opacity: 0 }, { opacity: 1, duration: 0.03 }, rs ? Math.max(hudIn, win[rs - 1][0] + 0.02) : hudIn);
+      tl.fromTo(rec, { opacity: 0 }, { opacity: 1, duration: 0.03 }, rs ? Math.max(sideIn, win[rs - 1][0] + 0.02) : sideIn);
       all(rec, '.e-nameplate__entry[data-shot]').forEach(function (entry, i) {
         var es = num(entry, 'data-shot', 1);
-        tl.fromTo(entry, { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.02 },
-          Math.max(hudIn, win[es - 1][0] + 0.04) + i * 0.015);
+        // Waiting rows stay faintly in view, so the band never has a blank line.
+        tl.fromTo(entry, { opacity: 0.32 }, { opacity: 1, duration: 0.02 },
+          Math.max(sideIn + 0.03, win[es - 1][0] + 0.04) + i * 0.015);
       });
       if (rec.getAttribute('data-move') === 'handover') {
         // The sale: the record leaves in one gesture, toward the hands.
@@ -373,6 +414,21 @@
       tl.fromTo(p, { opacity: 0, y: 16, pointerEvents: 'none' }, { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.03 }, a0);
       if (s < count) tl.to(p, { opacity: 0, pointerEvents: 'none', duration: 0.02 }, b0 - 0.02);
     });
+
+    // Chapter 9 has two beats in one place: the devices with their prices, then
+    // the chooser. Jumps to the chapter land on the chooser (data-jump).
+    var devices = hud.querySelector('.j-devices');
+    var chooser = hud.querySelector('.j-chooser');
+    if (devices && chooser) {
+      var turn = 0.5;   // 'inherit': clickable only while this chapter's panel is
+      all(devices, '.j-device img').forEach(function (img, i) {
+        tl.fromTo(img, { y: 56 + i * 22 }, { y: -10, duration: turn, ease: 'power2.out' }, 0);
+      });
+      tl.fromTo(devices, { opacity: 1, pointerEvents: 'inherit' }, { opacity: 0, pointerEvents: 'none', duration: 0.05 }, turn);
+      tl.fromTo(chooser, { opacity: 0, y: 24, pointerEvents: 'none' }, { opacity: 1, y: 0, pointerEvents: 'inherit', duration: 0.05 }, turn + 0.05);
+      devices._jWindow = [hudIn + 0.05, turn - 0.02];
+      chooser._jWindow = [turn + 0.11, 1];
+    }
   }
 
   function pinned() {
@@ -380,10 +436,10 @@
     html.classList.add('j-on');
     S.chapters.forEach(function (ch, i) { chapterTimeline(ch, i + 1, made); });
     return function () {
-      html.classList.remove('j-on', 'j-open-off');
+      html.classList.remove('j-on', 'j-open-off', 'j-tour-done');
       made.forEach(remove);
       all(document, '.j-chapter').forEach(function (ch) { ch.classList.remove('is-in', 'is-hud'); });
-      all(document, '.j-focus, .e-price').forEach(function (el) { delete el._jWindow; });
+      all(document, '.j-focus, .e-price, .j-devices, .j-chooser').forEach(function (el) { delete el._jWindow; });
       // A layer carries several opacity tweens, and reverting them can leave one
       // behind. The stacked layout needs every layer clean.
       clearLayers();
@@ -411,7 +467,8 @@
           scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true } });
       }
       ST.create({ trigger: ch, start: 'top 55%', end: 'bottom 55%',
-        onToggle: function (self) { if (self.isActive) setCurrent(n); } });
+        onToggle: function (self) { if (self.isActive) setCurrent(n); },
+        onLeave: function () { if (n === S.chapters.length) setCurrent(n); } });
       all(ch, '.j-focus').forEach(function (f) {
         if (!f.offsetParent || !f.querySelector('.j-focus__soft')) return;
         f.classList.add('is-soft');
@@ -433,7 +490,7 @@
     if (!S || S.mode) return;
     S.mode = 'plain';
     window.clearTimeout(S.timer);
-    html.classList.remove('j-on', 'j-open-off');
+    html.classList.remove('j-on', 'j-open-off', 'j-tour-done');
     if (!window.IntersectionObserver) return;
     S.io = new window.IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -469,7 +526,7 @@
     var chapters = all(scope, '.j-chapter');
     if (!chapters.length || !window.Promise) return;
     var now = scope.querySelector('.j-pill__now');
-    S = { scope: scope, chapters: chapters, current: 0, seen: {}, off: [], mm: null, io: null,
+    S = { scope: scope, chapters: chapters, current: 0, seen: {}, warm: {}, off: [], mm: null, io: null,
       mode: '', timer: 0, pillText: now ? now.textContent : '' };
     html.classList.add('j-js');
     wire();
@@ -494,7 +551,7 @@
     var now = s.scope.querySelector('.j-pill__now');
     if (now) now.textContent = s.pillText;
     setDoor('');
-    html.classList.remove('j-js', 'j-on', 'j-ready', 'j-open-off');
+    html.classList.remove('j-js', 'j-on', 'j-ready', 'j-open-off', 'j-tour-done');
     S = null;
   }
 
