@@ -1,19 +1,6 @@
 /* Eave — shared styles for support/guide subpages */
 
-:root {
-  --bg:      #F4EFE6;
-  --surface: #EAE2D2;
-  --stone:   #DCD2BD;
-  --jade:    #6FA8C9;
-  --jade-text: #2B6A8E;
-  --footer-text: #AEB9C3;
-  --amber-text: #7F5E10;
-  --amber:   #E0A83D;
-  --ink:     #1F3A52;
-  --muted:   #5A6770;
-  --dim:     #696461;
-  --chamfer: 8px;
-}
+/* Colours and sizes come from assets/tokens.css, linked before this file. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
