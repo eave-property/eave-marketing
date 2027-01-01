@@ -20,8 +20,10 @@
 //      rail hides past the last chapter, over the FAQ and footer.
 //  11. No layout shift on load at 1440, and the opening text holds 4.5:1 over
 //      the first plate at 1100, 1440 and 1920 wide (sampled from pixels).
-//  12. The rail shows only with the pinned tour: at 1024x768 and 1366x650 the
-//      page is stacked, with the pill and no rail.
+//  12. The tour runs from 1024x560 up: at laptop window sizes it is pinned,
+//      nothing in a chapter is cut off, the chapter list, copy and panel stay
+//      apart and every link takes the click. Below that the page is stacked,
+//      with the pill and no rail. Late libraries still start the tour.
 //  13. Phones, with and without reduced motion: the pill opens, jumps, closes
 //      and moves focus; Start free is on screen in every chapter with that
 //      chapter's door; GA4 gets a journey_chapter event per chapter.
@@ -440,7 +442,7 @@ try {
   }
 
   // ── 12: the rail belongs to the pinned tour ────────────────────────────
-  for (const size of [{ width: 1024, height: 768 }, { width: 1366, height: 650 }]) {
+  for (const size of [{ width: 960, height: 950 }, { width: 1366, height: 540 }]) {
     const page = await open(size);
     const menu = await page.evaluate(() => ({
       pinned: document.documentElement.classList.contains('j-on'),
@@ -449,6 +451,84 @@ try {
     }));
     check(`stacked at ${size.width}x${size.height}: the pill is the chapter menu and the rail is hidden`,
       !menu.pinned && !menu.rail && menu.pill, JSON.stringify(menu));
+    await page.close();
+  }
+
+  // Ordinary laptop windows: a 1440x900 screen with browser bars, a 1366x768
+  // laptop, 125% zoom, and the floor itself. Everything a chapter shows late in
+  // its scroll is on screen, apart from its neighbours and clickable.
+  for (const size of [{ width: 1366, height: 650 }, { width: 1280, height: 650 },
+    { width: 1176, height: 593 }, { width: 1024, height: 560 }]) {
+    const page = await open(size);
+    const wrong = [];
+    let links = 0;
+    const pinned = await page.evaluate(() => document.documentElement.classList.contains('j-on') &&
+      document.querySelector('.j-rail').getClientRects().length > 0);
+    for (const [n, at] of pinned ? [[1, 0.85], [2, 0.85], [3, 0.85], [4, 0.85], [5, 0.85], [6, 0.85], [7, 0.85], [8, 0.85], [9, 0.3], [9, 0.85]] : []) {
+      await seek(page, n, at);
+      const got = await page.evaluate((n) => {
+        const hud = document.querySelector(`#ch-${n} .j-hud`);
+        const nav = document.querySelector('nav.e-nav').getBoundingClientRect().bottom;
+        const box = (e) => e.getBoundingClientRect();
+        const shown = (e) => {
+          let o = 1;
+          for (let x = e; x && x.nodeType === 1; x = x.parentElement) {
+            const c = getComputedStyle(x);
+            if (c.visibility === 'hidden' || c.display === 'none') return false;
+            o *= Number(c.opacity);
+          }
+          const r = box(e);
+          return o > 0.5 && r.width > 2 && r.height > 2;
+        };
+        const out = [];
+        const name = (e) => (e.textContent || e.alt || e.className).trim().slice(0, 30);
+        hud.querySelectorAll('h2, h3, p, a, li, img, figcaption').forEach((e) => {
+          if (!shown(e) || e.closest('.e-caption__kicker')) return;
+          const r = box(e);
+          if (r.top < nav - 1 || r.bottom > innerHeight + 1 || r.left < -1 || r.right > innerWidth + 1) out.push(`cut off: ${name(e)}`);
+        });
+        const cap = box(hud.querySelector('.e-caption'));
+        if (box(document.querySelector('.j-rail ol')).bottom > cap.top) out.push('chapter list over the copy');
+        hud.querySelectorAll('.j-side, .j-devices, .j-chooser').forEach((e) => {
+          if (shown(e) && !(e.matches('.j-side') && n === 9) && box(e).left < cap.right) out.push('panel over the copy');
+        });
+        let links = 0;
+        hud.querySelectorAll('a').forEach((a) => {
+          if (!shown(a)) return;
+          const r = box(a);
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          links++;
+          if (!hit || !a.contains(hit)) out.push(`not clickable: ${name(a)}`);
+        });
+        return { out, links };
+      }, n);
+      links += got.links;
+      got.out.forEach((t) => wrong.push(`ch-${n}@${at} ${t}`));
+    }
+    check(`pinned tour at ${size.width}x${size.height}: nothing cut off or overlapping, every link takes the click`,
+      pinned && links >= 20 && !wrong.length,
+      pinned ? (wrong.join('; ') || `${links} links`) : 'page is not in the pinned layout');
+    await page.close();
+  }
+
+  // Slow connection: the libraries arrive after the stacked page took over.
+  for (const scrolled of [false, true]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1366, height: 768 });
+    await page.setRequestInterception(true);
+    page.on('request', (r) => {
+      if (r.url().includes('/vendor/gsap/')) setTimeout(() => r.continue().catch(() => {}), 4500);
+      else r.continue().catch(() => {});
+    });
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForFunction(() => !document.documentElement.classList.contains('j-on'), { timeout: 15000 });
+    if (scrolled) await page.evaluate(() => window.scrollTo(0, 900));
+    await page.waitForFunction(() => window.gsap && window.ScrollTrigger, { timeout: 15000 });
+    await sleep(500);
+    const late = await page.evaluate(() => document.documentElement.classList.contains('j-on') &&
+      document.documentElement.classList.contains('j-ready'));
+    check(scrolled ? 'late libraries: a reader who has scrolled keeps the stacked page'
+      : 'late libraries: the tour still starts for a reader at the top', late === !scrolled, `tour running: ${late}`);
     await page.close();
   }
 

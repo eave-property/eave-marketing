@@ -5,7 +5,7 @@
      focus to its heading, the pill names the chapter on screen, the nav's
      Start free link points at that chapter's app door, and GA4 gets one
      journey_chapter event per chapter seen;
-   - wide, tall screens with motion allowed get the pinned tour (html.j-on):
+   - laptop-size windows and up (1024 by 560) with motion allowed get the pinned tour (html.j-on):
      each chapter holds the screen while one scrubbed GSAP timeline moves its
      plates, swings the door, pulls each screen into focus and hands over to
      the next chapter;
@@ -15,7 +15,8 @@
    With prefers-reduced-motion: reduce nothing moves and nothing is pinned:
    GSAP is never loaded, and an IntersectionObserver follows the scroll for the
    pill, the door and GA4. The same plain mode takes over if the libraries
-   fail or have not arrived after three seconds.
+   fail or have not arrived after three seconds; if they arrive later and the
+   reader is still at the top, the tour starts then.
 
    GSAP and ScrollTrigger are loaded from assets/vendor/gsap only when needed.
    Chapters hold with position: sticky (see journey.css), so nothing is pinned
@@ -30,8 +31,8 @@
 
   var REDUCE = '(prefers-reduced-motion: reduce)';
   // In em, so a larger default text size falls back to the stacked layout.
-  var PIN = '(min-width: 68.75em) and (min-height: 42.5em)';
-  var FLOW = 'not all and (min-width: 68.75em) and (min-height: 42.5em)';
+  var PIN = '(min-width: 64em) and (min-height: 35em)';
+  var FLOW = 'not all and (min-width: 64em) and (min-height: 35em)';
   var LIBS_WAIT = 3000;    // ms before giving up on the libraries
   var JUMP = 0.3;          // where in a pinned chapter a jump lands (caption and screens are up)
   var HUD_OUT = 0.9;       // caption, record and screens leave here, before the cut
@@ -501,6 +502,14 @@
   }
 
   function build() {
+    // Slow connection: the stacked page took over, then the libraries arrived.
+    // A reader still at the top gets the tour; one who has started to scroll
+    // keeps the page they are reading.
+    if (S && S.late && S.mode === 'plain' && window.pageYOffset < 40) {
+      if (S.io) { S.io.disconnect(); S.io = null; }
+      S.mode = '';
+      if (window.matchMedia(PIN).matches) html.classList.add('j-on');
+    }
     if (!S || S.mode) return;
     S.mode = 'motion';
     window.clearTimeout(S.timer);
@@ -533,7 +542,7 @@
     if (window.matchMedia(REDUCE).matches) { plain(); return; }
     // The inline script in the page head has usually set this already.
     if (window.matchMedia(PIN).matches) html.classList.add('j-on');
-    S.timer = window.setTimeout(plain, LIBS_WAIT);
+    S.timer = window.setTimeout(function () { if (S && !S.mode) { S.late = true; plain(); } }, LIBS_WAIT);
     libs().then(build, plain);
   }
 
