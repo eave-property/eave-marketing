@@ -31,6 +31,18 @@
   --e-font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --e-font-silk: "Michroma", "Archivo", system-ui, sans-serif;
   --e-font-mark: "Sacramento", cursive;
+  /* The open menu is a Day panel on every page: the sheet, ink words, the Home cue for group labels.
+     These mirror assets/tokens.css, which pages on this file do not load. */
+  --e-menu-sheet: #FDFBF6;
+  --e-menu-paper: #F4EFE6;
+  --e-menu-line: #DCD2BD;
+  --e-menu-ink: #1F3A52;
+  --e-menu-ink-2: #5A6770;
+  --e-menu-cue: #7A5510;
+  --e-menu-tint: #F7EBCF;
+  --e-menu-font: "Barlow", var(--e-font);
+  --e-menu-font-display: "Barlow Semi Condensed", var(--e-font);
+  --e-menu-font-label: "Barlow Condensed", var(--e-font);
 
   --e-nav-h: 76px;
   --e-gutter: max(24px, calc((100vw - 1120px) / 2));
@@ -284,10 +296,10 @@
   padding: 8px;
   overflow-y: auto;
   list-style: none;
-  background: var(--e-deep);
-  border: 0;
-  border-radius: 16px;
-  box-shadow: inset 0 0 0 1px var(--e-ring), 0 24px 60px rgba(0, 0, 0, 0.55);
+  background: var(--e-menu-sheet);
+  border: 1px solid var(--e-menu-line);
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -22px rgba(31, 58, 82, 0.45), 0 24px 60px rgba(0, 0, 0, 0.45);
   opacity: 0;
   visibility: hidden;
 }
@@ -323,35 +335,36 @@
 .e-nav .nav-dropdown-menu li.nav-all {
   margin-top: 6px;
   padding-top: 6px;
-  border-top: 1px solid var(--e-hairline);
+  border-top: 1px solid var(--e-menu-line);
 }
 .e-nav .nav-dropdown-menu a {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 10px;
-  color: var(--e-ink);
-  font-family: var(--e-font);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  border-radius: 4px;
+  color: var(--e-menu-ink);
+  font-family: var(--e-menu-font);
+  font-size: 1rem;
+  font-weight: 500;
   white-space: nowrap;
   text-decoration: none;
 }
-.e-nav .nav-dropdown-menu a:hover { background: rgba(111, 168, 201, 0.18); color: #FFFFFF; }
-.e-nav .nav-app { color: var(--e-silk); font-weight: 400; white-space: pre; }
+.e-nav .nav-dropdown-menu a:hover { background: var(--e-menu-tint); color: var(--e-menu-ink); }
+.e-nav .nav-dropdown-menu :focus-visible { outline-color: var(--e-menu-ink); }
+.e-nav .nav-app { color: var(--e-menu-ink-2); font-weight: 400; white-space: pre; }
 .e-nav .nav-group {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  color: var(--e-amber);
-  font-family: var(--e-font-silk);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--e-menu-cue);
+  font-family: var(--e-menu-font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
-/* Wide menus: the night look of the columns laid out in assets/a11y.css.
+/* Wide menus: the columns laid out in assets/a11y.css, as a Day panel under the night bar.
    <div class="nav-dropdown-menu nav-worlds nav-wide"><div class="nav-col">
    <p class="nav-col-title">…</p><p class="nav-group">…</p>
    <ul class="nav-list"><li><a>Name <span class="nav-app">short line</span></a></li></ul>
@@ -359,18 +372,18 @@
 .e-nav .nav-dropdown-menu.nav-wide {
   top: calc(100% - 8px);
   left: 48px;
-  width: min(940px, calc(100% - 96px));
+  width: min(900px, calc(100% - 96px));
   padding: 16px 8px 10px;
 }
-.e-nav .nav-wide .nav-col { padding: 0 8px; border-left-color: var(--e-hairline); }
+.e-nav .nav-wide .nav-col { padding: 0 8px; border-left-color: var(--e-menu-line); }
 .e-nav .nav-wide .nav-col-title {
   margin: 0 12px 2px;
   padding: 4px 0 12px;
-  border-bottom-color: var(--e-hairline);
-  color: #FFFFFF;
-  font-family: var(--e-font);
-  font-size: 1.0625rem;
-  font-weight: 700;
+  border-bottom: 2px solid var(--e-menu-ink);
+  color: var(--e-menu-ink);
+  font-family: var(--e-menu-font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
 }
 .e-nav .nav-dropdown-menu.nav-wide .nav-group {
   min-height: 0;
@@ -383,8 +396,8 @@
   line-height: 1.3;
   white-space: normal;
 }
-.e-nav .nav-wide .nav-app { font-size: 0.8125rem; line-height: 1.35; white-space: normal; }
-.e-nav .nav-dropdown-menu.nav-wide .nav-wide-foot { border-top-color: var(--e-hairline); }
+.e-nav .nav-wide .nav-app { font-size: 0.875rem; line-height: 1.35; white-space: normal; }
+.e-nav .nav-dropdown-menu.nav-wide .nav-wide-foot { border-top-color: var(--e-menu-line); }
 .e-nav .nav-dropdown-wide:hover::after,
 .e-nav .nav-dropdown-wide:focus-within::after,
 .e-nav .nav-dropdown-wide.is-open::after { content: none; }
@@ -454,40 +467,42 @@
   padding: 8px 24px calc(32px + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--e-deep);
-  border-bottom: 1px solid var(--e-hairline);
+  background: var(--e-menu-paper);
+  border-bottom: 1px solid var(--e-menu-line);
 }
 .e-nav__menu.open { display: block; }
+.e-nav__menu.mobile-menu :focus-visible { outline-color: var(--e-menu-ink); }
 .e-nav__menu a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   min-height: 48px;
   padding: 8px 0;
-  border-bottom: 1px solid var(--e-hairline);
-  color: var(--e-ink);
-  font-family: var(--e-font);
-  font-size: 1rem;
-  font-weight: 600;
+  border-bottom: 1px solid var(--e-menu-line);
+  color: var(--e-menu-ink);
+  font-family: var(--e-menu-font);
+  font-size: 1.125rem;
+  font-weight: 500;
   text-decoration: none;
 }
-.e-nav__menu .nav-app { color: var(--e-silk); font-weight: 400; white-space: pre-wrap; }
+.e-nav__menu .nav-app { color: var(--e-menu-ink-2); font-size: 0.875rem; font-weight: 400; white-space: pre-wrap; }
 .e-nav__menu .mobile-menu-label {
   padding: 22px 0 6px;
-  border-bottom: 1px solid var(--e-hairline);
-  color: var(--e-amber);
-  font-family: var(--e-font-silk);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  border-bottom: 1px solid var(--e-menu-line);
+  color: var(--e-menu-ink);
+  font-family: var(--e-menu-font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .e-nav__menu .mobile-menu-group {
   padding: 14px 0 6px;
-  border-bottom: 1px solid var(--e-hairline);
-  color: var(--e-silk);
-  font-family: var(--e-font);
-  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--e-menu-line);
+  color: var(--e-menu-cue);
+  font-family: var(--e-menu-font-label);
+  font-size: 0.9375rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .e-nav__menu a.btn {
   display: inline-flex;
@@ -503,7 +518,7 @@
 }
 @media (max-width: 1080px) {
   .e-nav .nav-inner { gap: 16px; padding: 0 24px; }
-  .e-nav .nav-dropdown-menu.nav-wide { left: 24px; width: min(940px, calc(100% - 48px)); }
+  .e-nav .nav-dropdown-menu.nav-wide { left: 24px; width: min(900px, calc(100% - 48px)); }
   .e-nav .nav-links > li > a,
   .e-nav .nav-dropdown-toggle { padding: 0 8px; letter-spacing: 0.1em; }
 }
