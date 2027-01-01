@@ -23,6 +23,8 @@
   --lamp-strong:  #A8760F;  /* the lit indicator */
   --button:       #1F3A52;  /* main button fill */
   --button-text:  #FDFBF6;  /* words on the main button */
+  --button-hover: #16425C;  /* the main button under the pointer */
+  --edge-on-navy: #7F95A6;  /* the outline button's border on a navy band */
   --overdue:      #A8442F;  /* trouble, as text; never a button */
   --due-soon:     #835D15;
   --done:         #3E6F55;
@@ -46,6 +48,7 @@
   --radius-row:    8px;    /* menu items; squared buttons on Commercial */
   --radius-plate:  4px;
   --target:        44px;   /* smallest touch target */
+  --btn-radius:    var(--radius-pill);   /* Commercial squares its buttons: see commercial/index.html */
 
   /* ── Type roles ──
      Four jobs, one family each, the same on every product page. */
@@ -66,6 +69,9 @@
   /* ── Sizes read by assets/a11y.css and assets/stores.css ──
      The homepage loads those two files without this one, and there each rule falls back
      to the size it has always had. */
+  --focus-ring:         var(--ink);   /* the keyboard ring on light grounds; cream on navy */
+  --focus-ring-menu:    var(--ink);   /* inside the phone menu, which is light here */
+  --skip-ring:          var(--ink);
   --skip-size:          15px;
   --nav-action-size:    15px;
   --nav-col-title-size: 17px;

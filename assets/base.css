@@ -1,0 +1,78 @@
+/* Eave: the parts every page in the Day look shares. Buttons, fields, the footer, tap targets.
+   Linked second on each of those pages, after assets/tokens.css, through the shared block that
+   scripts/styles.py writes. The page's own stylesheet comes after this one and only adds to it.
+   The homepage and the guides on assets/eave.css do not load this file. */
+
+/* ── Buttons ──
+   One filled button a view: navy with cream words. Everything else is the outline button or a link.
+   .btn-jade is the main button (the class name is older than the navy fill). */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--target); padding: 10px 22px;
+  border: 1.5px solid transparent; border-radius: var(--btn-radius);
+  font-family: var(--font-text); font-size: var(--text-body); font-weight: 600; line-height: 1.2; letter-spacing: 0;
+  text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-jade { background: var(--button); color: var(--button-text); }
+.btn-jade:hover { background: var(--button-hover); }
+.btn-outline { background: transparent; color: var(--ink); border-color: var(--edge); }
+.btn-outline:hover { background: var(--sheet); }
+.btn-lg { min-height: 52px; padding: 14px 28px; }           /* the one action that opens a page */
+.btn-lg + .btn-lg { margin-left: 8px; }
+.btn-block { display: flex; width: 100%; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+
+/* On a navy band the pair flips: cream fill with navy words, and a cream outline. */
+.on-navy .btn-jade { background: var(--paper); color: var(--ink); }
+.on-navy .btn-jade:hover { background: var(--sheet); }
+.on-navy .btn-outline { color: var(--paper); border-color: var(--edge-on-navy); }
+.on-navy .btn-outline:hover { background: rgba(244,239,230,.1); }
+.on-navy :focus-visible { outline-color: var(--paper); }
+
+/* ── Fields ── 44px tall, a border that can be seen, the sheet colour inside. */
+.form-input, .form-select, .form-textarea, .wl-input, .calc-field {
+  min-height: var(--target); padding: 10px 14px;
+  border: 1.5px solid var(--edge); border-radius: var(--radius-card);
+  background-color: var(--sheet); color: var(--ink);
+  font-family: var(--font-text); font-size: var(--text-body); line-height: 1.4;
+}
+.form-input::placeholder, .form-textarea::placeholder, .wl-input::placeholder, .calc-field::placeholder { color: var(--ink-2); opacity: 1; }
+.form-input:focus, .form-select:focus, .form-textarea:focus, .wl-input:focus, .calc-field:focus { border-color: var(--ink); }
+.form-input[aria-invalid="true"], .form-textarea[aria-invalid="true"] { border-color: var(--overdue); }
+
+/* ── Footer ── one navy footer on every page. */
+footer { background: var(--ink); color: var(--paper); padding: 48px 0 32px; }
+footer .wordmark { display: inline-flex; align-items: center; min-height: var(--target); font-size: 24px; color: var(--paper); }
+.footer-grid { display: grid; grid-template-columns: 1fr auto auto auto; gap: 48px; margin-bottom: 40px; }
+.footer-tagline { font-size: var(--text-small); color: var(--footer-text); margin-top: 8px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; }
+.footer-links li { display: flex; align-items: center; min-height: var(--target); }
+.footer-links a.store-live { padding: 11px 0; }   /* its display belongs to the store switch, so padding makes the target */
+.footer-social { display: flex; flex-direction: column; }
+.footer-social-label { font-family: var(--font-label); font-size: 12px; letter-spacing: .12em; color: var(--footer-text); margin-bottom: 4px; }
+.footer-links a, .footer-social a, .footer-legal a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--target);
+  font-size: var(--text-small); color: var(--footer-text); text-decoration: none; transition: color .2s;
+}
+.footer-social a svg { stroke: currentColor; }
+.footer-links a:hover, .footer-social a:hover, .footer-legal a:hover { color: var(--paper); text-decoration: underline; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 20px;
+}
+.footer-copy { font-size: var(--text-small); color: var(--footer-text); }
+.footer-copy a { color: inherit; text-decoration: none; }
+.footer-copy a:hover { color: var(--paper); text-decoration: underline; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 0 20px; }
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+}
+
+/* ── Tap targets ── the menu button and the store badges are 44px. */
+.hamburger { width: var(--target); height: var(--target); align-items: center; justify-content: center; padding: 0; margin-right: -11px; }
+/* The store switch (assets/stores.css) owns the badge link's display, so the slot around it is made
+   the flex box: the link becomes a block the size of the badge, and the ring and the target follow it. */
+.store-badges [data-store] { display: flex; align-items: center; }
+.store-badges a.store-live { padding: 2px 0; border-radius: var(--radius-row); }

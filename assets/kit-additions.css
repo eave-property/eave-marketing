@@ -10,7 +10,7 @@
     .device-crop { display: block; border: 1px solid var(--stone); border-radius: 10px; overflow: hidden; background: #FCFAF5; box-shadow: 0 8px 24px rgba(31,58,82,.10); }
     .device-crop .tag { font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--jade-text); padding: 5px 12px; border-bottom: 1px solid var(--stone); background: var(--bg); }
     .device-crop img { display: block; width: 100%; height: auto; }
-    .shot-caption { font-size: 14px; color: var(--muted); line-height: 1.55; margin-top: 10px; }
+    .shot-caption { font-size: 14px; color: var(--ink); line-height: 1.55; margin-top: 10px; }
     /* hero: browser card back, floating "where this stands" card front */
     #hero .device-group { height: 420px; }
     .hero-float { position: absolute; left: -28px; top: 262px; width: 60%; z-index: 3; }
