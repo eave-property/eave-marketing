@@ -97,7 +97,7 @@
     .used-in a:hover { background:rgba(111,168,201,.16); }
     /* capability x product matrix */
     .cap-matrix-wrap { margin-top:40px; overflow-x:auto; border:1px solid var(--stone); border-radius:12px; background:#FCFAF5; box-shadow:0 12px 34px rgba(31,58,82,.08); }
-    .cap-matrix { width:100%; border-collapse:collapse; min-width:720px; }
+    .cap-matrix { position:relative; width:100%; border-collapse:collapse; min-width:720px; }   /* holds its screen-reader-only labels inside the scrolling wrapper, so they cannot widen the page */
     .cap-matrix th, .cap-matrix td { padding:14px 12px; border-bottom:1px solid var(--stone); text-align:center; }
     .cap-matrix tr:last-child td, .cap-matrix tr:last-child th { border-bottom:0; }
     .cap-matrix thead th { font-family:var(--font-label); font-size:13px; letter-spacing:.01em; font-weight:500; color:var(--muted); background:var(--bg); }
