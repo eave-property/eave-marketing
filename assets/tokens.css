@@ -44,6 +44,8 @@
   /* Which cue a page speaks in. A product page sets one class on <body> (below);
      every other page keeps ink. */
   --cue:              var(--ink);
+  --nav-cue:          var(--home-cue);    /* group labels in the menu; the same three classes change it */
+  --nav-focus:        var(--home-focus);  /* the tint behind a menu entry under the pointer */
 
   /* ── The roofline ──
      The logo's roof, drawn as one line with round ends: points 26,172 430,27 834,172, stroke 54, in an
@@ -60,6 +62,8 @@
   --radius-card:   12px;   /* cards, notes, fields */
   --radius-row:    8px;    /* menu items; squared buttons on Commercial */
   --radius-plate:  4px;
+  --radius-menu:   6px;    /* menu panels */
+  --shadow-menu:   0 18px 40px -22px rgba(31,58,82,.45);
   --target:        44px;   /* smallest touch target */
   --btn-radius:    var(--radius-pill);   /* Commercial squares its buttons: see commercial/index.html */
 
@@ -87,8 +91,11 @@
   --skip-ring:          var(--ink);
   --skip-size:          15px;
   --nav-action-size:    15px;
-  --nav-col-title-size: 17px;
-  --menu-group-size:    13px;
+  --nav-col-title-size: 19px;
+  --nav-col-rule:       2px solid var(--ink);   /* under a column heading in a wide menu */
+  --nav-panel-w:        900px;                  /* a wide menu panel */
+  --menu-group-size:    15px;
+  --menu-group-color:   var(--nav-cue);
   --store-fine-size:    13px;
   --store-tm-size:      12px;
   --store-slots-size:   14px;
@@ -116,8 +123,8 @@
    One class on <body> picks the product's cue colour. Only these three sets exist.
    Home and Rentals share one; Partners, Buying and Selling share one. */
 .cue-home      { --cue: var(--home-cue); }
-.cue-buildings { --cue: var(--buildings-cue); --btn-radius: var(--radius-row); }   /* Buildings squares its buttons */
-.cue-partners  { --cue: var(--partners-cue); }
+.cue-buildings { --cue: var(--buildings-cue); --nav-cue: var(--buildings-cue); --nav-focus: var(--buildings-focus); --btn-radius: var(--radius-row); }   /* Buildings squares its buttons */
+.cue-partners  { --cue: var(--partners-cue); --nav-cue: var(--partners-cue); --nav-focus: var(--partners-focus); }
 
 /* On a phone the logo's pitch would leave a 70px dip, which reads as a notch. There the cut is steeper:
    the same line in a box 330 tall instead of 200. */

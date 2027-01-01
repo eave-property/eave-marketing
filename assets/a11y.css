@@ -34,13 +34,13 @@ footer :focus-visible { outline-color: #F4EFE6; }
 .nav-links .nav-dropdown.nav-dropdown-wide { position: static; }
 .nav-dropdown-menu.nav-wide {
   top: calc(100% - 6px); right: auto; left: 32px; margin: 0;
-  width: min(880px, calc(100% - 64px)); min-width: 0; padding: 16px 10px 12px;
+  width: min(var(--nav-panel-w, 880px), calc(100% - 64px)); min-width: 0; padding: 16px 10px 12px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .nav-wide .nav-col { min-width: 0; padding: 0 6px; border-left: 1px solid var(--stone, #DCD2BD); }
 .nav-wide .nav-col:first-child { border-left: 0; }
 .nav-wide .nav-col-title {
-  margin: 0 12px 4px; padding: 2px 0 10px; border-bottom: 1px solid var(--stone, #DCD2BD);
+  margin: 0 12px 4px; padding: 2px 0 10px; border-bottom: var(--nav-col-rule, 1px solid var(--stone, #DCD2BD));
   font-family: var(--font-display, 'Space Grotesk', sans-serif); font-size: var(--nav-col-title-size, 15px); font-weight: 600; line-height: 1.25; color: var(--ink, #1F3A52);
 }
 .nav-dropdown-menu.nav-wide .nav-group { margin: 0; padding: 10px 12px 4px; border-top: 0; line-height: 1.4; }
@@ -54,4 +54,4 @@ footer :focus-visible { outline-color: #F4EFE6; }
 .nav-dropdown-wide:hover .nav-dropdown-toggle::after, .nav-dropdown-wide:focus-within .nav-dropdown-toggle::after, .nav-dropdown-wide.is-open .nav-dropdown-toggle::after { content: ""; position: absolute; top: 100%; left: -16px; right: -16px; height: 22px; }
 .nav-dropdown-wide.is-dismissed .nav-dropdown-toggle::after { content: none; }
 /* Phone menu: a second, quieter label for the groups inside a section. */
-.mobile-menu-group { padding: 12px 0 5px; border-bottom: 1px solid var(--stone, #DCD2BD); font-family: var(--font-label, 'IBM Plex Mono', monospace); font-size: var(--menu-group-size, 12px); color: var(--muted, #5A6770); }
+.mobile-menu-group { padding: 12px 0 5px; border-bottom: 1px solid var(--stone, #DCD2BD); font-family: var(--font-label, 'IBM Plex Mono', monospace); font-size: var(--menu-group-size, 12px); color: var(--menu-group-color, var(--muted, #5A6770)); }
