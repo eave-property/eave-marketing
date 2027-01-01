@@ -160,6 +160,45 @@
     .section-photo-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(5px); transform: scale(1.04); }
     .section-frost { position: absolute; inset: 0; z-index: 1; background: rgba(244,239,230,.94); }
     .section-photo > .container { position: relative; z-index: 2; }
+    /* ── Roofline band ──
+       One photo band a page wears the roof, and so does the closing band (.roof-close). The photo shows
+       clear under the roof and is gone before the words begin, so the words sit on the section's own
+       ground. The band's height is set by padding, so nothing moves when the photo arrives. */
+    .roof-band, #problem.roof-band { padding-top: calc(var(--roof-h) + 52px); }   /* #problem sets its own padding above; the band's reserved space must win */
+    .roof-band > .section-photo-bg, .roof-band > .section-frost {
+      top: 12px; right: auto; bottom: auto; left: 50%; width: var(--roof-w); height: calc(var(--roof-h) + 40px);
+      transform: translateX(-50%); clip-path: polygon(3.02% calc(var(--roof-h) * var(--roof-eave)), 50% calc(var(--roof-h) * var(--roof-apex)), 96.98% calc(var(--roof-h) * var(--roof-eave)), 96.98% 100%, 3.02% 100%);
+    }
+    .roof-band > .section-photo-bg { overflow: hidden; }
+    .roof-band > .section-frost { height: calc(var(--roof-h) + 42px); }   /* two pixels past the photo, so no seam shows */
+    .roof-band > .section-photo-bg img { filter: none; transform: none; object-position: center 18%; }
+    .roof-band > .section-frost { background: linear-gradient(180deg, rgba(244,239,230,0) 0, rgba(244,239,230,0) calc(var(--roof-h) * .78), var(--paper) 100%); }
+    .roof-band.alt > .section-frost { background: linear-gradient(180deg, rgba(234,226,210,0) 0, rgba(234,226,210,0) calc(var(--roof-h) * .78), var(--tan) 100%); }
+    .roof-band::before, .roof-close::before {
+      content: ""; position: absolute; top: 12px; left: 50%; width: var(--roof-w); height: var(--roof-h);
+      transform: translateX(-50%); z-index: 3; pointer-events: none; background: var(--ink);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 200' preserveAspectRatio='none'%3E%3Cpolyline points='26,172 430,27 834,172' fill='none' stroke='%23000' stroke-width='54' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 200' preserveAspectRatio='none'%3E%3Cpolyline points='26,172 430,27 834,172' fill='none' stroke='%23000' stroke-width='54' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+    /* The closing band: the navy wash takes the same house shape, and the centred words start under the peak. */
+    #download.roof-close { background: transparent; padding-top: calc(var(--roof-h) * var(--roof-tuck) + 40px); }
+    #download.roof-close > .download-bg, #download.roof-close > .download-frost {
+      top: 12px; right: auto; left: 50%; width: var(--roof-w); transform: translateX(-50%); clip-path: polygon(3.02% calc(var(--roof-h) * var(--roof-eave)), 50% calc(var(--roof-h) * var(--roof-apex)), 96.98% calc(var(--roof-h) * var(--roof-eave)), 96.98% 100%, 3.02% 100%);
+    }
+    #download.roof-close > .download-bg { background: var(--ink); }
+    @media (max-width: 768px) {
+      .roof-band::before, .roof-close::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 330' preserveAspectRatio='none'%3E%3Cpolyline points='26,302 430,27 834,302' fill='none' stroke='%23000' stroke-width='54' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 330' preserveAspectRatio='none'%3E%3Cpolyline points='26,302 430,27 834,302' fill='none' stroke='%23000' stroke-width='54' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      /* On a phone the walls run to the screen edges, so no words sit near a wall. */
+      .roof-band > .section-photo-bg, .roof-band > .section-frost, #download.roof-close > .download-bg, #download.roof-close > .download-frost {
+        clip-path: polygon(0 calc(var(--roof-h) * var(--roof-eave)), 50% calc(var(--roof-h) * var(--roof-apex)), 100% calc(var(--roof-h) * var(--roof-eave)), 100% 100%, 0 100%);
+      }
+      /* A phone shows nearly the whole photo at this size; zoom in so its lower edge and corners stay out. */
+      .roof-band > .section-photo-bg img { transform: scale(1.5); transform-origin: 50% 12%; }
+    }
+
 
     .hero-grid {
       display: grid;

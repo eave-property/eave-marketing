@@ -45,6 +45,15 @@
      every other page keeps ink. */
   --cue:              var(--ink);
 
+  /* ── The roofline ──
+     The logo's roof, drawn as one line with round ends: points 26,172 430,27 834,172, stroke 54, in an
+     860 by 200 box. A band scales the whole drawing; it never changes the pitch or the weight of the line. */
+  --roof-w:     min(100vw, 960px);                 /* how wide a band's roof is */
+  --roof-h:     calc(var(--roof-w) * 200 / 860);   /* the height of the drawing's box */
+  --roof-eave:  .86;                               /* where the line's ends sit, as a share of that height */
+  --roof-apex:  .135;                              /* where its peak sits */
+  --roof-tuck:  .8;                                /* centred words may start this far down the box, under the peak */
+
   /* ── Shape and size ── */
   --radius-pill:   999px;  /* buttons, search */
   --radius-sheet:  18px;
@@ -109,3 +118,9 @@
 .cue-home      { --cue: var(--home-cue); }
 .cue-buildings { --cue: var(--buildings-cue); --btn-radius: var(--radius-row); }   /* Buildings squares its buttons */
 .cue-partners  { --cue: var(--partners-cue); }
+
+/* On a phone the logo's pitch would leave a 70px dip, which reads as a notch. There the cut is steeper:
+   the same line in a box 330 tall instead of 200. */
+@media (max-width: 768px) {
+  :root { --roof-h: calc(var(--roof-w) * 330 / 860); --roof-eave: .915; --roof-apex: .082; --roof-tuck: 1; }
+}
