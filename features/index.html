@@ -62,9 +62,9 @@
 
   <link rel="stylesheet" href="/assets/features.css">
   <style>
-    .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
-    .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
-    .eng-grid a:hover { background:rgba(111,168,201,.16); }
+    .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px 28px; margin-top:32px; }
+    .eng-grid a { display:block; text-decoration:none; color:inherit; border-top: 2px solid var(--ink); padding:14px 0 18px; transition:border-color .2s; }
+    .eng-grid a:hover { border-top-color: var(--sky-strong); }
     .eng-grid strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin-bottom:4px; }
     .eng-grid span { font-size:14px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
@@ -73,8 +73,8 @@
   <link rel="stylesheet" href="/assets/kit-additions.css">
   <style>
     /* ── Features: capability hub + capability pages ── */
-.ed-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
-.ed-card { background:#FCFAF5; border:1px solid var(--stone); border-radius:14px; padding:20px 22px; }
+.ed-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px 32px; margin-top: 28px; }
+.ed-card { border-top: 2px solid var(--ink); padding: 16px 0 22px; }
 .ed-num { font-family:var(--font-label); font-size:14px; letter-spacing:.01em; color:var(--jade-text); margin-bottom:8px; }
 .ed-card h3 { font-family:var(--font-display); font-size:19px; color:var(--ink); margin:0 0 8px; }
 .ed-card p { font-size:15px; line-height:1.65; color:var(--muted); margin:0; }
@@ -86,8 +86,6 @@
 .ed-note strong { color:var(--ink); }
 .ed-ctas { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
 @media (max-width:900px) { .ed-grid, .ed-split { grid-template-columns:1fr; } }
-    .ed-card { background:var(--bg); }
-    .alt .ed-card { background:var(--bg); }
     .ed-card .ed-link { display:inline-block; margin-top:10px; font-family:var(--font-text); font-size:15px; font-weight:600; letter-spacing:0; color:var(--jade-text); text-decoration:none; }
     .phone-shot { border-radius:30px; overflow:hidden; aspect-ratio:9/19.5; background:#F4EFE6; }
     .phone-shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
@@ -126,18 +124,15 @@
     .cap-card h3 { font-family:var(--font-display); font-size:22px; line-height:1.25; color:var(--ink); margin:0 0 8px; }
     .cap-card p { font-size:15px; color:var(--muted); line-height:1.65; margin:0; flex:1; }
     .cap-card .cap-go { margin-top:14px; font-family:var(--font-text); font-size:15px; font-weight:600; letter-spacing:0; color:var(--jade-text); }
-    .cap-mini { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
-    .cap-mini a { display:block; text-decoration:none; color:inherit; background:var(--bg); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
-    .alt .cap-mini a { background:var(--bg); }
-    .cap-mini a:hover { background:rgba(111,168,201,.14); }
+    .cap-mini { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px 28px; margin-top: 32px; }
+    .cap-mini a { display: block; text-decoration: none; color: inherit; border-top: 2px solid var(--ink); padding: 14px 0 18px; transition: border-color .2s; }
+    .cap-mini a:hover { border-top-color: var(--sky-strong); }
     .cap-mini .k { font-family:var(--font-label); font-size:14px; letter-spacing:.01em; color:var(--jade-text); }
     .cap-mini strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin:4px 0 4px; }
     .cap-mini span.d { font-size:14px; color:var(--muted); line-height:1.5; }
     /* worked example: one thing through the whole engine */
-    .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:40px; border:1px solid var(--stone); border-radius:12px; overflow:hidden; background:#FCFAF5; }
-    .flow-step { padding:22px 22px 24px; border-right:1px solid var(--stone); border-bottom:1px solid var(--stone); position:relative; }
-    .flow-step:nth-child(3n) { border-right:0; }
-    .flow-step:nth-last-child(-n+3) { border-bottom:0; }
+    .flow { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px 32px; margin-top: 40px; }
+    .flow-step { border-top: 2px solid var(--ink); padding: 16px 0 22px; position: relative; }
     .flow-num { font-family:var(--font-label); font-size:14px; letter-spacing:.01em; color:var(--jade-text); }
     .flow-cap { display:inline-block; margin-left:8px; font-family:var(--font-label); font-size:13px; letter-spacing:.01em; color:var(--muted); border:1px solid var(--stone); border-radius:999px; padding:1px 8px; text-decoration:none; }
     a.flow-cap:hover { color:var(--jade-text); border-color:var(--sky-strong); }
@@ -158,7 +153,7 @@
     .door strong { display:block; font-family:var(--font-display); font-size:17px; color:var(--ink); margin:3px 0 3px; }
     .door span.d { font-size:13px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .door-row { grid-template-columns:repeat(3,1fr); } .cap-mini { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:900px) { .cap-grid, .cap-grid.two, .chip-groups { grid-template-columns:1fr; } .flow { grid-template-columns:1fr; } .flow-step { border-right:0; } .flow-step:nth-last-child(-n+3) { border-bottom:1px solid var(--stone); } .flow-step:last-child { border-bottom:0; } }
+    @media (max-width:900px) { .cap-grid, .cap-grid.two, .chip-groups { grid-template-columns:1fr; } .flow { grid-template-columns:1fr; } }
     @media (max-width:600px) { .door-row, .cap-mini { grid-template-columns:1fr; } }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
