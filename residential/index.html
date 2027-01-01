@@ -126,7 +126,7 @@
     /* Store slots (see /assets/stores.css) + browser-first CTA */
     .store-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
     /* Add-ons row: Guardian and Pro, one quiet line under the plans */
-    #pricing .pricing-addons { margin-top: 32px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.7; color: rgba(244,239,230,.75); }
+    #pricing .pricing-addons { margin-top: 32px; text-align: center; font-family: var(--font-text); font-size: 13px; line-height: 1.7; color: rgba(244,239,230,.75); }
     #pricing .pricing-addons-label { margin-right: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(244,239,230,.65); }
     #pricing .pricing-addons a { color: #A9D2E8; text-decoration: none; border-bottom: 1px solid rgba(169,210,232,.4); }
     /* Eave on your phone (the phone app) */
@@ -931,7 +931,7 @@
                 <div class="intel-option-label">MONTHLY</div>
                 <div class="intel-option-note">cancel anytime</div>
               </div>
-              <div class="intel-option-price">$2.99<span style="font-size: 12px;color:rgba(244,239,230,.55);font-family:'IBM Plex Mono',monospace;">/mo</span></div>
+              <div class="intel-option-price">$2.99<span style="font-size: 12px;color:rgba(244,239,230,.55);font-family:var(--font-text);">/mo</span></div>
             </div>
             <div class="intel-option intel-option-best">
               <div class="intel-option-flag intel-option-flag-jade">BEST VALUE</div>
@@ -939,7 +939,7 @@
                 <div class="intel-option-label">ANNUAL</div>
                 <div class="intel-option-note">~$2/month</div>
               </div>
-              <div class="intel-option-price">$24<span style="font-size: 12px;color:rgba(244,239,230,.55);font-family:'IBM Plex Mono',monospace;">/yr</span></div>
+              <div class="intel-option-price">$24<span style="font-size: 12px;color:rgba(244,239,230,.55);font-family:var(--font-text);">/yr</span></div>
             </div>
           </div>
           <div class="tier-checklist">
@@ -961,7 +961,7 @@
             </div>
             <div class="tier-check-item">
               <span class="tier-check-icon-intel">✦</span>
-              <span class="tier-check-text"><strong>Video walkthrough &amp; seasonal recapture</strong> <span style="font-family:'Space Grotesk',sans-serif;font-size: 12px;letter-spacing:.08em;text-transform:uppercase;color:#EABE6B;border:1px solid rgba(234,190,107,.5);border-radius:4px;padding:1px 5px;">Coming soon</span> — narrate a walk through your home and Eave builds the inventory; each season it flags what changed</span>
+              <span class="tier-check-text"><strong>Video walkthrough &amp; seasonal recapture</strong> <span style="font-family:var(--font-label);font-size: 12px;letter-spacing:.08em;text-transform:uppercase;color:#EABE6B;border:1px solid rgba(234,190,107,.5);border-radius:4px;padding:1px 5px;">Coming soon</span> — narrate a walk through your home and Eave builds the inventory; each season it flags what changed</span>
             </div>
           </div>
           <div class="tier-cta-wrap">
@@ -987,7 +987,7 @@
     .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
     .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
     .eng-grid a:hover { background:rgba(111,168,201,.16); }
-    .eng-grid strong { display:block; font-family:'Space Grotesk',sans-serif; font-size:15px; color:var(--ink); margin-bottom:4px; }
+    .eng-grid strong { display:block; font-family:var(--font-display); font-size:15px; color:var(--ink); margin-bottom:4px; }
     .eng-grid span { font-size:12.5px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:600px) { .eng-grid { grid-template-columns:1fr; } }

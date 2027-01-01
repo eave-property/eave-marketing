@@ -47,6 +47,15 @@
   --radius-plate:  4px;
   --target:        44px;   /* smallest touch target */
 
+  /* ── Type roles ──
+     Four jobs, one family each. For now each role still points at the font the pages
+     have always used, so naming the roles changes nothing on screen. */
+  --font-headline:  'Space Grotesk', sans-serif;   /* big headlines */
+  --font-display:   'Space Grotesk', sans-serif;   /* smaller headings and figures */
+  --font-label:     'Space Grotesk', sans-serif;   /* small labels */
+  --font-text:      'IBM Plex Mono', monospace;    /* text, buttons, forms, tables */
+  --font-wordmark:  'Sacramento', cursive;         /* the wordmark and the two signatures; not a type role */
+
   /* ── Names the pages were written with: today's values ── */
   --bg:           #F4EFE6;
   --surface:      #EAE2D2;
