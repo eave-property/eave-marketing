@@ -135,7 +135,7 @@
     (function () {
       var d = document.documentElement, m = window.matchMedia;
       if (!m || !window.Promise || m('(prefers-reduced-motion: reduce)').matches) return;
-      if (!m('(min-width: 68.75em) and (min-height: 42.5em)').matches) return;
+      if (!m('(min-width: 64em) and (min-height: 35em)').matches) return;
       d.classList.add('j-js', 'j-on');
       window.setTimeout(function () {
         if (d.classList.contains('j-ready')) return;
