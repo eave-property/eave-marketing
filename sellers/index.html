@@ -66,7 +66,7 @@
 .ed-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
 .ed-card { background:#FCFAF5; border:1px solid var(--stone); border-radius:14px; padding:20px 22px; }
 .ed-num { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--jade-text); margin-bottom:8px; }
-.ed-card h3 { font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--ink); margin:0 0 8px; }
+.ed-card h3 { font-family:var(--font-display); font-size:17px; color:var(--ink); margin:0 0 8px; }
 .ed-card p { font-size:14px; line-height:1.65; color:var(--muted); margin:0; }
 .ed-split { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
 .ed-split > div { border:1px solid var(--stone); border-radius:14px; padding:18px 22px; background:var(--bg); }
@@ -79,7 +79,7 @@
     .ed-card { background:var(--bg); }
     .phone-shot { border-radius:30px; overflow:hidden; aspect-ratio:9/19.5; background:#F4EFE6; }
     .phone-shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
-    .pull { font-family:'Space Grotesk',sans-serif; font-size:clamp(18px,2vw,22px); line-height:1.45; color:var(--ink); border-left:3px solid var(--jade); padding:4px 0 4px 18px; margin:22px 0 0; max-width:680px; }
+    .pull { font-family:var(--font-display); font-size:clamp(18px,2vw,22px); line-height:1.45; color:var(--ink); border-left:3px solid var(--jade); padding:4px 0 4px 18px; margin:22px 0 0; max-width:680px; }
     .soon-chip { display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--jade-text); border:1px solid rgba(111,168,201,.45); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
@@ -354,7 +354,7 @@
       </div>
       <div class="fade-in" style="margin-top:56px;">
         <p class="label">The pre-listing punch list</p>
-        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.4vw,30px);margin:6px 0 10px;color:var(--ink);">Starter tasks your agent adds in a tap</h3>
+        <h3 style="font-family:var(--font-headline);font-size:clamp(22px,2.4vw,30px);margin:6px 0 10px;color:var(--ink);">Starter tasks your agent adds in a tap</h3>
         <p style="font-size:14px;color:var(--muted);line-height:1.75;max-width:720px;">Your agent picks from a pre-listing list and each one lands in your home&rsquo;s tasks with a room and a priority. Add your own, drop what doesn&rsquo;t apply, and Eave keeps the rest ranked.</p>
       </div>
       <div class="ed-grid fade-in" style="transition-delay:.1s;">
@@ -463,7 +463,7 @@
     .eng-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
     .eng-grid a { display:block; text-decoration:none; color:inherit; background:var(--surface); border-left:3px solid var(--jade); padding:14px 16px; transition:background .2s; }
     .eng-grid a:hover { background:rgba(111,168,201,.16); }
-    .eng-grid strong { display:block; font-family:'Space Grotesk',sans-serif; font-size:15px; color:var(--ink); margin-bottom:4px; }
+    .eng-grid strong { display:block; font-family:var(--font-display); font-size:15px; color:var(--ink); margin-bottom:4px; }
     .eng-grid span { font-size:12.5px; color:var(--muted); line-height:1.5; }
     @media (max-width:1000px) { .eng-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:600px) { .eng-grid { grid-template-columns:1fr; } }

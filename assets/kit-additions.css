@@ -5,7 +5,7 @@
     .device-browser { border: 1px solid var(--stone); border-radius: 12px; overflow: hidden; background: #FCFAF5; box-shadow: 0 16px 44px rgba(31,58,82,.14); }
     .device-browser .bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--stone); }
     .device-browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--stone); display: block; }
-    .device-browser .bar .url { margin: 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--dim); background: #FCFAF5; border: 1px solid var(--stone); border-radius: 6px; padding: 2px 28px; }
+    .device-browser .bar .url { margin: 0 auto; font-family: var(--font-text); font-size: 10.5px; color: var(--dim); background: #FCFAF5; border: 1px solid var(--stone); border-radius: 6px; padding: 2px 28px; }
     .device-browser img { display: block; width: 100%; height: auto; }
     .device-crop { display: block; border: 1px solid var(--stone); border-radius: 10px; overflow: hidden; background: #FCFAF5; box-shadow: 0 8px 24px rgba(31,58,82,.10); }
     .device-crop .tag { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--jade-text); padding: 5px 12px; border-bottom: 1px solid var(--stone); background: var(--bg); }
@@ -20,13 +20,13 @@
     .bnode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
     .bnode { background: var(--bg); background-image: var(--scanline); padding: 20px 20px 18px; border-left: 3px solid var(--jade); }
     .bnode-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .14em; color: var(--jade-text); margin-bottom: 8px; }
-    .bnode h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: var(--ink); margin: 0 0 8px; }
+    .bnode h3 { font-family: var(--font-display); font-size: 16px; color: var(--ink); margin: 0 0 8px; }
     .bnode p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
-    .bnode .src { display: inline-block; margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .06em; color: var(--jade-text); border: 1px solid rgba(111,168,201,.4); border-radius: 999px; padding: 2px 8px; }
+    .bnode .src { display: inline-block; margin-top: 10px; font-family: var(--font-text); font-size: 10.5px; letter-spacing: .06em; color: var(--jade-text); border: 1px solid rgba(111,168,201,.4); border-radius: 999px; padding: 2px 8px; }
     /* two-column proof rows */
     .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     .proof.reverse > :first-child { order: 2; }
-    .proof h3 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 6px 0 14px; color: var(--ink); }
+    .proof h3 { font-family: var(--font-headline); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 6px 0 14px; color: var(--ink); }
     .proof p { font-size: 14px; color: var(--muted); line-height: 1.75; }
     .proof + .proof { margin-top: 72px; }
     .crop-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; align-items: start; }
@@ -35,7 +35,7 @@
     /* pricing rows inside the dark tier card */
     .tier-rows { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; margin: 4px 0 18px; font-size: 13px; }
     .tier-rows dt { color: rgba(244,239,230,.75); }
-    .tier-rows dd { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: rgba(244,239,230,.95); text-align: right; white-space: nowrap; }
+    .tier-rows dd { margin: 0; font-family: var(--font-display); font-weight: 600; color: rgba(244,239,230,.95); text-align: right; white-space: nowrap; }
     #pricing .tier-eyebrow-buyers { color: #A9D2E8; }
     #pricing .tier-eyebrow-agents { color: #EABE6B; }
     /* cta band: three crops instead of phones */

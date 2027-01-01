@@ -27,4 +27,4 @@
 .store-tm { font-size: 11px; }
 
 /* Inline slots in help text (support/getting-started#apps) */
-.store-slots { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .04em; }
+.store-slots { font-family: var(--font-text, 'IBM Plex Mono', monospace); font-size: 13px; letter-spacing: .04em; }
