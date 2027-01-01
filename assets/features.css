@@ -68,80 +68,6 @@
     /* ── Buttons ── */
 
 
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(244,239,230,.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--stone);
-    }
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: var(--font-text);
-      font-size: 16px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--ink);
-      transition: all .25s;
-    }
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 60px; left: 0; right: 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--stone);
-      padding: 24px 32px;
-      z-index: 99;
-    }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a:not(.btn) {
-      display: block;
-      font-family: var(--font-text);
-      font-size: 18px;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--stone);
-    }
-    .mobile-menu a:last-child { border-bottom: none; }
-
     /* ── HERO ── */
     #hero { padding-top: 140px; padding-bottom: 100px; overflow: hidden; position: relative; }
     /* Full-bleed frosted house photo behind everything */
@@ -839,8 +765,6 @@
     @media (max-width: 768px) {
       .container { padding: 0 20px; }
       section { padding: 72px 0; }
-      .nav-links, .nav-right .btn { display: none; }
-      .hamburger { display: flex; }
       .stat-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
           /* Multi-Property pricing: single column */
@@ -1042,50 +966,7 @@
     .home-faq-a { font-size: 16px; color: var(--muted); line-height: 1.7; }
     .home-faq-a a { color: var(--jade-text); text-decoration: none; }
   
-/* ── PRODUCTS DROPDOWN ── */
-.nav-dropdown { position: relative; }
-.nav-dropdown-toggle {
-  font-family: var(--font-text); font-size: 16px; color: var(--muted);
-  background: none; border: none; padding: 0; margin: 0; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 5px; min-height: var(--target); transition: color .2s;
-}
-.nav-dropdown-toggle:hover, .nav-dropdown:focus-within .nav-dropdown-toggle { color: var(--ink); }
-.nav-caret { font-size: 13px; }
-.nav-dropdown-menu {
-  position: absolute; top: 100%; left: 0; margin: 12px 0 0; padding: 8px;
-  min-width: 214px; list-style: none;
-  background: var(--surface, #fffdf9); border: 1px solid var(--stone);
-  border-radius: 12px; box-shadow: 0 12px 34px rgba(31,58,82,.12);
-  opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity .16s ease, transform .16s ease, visibility .16s; z-index: 200;
-}
-.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu {
-  opacity: 1; visibility: visible; transform: translateY(0);
-}
-.nav-dropdown-menu li { margin: 0; }
-.nav-dropdown-menu a {
-  display: block; padding: 9px 12px; border-radius: 8px;
-  font-family: var(--font-text); font-size: 15px; color: var(--muted);
-  white-space: nowrap; text-decoration: none;
-}
-.nav-dropdown-menu a:hover { background: rgba(111,168,201,.14); color: var(--ink); }
-.mobile-menu-label {
-  font-family: var(--font-label); font-size: 14px; letter-spacing: .01em;
-  color: var(--dim, #9a9384);
-  padding: 14px 0 6px; border-bottom: 1px solid var(--stone);
-}
 
-    /* ── PRODUCTS MENU: two families, subordinate add-ons ── */
-  .nav-worlds a { color: var(--ink); }
-  .nav-app { color: var(--muted); }
-  .nav-worlds .nav-group {
-    margin-top: 5px; padding: 12px 12px 5px; border-top: 1px solid var(--stone);
-    font-family: var(--font-label); font-size: 14px; letter-spacing: .01em;
-    color: var(--muted);
-  }
-  .nav-addon a, a.nav-addon { padding-left: 26px; color: var(--muted); }
-  .nav-worlds .nav-group:first-child { border-top: 0; margin-top: 0; padding-top: 6px; }
-  .nav-worlds .nav-item a { padding-left: 26px; }
 
     /* ── HOME MOMENTS (3-phase strip, relocated from the homepage) ── */
     .moments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:44px; }
@@ -1111,12 +992,3 @@
       color:var(--ink);margin:0 0 8px}
     .agent-nudge p{margin:0;font-size:16px;line-height:1.7;color:var(--muted)}
 
-    /* The bar from 769 to 960 px: tighter gaps so five links and two buttons fit on one line. */
-    .nav-right .btn { white-space: nowrap; }
-    @media (max-width: 960px) {
-      .nav-inner { padding: 0 20px; }
-      .nav-links { gap: 18px; }
-      .nav-links a, .nav-dropdown-toggle { font-size: 15px; }
-      .nav-right { gap: 8px; }
-    }
-    .nav-links > li > a, .nav-links > li > .nav-dropdown-toggle { display: inline-flex; align-items: center; min-height: var(--target); line-height: 1.2; }

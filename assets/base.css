@@ -30,6 +30,66 @@
 .on-navy .btn-outline:hover { background: rgba(244,239,230,.1); }
 .on-navy :focus-visible { outline-color: var(--paper); }
 
+/* ── Menu ──
+   The bar, its drop-down panels and the phone menu, in one place for every Day page. The markup is the
+   shared block from scripts/nav.html. The layout of the wide panels (columns, the hover bridge, the
+   open and dismissed states) is in assets/a11y.css, which the homepage loads too. */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(244,239,230,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a, .nav-dropdown-toggle { font-family: var(--font-text); font-size: var(--text-body); font-weight: 500; color: var(--ink); text-decoration: none; transition: color .2s; }
+.nav-links > li > a, .nav-links > li > .nav-dropdown-toggle { display: inline-flex; align-items: center; min-height: var(--target); line-height: 1.2; }
+.nav-links > li > a:hover, .nav-dropdown-toggle:hover, .nav-dropdown:focus-within .nav-dropdown-toggle { color: var(--sky-text); }
+.nav-dropdown-toggle { gap: 5px; background: none; border: none; padding: 0; margin: 0; cursor: pointer; }
+.nav-caret { font-size: 13px; }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-right .btn { white-space: nowrap; }
+
+/* A panel: the sheet colour, a hairline, a soft shadow. */
+.nav-dropdown { position: relative; }
+.nav-dropdown-menu {
+  position: absolute; top: 100%; left: 0; margin: 12px 0 0; padding: 8px; min-width: 214px; list-style: none;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-menu); box-shadow: var(--shadow-menu);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s; z-index: 200;
+}
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown-right .nav-dropdown-menu { left: auto; right: 0; }
+.nav-dropdown-menu li { margin: 0; }
+.nav-dropdown-menu a { display: block; padding: 9px 12px; border-radius: var(--radius-plate); white-space: nowrap; }
+.nav-dropdown-menu a:hover { background: var(--nav-focus); color: var(--ink); }
+.nav-app { font-size: var(--text-small); font-weight: 400; color: var(--ink-2); }   /* an entry's second line */
+.nav-dropdown-menu .nav-group, .mobile-menu-label { font-family: var(--font-label); font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--nav-cue); }
+
+/* The phone menu. */
+.hamburger {
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: var(--target); height: var(--target); padding: 0; margin-right: -11px;
+  cursor: pointer; background: none; border: none;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); }
+.mobile-menu { display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 99; background: var(--paper); border-bottom: 1px solid var(--line); padding: 24px 32px; }
+.mobile-menu.open { display: block; }
+.mobile-menu a:not(.btn) { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font-family: var(--font-text); font-size: 18px; color: var(--ink); text-decoration: none; }
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu-label { padding: 14px 0 6px; border-bottom: 1px solid var(--line); color: var(--ink); }   /* a section; the groups inside it take the cue colour */
+
+/* From 769 to 960px the bar tightens so five links and two buttons stay on one line. */
+@media (max-width: 960px) {
+  .nav-inner { padding: 0 20px; }
+  .nav-links { gap: 18px; }
+  .nav-links a, .nav-dropdown-toggle { font-size: 15px; }
+  .nav-right { gap: 8px; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-right .btn { display: none; }
+  .hamburger { display: flex; }
+}
+
 /* ── Fields ── 44px tall, a border that can be seen, the sheet colour inside. */
 .form-input, .form-select, .form-textarea, .wl-input, .calc-field {
   min-height: var(--target); padding: 10px 14px;
@@ -70,8 +130,7 @@ footer .wordmark { display: inline-flex; align-items: center; min-height: var(--
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
 
-/* ── Tap targets ── the menu button and the store badges are 44px. */
-.hamburger { width: var(--target); height: var(--target); align-items: center; justify-content: center; padding: 0; margin-right: -11px; }
+/* ── Tap targets ── the store badges are 44px. (The menu button is in the menu block.) */
 /* The store switch (assets/stores.css) owns the badge link's display, so the slot around it is made
    the flex box: the link becomes a block the size of the badge, and the ring and the target follow it. */
 .store-badges [data-store] { display: flex; align-items: center; }

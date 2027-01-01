@@ -48,79 +48,6 @@ a { color: var(--sky-text); text-underline-offset: .18em; }
 }
 
 
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: rgba(244,239,230,.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--stone);
-}
-.nav-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 32px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  list-style: none;
-}
-.nav-links a {
-  font-family: var(--font-text);
-  font-size: 16px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color .2s;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  cursor: pointer;
-  background: none;
-  border: none;
-}
-.hamburger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--ink);
-}
-.mobile-menu {
-  display: none;
-  position: fixed;
-  top: 60px; left: 0; right: 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--stone);
-  padding: 24px 32px;
-  z-index: 99;
-}
-.mobile-menu.open { display: block; }
-.mobile-menu a:not(.btn) {
-  display: block;
-  font-family: var(--font-text);
-  font-size: 18px;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--stone);
-}
-.mobile-menu a:last-child { border-bottom: none; }
-
 /* ── SUB-NAV ── */
 .sub-nav {
   position: sticky;
@@ -453,62 +380,10 @@ nav {
 /* ── FOOTER ── */
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .nav-links, .nav-right .btn { display: none; }
-  .hamburger { display: flex; }
-}
 @media (max-width: 480px) {
   .container { padding: 0 20px; }
   .breadcrumb { padding-top: 64px; }
 }
-
-
-/* ── PRODUCTS DROPDOWN ── */
-.nav-dropdown { position: relative; }
-.nav-dropdown-toggle {
-  font-family: var(--font-text); font-size: 16px; color: var(--muted);
-  background: none; border: none; padding: 0; margin: 0; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 5px; min-height: var(--target); transition: color .2s;
-}
-.nav-dropdown-toggle:hover, .nav-dropdown:focus-within .nav-dropdown-toggle { color: var(--ink); }
-.nav-caret { font-size: 13px; }
-.nav-dropdown-menu {
-  position: absolute; top: 100%; left: 0; margin: 12px 0 0; padding: 8px;
-  min-width: 214px; list-style: none;
-  background: var(--surface, #fffdf9); border: 1px solid var(--stone);
-  border-radius: 12px; box-shadow: 0 12px 34px rgba(31,58,82,.12);
-  opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity .16s ease, transform .16s ease, visibility .16s; z-index: 200;
-}
-.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu {
-  opacity: 1; visibility: visible; transform: translateY(0);
-}
-.nav-dropdown-menu li { margin: 0; }
-.nav-dropdown-menu a {
-  display: block; padding: 9px 12px; border-radius: 8px;
-  font-family: var(--font-text); font-size: 15px; color: var(--muted);
-  white-space: nowrap; text-decoration: none;
-}
-.nav-dropdown-menu a:hover { background: rgba(111,168,201,.14); color: var(--ink); }
-.mobile-menu-label {
-  font-family: var(--font-label); font-size: 14px; letter-spacing: .01em;
-  color: var(--dim, #9a9384);
-  padding: 14px 0 6px; border-bottom: 1px solid var(--stone);
-}
-
-.nav-dropdown-right .nav-dropdown-menu { left: auto; right: 0; }
-
-/* ── PRODUCTS MENU: three worlds, subordinate add-ons ── */
-.nav-worlds a { color: var(--ink); }
-.nav-app { color: var(--muted); }
-.nav-worlds .nav-group {
-  margin-top: 5px; padding: 12px 12px 5px; border-top: 1px solid var(--stone);
-  font-family: var(--font-label); font-size: 14px; letter-spacing: .01em;
-  color: var(--muted);
-}
-.nav-addon a, a.nav-addon { padding-left: 26px; color: var(--muted); }
-  .nav-worlds .nav-group:first-child { border-top: 0; margin-top: 0; padding-top: 6px; }
-  .nav-worlds .nav-item a { padding-left: 26px; }
 
 
 /* ── Device frames for app screenshots (Sept 2026) ──
@@ -540,15 +415,6 @@ nav {
 .page-hero p, .doc > p, .doc > ul, .doc > ol, .doc > h3, .qa-item p, .qa-item li, .article-block p, .guide-steps li, .anecdote p, .contact-strip p, .section-header p { max-width: var(--measure); }
 .support-section .container > p, .feature-split p { max-width: var(--measure); }
 
-/* The bar from 769 to 960 px: tighter gaps so five links and two buttons fit on one line. */
-.nav-right .btn { white-space: nowrap; }
-@media (max-width: 960px) {
-  .nav-inner { padding: 0 20px; }
-  .nav-links { gap: 18px; }
-  .nav-links a, .nav-dropdown-toggle { font-size: 15px; }
-  .nav-right { gap: 8px; }
-}
-.nav-links > li > a, .nav-links > li > .nav-dropdown-toggle { display: inline-flex; align-items: center; min-height: var(--target); line-height: 1.2; }
 
 /* Ruled entries: a link tile is one link under a heavy rule. Under the pointer the rule and the title turn blue. */
 .topic-card:hover .topic-card-title, .xlink-card:hover .xlink-title { color: var(--sky-text); }
