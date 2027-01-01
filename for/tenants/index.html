@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E28P3WD3XB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E28P3WD3XB', { linker: { domains: ['eaveproperty.com', 'app.eaveproperty.com'] } });
+    // Cross-domain + conversion: fire a GA4 event on any click through to the app
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="app.eaveproperty.com"]') : null;
+      if (a) gtag('event', 'app_cta_click', { cta_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      var s = e.target.closest ? e.target.closest('a[href^="/get/"]') : null;
+      if (s) gtag('event', 'store_click', { store: s.getAttribute('href').split('/')[2].split('?')[0], page_path: location.pathname });
+    });
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6824785848">
+  <title>For tenants: the home you rent — Eave</title>
+  <meta name="description" content="For a tenant the owner has invited: the house manual, the upkeep tasks that are yours and a Report button. No charge to you, on every plan.">
+  <link rel="canonical" href="https://eaveproperty.com/for/tenants">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eaveproperty.com/for/tenants">
+  <meta property="og:site_name" content="Eave">
+  <meta property="og:title" content="Eave for tenants: the home you rent, with its manual">
+  <meta property="og:description" content="For a tenant the owner has invited: the house manual, the upkeep tasks that are yours and a Report button. No charge to you, on every plan.">
+  <meta property="og:image" content="https://eaveproperty.com/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eave Property: your property's memory">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eave for tenants: the home you rent, with its manual">
+  <meta name="twitter:description" content="For a tenant the owner has invited: the house manual, the upkeep tasks that are yours and a Report button. No charge to you, on every plan.">
+  <meta name="twitter:image" content="https://eaveproperty.com/og/home.jpg">
+
+  <!-- styles:start -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600&family=Barlow+Semi+Condensed:wght@600&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/base.css">
+  <!-- styles:end -->
+  <link rel="stylesheet" href="/assets/support.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Eave for tenants",
+    "description": "For a tenant the owner has invited: the house manual, the upkeep tasks that are yours and a Report button. No charge to you, on every plan.",
+    "url": "https://eaveproperty.com/for/tenants",
+    "isPartOf": { "@type": "WebSite", "name": "Eave", "url": "https://eaveproperty.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eaveproperty.com/" },
+      { "@type": "ListItem", "position": 2, "name": "For tenants", "item": "https://eaveproperty.com/for/tenants" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/a11y.css">
+  <link rel="stylesheet" href="/assets/stores.css">
+  <script src="/assets/utm.js" defer></script>
+</head>
+<body class="cue-home">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ── NAV ── -->
+  <!-- nav:start -->
+  <nav class="e-nav" aria-label="Main">
+    <div class="nav-inner">
+      <a href="/" class="wordmark">eave</a>
+      <ul class="nav-links">
+        <li class="nav-dropdown nav-dropdown-wide">
+          <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-products">Products <span class="nav-caret">&#9662;</span></button>
+          <div id="nav-menu-products" class="nav-dropdown-menu nav-worlds nav-wide">
+            <div class="nav-col" role="group" aria-labelledby="nav-col-home">
+              <p class="nav-col-title" id="nav-col-home">Home maintenance</p>
+              <p class="nav-group" id="nav-group-owning">Owning</p>
+              <ul class="nav-list" aria-labelledby="nav-group-owning">
+                <li><a href="/residential">Residential Upkeep <span class="nav-app">for homeowners</span></a></li>
+                <li><a href="/for/new-homeowners">New homeowners <span class="nav-app">just got the keys</span></a></li>
+              </ul>
+              <p class="nav-group" id="nav-group-renting">Renting</p>
+              <ul class="nav-list" aria-labelledby="nav-group-renting">
+                <li><a href="/for/landlords">Rentals <span class="nav-app">for housing providers</span></a></li>
+                <li><a href="/for/tenants">Tenants <span class="nav-app">the home you rent</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col" role="group" aria-labelledby="nav-col-moving">
+              <p class="nav-col-title" id="nav-col-moving">Buying and selling</p>
+              <p class="nav-group" id="nav-group-buyers-sellers">For buyers and sellers</p>
+              <ul class="nav-list" aria-labelledby="nav-group-buyers-sellers">
+                <li><a href="/buyers">Buying <span class="nav-app">house hunting and comparing homes</span></a></li>
+                <li><a href="/sellers">Selling <span class="nav-app">getting ready to sell</span></a></li>
+              </ul>
+              <p class="nav-group" id="nav-group-agents">For agents</p>
+              <ul class="nav-list" aria-labelledby="nav-group-agents">
+                <li><a href="/partners">Partners <span class="nav-app">for real estate agents</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col" role="group" aria-labelledby="nav-col-commercial">
+              <p class="nav-col-title" id="nav-col-commercial">Commercial property</p>
+              <p class="nav-group" id="nav-group-editions">Editions</p>
+              <ul class="nav-list" aria-labelledby="nav-group-editions">
+                <li><a href="/commercial#edition-mission">Mission <span class="nav-app">churches and nonprofits</span></a></li>
+                <li><a href="/commercial#edition-associations">Associations <span class="nav-app">HOA and condo boards</span></a></li>
+                <li><a href="/commercial#edition-business">Business <span class="nav-app">a single location</span></a></li>
+                <li><a href="/commercial#edition-multi-site">Business Multi-Site <span class="nav-app">2&ndash;20 locations</span></a></li>
+                <li><a href="/commercial#edition-apartments">Apartments <span class="nav-app">10&ndash;50 doors</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-dropdown nav-dropdown-wide">
+          <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-features">Features <span class="nav-caret">&#9662;</span></button>
+          <div id="nav-menu-features" class="nav-dropdown-menu nav-worlds nav-wide">
+            <div class="nav-col">
+              <p class="nav-col-title" id="nav-col-bring">Bring it in</p>
+              <ul class="nav-list" aria-labelledby="nav-col-bring">
+                <li><a href="/features/connected-sources">Sources <span class="nav-app">accounts you link, things you hand over</span></a></li>
+                <li><a href="/features/capture">Capture <span class="nav-app">say it, snap it, and the project builds itself</span></a></li>
+                <li><a href="/features/documents">Document intelligence <span class="nav-app">any paper, read into facts</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col">
+              <p class="nav-col-title" id="nav-col-know">Know the home</p>
+              <ul class="nav-list" aria-labelledby="nav-col-know">
+                <li><a href="/features/home-knowledge-base">Home knowledge graph <span class="nav-app">the whole property, connected</span></a></li>
+                <li><a href="/features/product-knowledge">Product knowledge graph <span class="nav-app">what the maker knows about your model</span></a></li>
+                <li><a href="/features/place">Place intelligence <span class="nav-app">the ground and the county</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-col">
+              <p class="nav-col-title" id="nav-col-decide">Decide what&rsquo;s next</p>
+              <ul class="nav-list" aria-labelledby="nav-col-decide">
+                <li><a href="/features/intelligence">Plans and priorities <span class="nav-app">the score, the plan, this week</span></a></li>
+                <li><a href="/features/diy-or-pro">DIY or pro <span class="nav-app">every job planned both ways</span></a></li>
+              </ul>
+            </div>
+            <p class="nav-wide-foot nav-all"><a href="/features">All features &rarr;</a></p>
+          </div>
+        </li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li class="nav-dropdown nav-dropdown-right">
+          <button type="button" class="nav-dropdown-toggle" aria-controls="nav-menu-resources">Resources <span class="nav-caret">&#9662;</span></button>
+          <ul id="nav-menu-resources" class="nav-dropdown-menu">
+            <li><a href="/guides">Guides</a></li>
+            <li><a href="/guides#checklists">Checklists</a></li>
+            <li><a href="/support">Support</a></li>
+            <li><a href="/support/getting-started">Getting started</a></li>
+            <li><a href="/get">Get the app</a></li>
+            <li><a href="/support/data-privacy">Data &amp; privacy</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="https://app.eaveproperty.com/login" class="btn btn-outline nav-signin">Sign in</a>
+        <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade nav-cta"><span class="nav-cta-label">Start free →</span></a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu e-nav__menu" id="mobile-menu">
+    <div class="mobile-menu-label">Home maintenance</div>
+    <div class="mobile-menu-group">Owning</div>
+    <a href="/residential">Residential Upkeep<span class="nav-app"> &middot; for homeowners</span></a>
+    <a href="/for/new-homeowners">New homeowners<span class="nav-app"> &middot; just got the keys</span></a>
+    <div class="mobile-menu-group">Renting</div>
+    <a href="/for/landlords">Rentals<span class="nav-app"> &middot; for housing providers</span></a>
+    <a href="/for/tenants">Tenants<span class="nav-app"> &middot; the home you rent</span></a>
+    <div class="mobile-menu-label">Buying and selling</div>
+    <div class="mobile-menu-group">For buyers and sellers</div>
+    <a href="/buyers">Buying<span class="nav-app"> &middot; house hunting and comparing homes</span></a>
+    <a href="/sellers">Selling<span class="nav-app"> &middot; getting ready to sell</span></a>
+    <div class="mobile-menu-group">For agents</div>
+    <a href="/partners">Partners<span class="nav-app"> &middot; for real estate agents</span></a>
+    <div class="mobile-menu-label">Commercial property</div>
+    <div class="mobile-menu-group">Editions</div>
+    <a href="/commercial#edition-mission">Mission<span class="nav-app"> &middot; churches and nonprofits</span></a>
+    <a href="/commercial#edition-associations">Associations<span class="nav-app"> &middot; HOA and condo boards</span></a>
+    <a href="/commercial#edition-business">Business<span class="nav-app"> &middot; a single location</span></a>
+    <a href="/commercial#edition-multi-site">Business Multi-Site<span class="nav-app"> &middot; 2&ndash;20 locations</span></a>
+    <a href="/commercial#edition-apartments">Apartments<span class="nav-app"> &middot; 10&ndash;50 doors</span></a>
+    <div class="mobile-menu-label">Features</div>
+    <div class="mobile-menu-group">Bring it in</div>
+    <a href="/features/connected-sources">Sources</a>
+    <a href="/features/capture">Capture</a>
+    <a href="/features/documents">Document intelligence</a>
+    <div class="mobile-menu-group">Know the home</div>
+    <a href="/features/home-knowledge-base">Home knowledge graph</a>
+    <a href="/features/product-knowledge">Product knowledge graph</a>
+    <a href="/features/place">Place intelligence</a>
+    <div class="mobile-menu-group">Decide what&rsquo;s next</div>
+    <a href="/features/intelligence">Plans and priorities</a>
+    <a href="/features/diy-or-pro">DIY or pro</a>
+    <a href="/features">All features &rarr;</a>
+    <div class="mobile-menu-label">Explore</div>
+    <a href="/pricing">Pricing</a>
+    <div class="mobile-menu-label">Resources</div>
+    <a href="/guides">Guides</a>
+    <a href="/guides#checklists">Checklists</a>
+    <a href="/support">Support</a>
+    <a href="/support/getting-started">Getting started</a>
+    <a href="/get">Get the app</a>
+    <a href="/support/data-privacy">Data &amp; privacy</a>
+    <a href="/about">About</a>
+    <a href="https://app.eaveproperty.com/login">Sign in</a>
+    <a href="https://app.eaveproperty.com/login?mode=signup" class="btn btn-jade nav-cta">Start free →</a>
+  </div>
+  <script src="/assets/nav.js" defer></script>
+  <!-- nav:end -->
+  <main id="content" tabindex="-1">
+
+  <!-- ── BREADCRUMB ── -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><span aria-current="page">For tenants</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero">
+    <div class="container">
+      <p class="label cue-mark">For tenants</p>
+      <h1>The home you rent, with its manual.</h1>
+      <p>When the person who owns your home keeps it on Eave, they can invite you in. You see the house manual, the upkeep tasks that are yours, and a Report button for problems.</p>
+    </div>
+  </div>
+
+  <!-- ── WHAT YOU GET ── -->
+  <section class="support-section" id="what-you-get">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">With your housing provider</p>
+        <h2>They invite you. You see the home, not their files.</h2>
+      </div>
+      <div class="qa-item">
+        <h3>The house manual</h3>
+        <p>Your housing provider&rsquo;s own guide to the home, written for the people living in it. You read it in Eave.</p>
+      </div>
+      <div class="qa-item">
+        <h3>The tasks that are yours</h3>
+        <p>You see the upkeep tasks your housing provider has made yours.</p>
+      </div>
+      <div class="qa-item">
+        <h3>A Report button for problems</h3>
+        <p>Report a problem and it lands in your housing provider&rsquo;s projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT STAYS WITH THE OWNER ── -->
+  <section class="support-section" id="what-stays-with-them">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">What stays with them</p>
+        <h2>Their papers stay theirs</h2>
+      </div>
+      <p>A tenant never sees the owner&rsquo;s closing papers, what they paid for the home, or their insurance.</p>
+    </div>
+  </section>
+
+  <!-- ── COST AND ACCESS ── -->
+  <section class="support-section" id="cost">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">What it costs you</p>
+        <h2>Nothing</h2>
+      </div>
+      <div class="qa-item">
+        <h3>No charge per person</h3>
+        <p>Tenant access works on every plan your housing provider can be on, Free included, with no per-person charge.</p>
+      </div>
+      <div class="qa-item">
+        <h3>It starts with their invitation</h3>
+        <p>Your access begins when the person who owns the home invites you to it. Eave has no separate sign-up for tenants, so there is nothing for you to set up first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── KINDS OF HOME ── -->
+  <section class="support-section" id="kinds-of-home">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">House, townhouse or apartment</p>
+        <h2>It depends on who set the home up</h2>
+      </div>
+      <div class="qa-item">
+        <h3>A house, a townhouse or a single unit</h3>
+        <p>When one owner rents out a home and keeps it on Eave, they invite you to that home. Everything on this page applies.</p>
+      </div>
+      <div class="qa-item">
+        <h3>An apartment in a larger community</h3>
+        <p>Eave&rsquo;s Commercial editions, Apartments among them, are opening by invitation. This page does not cover what a tenant sees there. See the <a href="/commercial#edition-apartments">Apartments edition</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── KEEP READING ── -->
+  <section class="support-section" id="explore">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Keep reading</p>
+        <h2>Where to go next</h2>
+      </div>
+      <div class="xlink-grid">
+        <a class="xlink-card" href="/for/landlords">
+          <div class="xlink-title">Rentals</div>
+          <div class="xlink-desc">The page for housing providers: the people who own the home and invite its tenants.</div>
+        </a>
+        <a class="xlink-card" href="/support/household-sharing">
+          <div class="xlink-title">Sharing your home</div>
+          <div class="xlink-desc">The help article an owner follows to add a tenant, and who sees what.</div>
+        </a>
+        <a class="xlink-card" href="/support/data-privacy">
+          <div class="xlink-title">Your data and privacy</div>
+          <div class="xlink-desc">Who can see what, and how to export or delete.</div>
+        </a>
+      </div>
+      <div class="contact-strip" style="margin-top:32px;">
+        <p><strong>Been invited?</strong> Open your invitation first. After that, sign in here.</p>
+        <a href="https://app.eaveproperty.com/login" class="btn btn-jade">Sign in</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="wordmark">eave</a>
+          <p class="footer-tagline">Your property&rsquo;s memory.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/features/guardian">Eave Guardian</a></li>
+          <li><a href="/pro">Eave Pro</a></li>
+        </ul>
+        <ul class="footer-links">
+          <li data-store="ios"><a class="store-live" href="/get/ios">Eave Property on the App Store</a></li>
+          <li data-store="android"><a class="store-live" href="/get/android">Eave Property on Google Play</a></li>
+          <li><a href="https://app.eaveproperty.com">app.eaveproperty.com</a></li>
+        </ul>
+        <div class="footer-social">
+          <div class="footer-social-label">Follow</div>
+          <a href="https://www.instagram.com/eavehomeupkeep/" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/eavehomeupkeep" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Facebook
+          </a>
+          <a href="https://www.linkedin.com/company/eave-home-upkeep/" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--footer-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Eave · <a href="mailto:support@eaveproperty.com">support@eaveproperty.com</a><span data-store="ios"><span class="store-live store-tm"><br>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></span><span data-store="android"><span class="store-live store-tm"><br>Google Play and the Google Play logo are trademarks of Google LLC.</span></span></p>
+        <div class="footer-legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/accessibility">Accessibility</a>
+          <a href="/delete-account">Delete account</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
