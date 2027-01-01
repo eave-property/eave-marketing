@@ -41,6 +41,10 @@
   --partners-cue:     #2A5F80;
   --partners-focus:   #E1EEF5;
 
+  /* Which cue a page speaks in. A product page sets one class on <body> (below);
+     every other page keeps ink. */
+  --cue:              var(--ink);
+
   /* ── Shape and size ── */
   --radius-pill:   999px;  /* buttons, search */
   --radius-sheet:  18px;
@@ -98,3 +102,10 @@
   --radius:       var(--radius-card);
   --scanline:     none;               /* the faint line texture is retired */
 }
+
+/* ── Product cues ──
+   One class on <body> picks the product's cue colour. Only these three sets exist.
+   Home and Rentals share one; Partners, Buying and Selling share one. */
+.cue-home      { --cue: var(--home-cue); }
+.cue-buildings { --cue: var(--buildings-cue); --btn-radius: var(--radius-row); }   /* Buildings squares its buttons */
+.cue-partners  { --cue: var(--partners-cue); }
