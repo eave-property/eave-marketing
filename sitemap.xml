@@ -325,6 +325,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://eaveproperty.com/for/tenants</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://eaveproperty.com/for/diy-homeowners</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>

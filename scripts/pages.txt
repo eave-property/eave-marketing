@@ -20,6 +20,7 @@
 /for/diy-homeowners
 /for/home-buyers
 /for/landlords
+/for/tenants
 /for/new-homeowners
 /get
 /guides
